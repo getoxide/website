@@ -204,9 +204,9 @@ describe("markdownText", () => {
   it("drops link targets, bold marks and inline code, keeping the words", () => {
     expect(
       markdownText(
-        "Oxide is a **desktop app**, built with [Tauri](https://tauri.app) and `git`.",
+        "Oxide is a **desktop app**, built with [GPUI](https://www.gpui.rs) and `git`.",
       ),
-    ).toBe("Oxide is a desktop app, built with Tauri and git.");
+    ).toBe("Oxide is a desktop app, built with GPUI and git.");
   });
 });
 

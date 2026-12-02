@@ -47,7 +47,7 @@ export const FEATURES_INTRO = {
     "Oxide gives every GitHub Project a clean set of plain terminals, a side-by-side code editor and GitHub tools in one window.",
   /** Build-written running text under the key sentence. */
   detail:
-    "A Terminal is a plain shell owned by Core, so any CLI you run — `claude`, `codex`, `agy`, a dev server or a test runner — behaves just like it does outside Oxide, while Files view, the Code workspace and GitHub Surfaces stay at hand.",
+    "Built natively in Rust with GPUI (no webview), Oxide gives every Terminal a GPU-accelerated plain shell owned by Core, so any CLI you run — `claude`, `codex`, `agy`, a dev server or a test runner — behaves just like it does outside Oxide, while Files view, the Code workspace and GitHub Surfaces stay at hand.",
 };
 
 export const FEATURE_GROUPS: FeatureGroup[] = [
@@ -80,7 +80,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
           "The selected Terminal fills the centre; switching keeps each one's scrollback, working directory and running process.",
         ],
         detail:
-          "Rename any Terminal in place from the sidebar, or let it show the long-running program automatically. With Session restore on, Oxide reopens your Terminals and recent Command blocks after a restart.",
+          "Rename any Terminal in place from the sidebar, or let it show the long-running program automatically. Terminals render natively on the GPU through GPUI, and with Session restore on, Oxide reopens your Terminals and recent Command blocks after a restart.",
         caption:
           "Multiple Terminals nested under a Project in the sidebar, with a plain shell in the centre.",
         captureAlt:
@@ -146,14 +146,14 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         heading: "Files and Code workspace",
         anchor: "files",
         keySentences: [
-          "Browse the Project's folder from the Files view on its sidebar row and open a file in the Code workspace beside the Terminal, with on-demand language servers.",
+          "Browse the Project's folder from the Files view on its sidebar row and open a file in the native GPUI Code workspace beside the Terminal, with tree-sitter syntax highlighting and on-demand language servers.",
         ],
         detail:
-          "Opening a file splits the centre into a Terminal half and a Code half with a draggable divider, and each half can be maximized and restored. Language servers for Rust, TypeScript/JavaScript, Python and C/C++ install only when you press Install.",
+          "Opening a file splits the centre into a Terminal half and a Code half with a draggable divider, and each half can be maximized and restored. The built-in `gpui-kit` editor uses tree-sitter for syntax highlighting, and language servers for Rust, TypeScript/JavaScript, Python and C/C++ install only when you press Install.",
         caption:
           "The Files view in the sidebar with the split Terminal and Code workspace in the centre.",
         captureAlt:
-          "Oxide with the Files view open in the sidebar and a split centre showing the Terminal beside the Monaco Code workspace",
+          "Oxide with the Files view open in the sidebar and a split centre showing the Terminal beside the native GPUI Code workspace",
       },
     ],
   },

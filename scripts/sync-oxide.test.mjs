@@ -99,7 +99,7 @@ const README = `<!-- The site:* markers below feed the Oxide website. Do not rem
 
 <!-- site:definition -->
 
-Oxide is a free, open-source **desktop app**, built with [Tauri](https://tauri.app). See the [licence](LICENSE).
+Oxide is a free, open-source **desktop app**, built with [GPUI](https://www.gpui.rs). See the [licence](LICENSE).
 
 <!-- /site:definition -->
 
@@ -302,7 +302,7 @@ describe("syncOxide: snapshot", () => {
   it("writes the marked README sections, links rewritten", async () => {
     const { snapshot } = await run(source(), { ref: "v1.2.3" });
     expect(snapshot.readme.definition).toBe(
-      "Oxide is a free, open-source **desktop app**, built with [Tauri](https://tauri.app). See the [licence](https://github.com/getoxide/oxide/blob/v1.2.3/LICENSE).",
+      "Oxide is a free, open-source **desktop app**, built with [GPUI](https://www.gpui.rs). See the [licence](https://github.com/getoxide/oxide/blob/v1.2.3/LICENSE).",
     );
     expect(snapshot.readme.quickStart).toBe(
       "1. Install a Provider.\n2. Launch Oxide. See [Requirements](/docs/quick-start#requirements).",

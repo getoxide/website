@@ -84,7 +84,7 @@ describe("rewriteLinks", () => {
 
   it("leaves absolute URLs, mail links and inline code alone", () => {
     const md =
-      '[Tauri](https://tauri.app) [mail](mailto:a@b.c) `[x](LICENSE)` [cli](https://cli.github.com "GitHub CLI")';
+      '[GPUI](https://www.gpui.rs) [mail](mailto:a@b.c) `[x](LICENSE)` [cli](https://cli.github.com "GitHub CLI")';
     expect(rewriteLinks(md, "main")).toBe(md);
   });
 
@@ -153,7 +153,7 @@ const NOTES = `### Breaking changes
 
 ### Dependencies
 
-- bump tauri to 2.9
+- bump gpui-kit to 0.5
 
 **Full changelog:** https://github.com/getoxide/oxide/compare/v1.0.0...v1.1.0
 

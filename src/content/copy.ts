@@ -157,14 +157,14 @@ export const COPY = {
       {
         heading: "Terminals",
         sentence:
-          "Run a server, an agent CLI and a test watcher in plain shells owned by Core, with Warp-like Command blocks and Session restore.",
+          "Run a server, an agent CLI and a test watcher in GPU-accelerated plain shells owned by Core, with Warp-like Command blocks and Session restore.",
         href: "/features#many-terminals",
         icon: "terminal",
       },
       {
         heading: "Code",
         sentence:
-          "Browse a Project's Files view in the sidebar and open files in the Code workspace beside the Terminal, with on-demand language servers.",
+          "Browse a Project's Files view in the sidebar and open files in the native GPUI Code workspace beside the Terminal, with tree-sitter highlighting and on-demand language servers.",
         href: "/features#files",
         icon: "code",
       },
@@ -232,7 +232,7 @@ export const COPY = {
       windows:
         "SmartScreen may warn on first run. Choose **More info → Run anyway** after verifying the file. [Full steps](README#opening-an-unsigned-build)",
       linux:
-        "The `.rpm` is signed with the Oxide repository key and the `.deb` is covered by the signed APT `InRelease`; the AppImage is unsigned. Requires WebKitGTK 4.1. [Full steps](README#opening-an-unsigned-build)",
+        "The `.rpm` is signed with the Oxide repository key and the `.deb` is covered by the signed APT `InRelease`; the AppImage is unsigned. Uses native Linux graphics libraries (Wayland or X11, Vulkan, `libxkbcommon` and `fontconfig`). [Full steps](README#opening-an-unsigned-build)",
       verify:
         "[Verify your download](README#verifying-a-download) with SHA-256 checksums and the build attestation.",
     },

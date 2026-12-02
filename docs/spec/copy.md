@@ -1,6 +1,6 @@
 # Copy deck
 
-The site-owned words the build works from. Updated to reflect Oxide's current architecture: Open Projects and plain terminals, the split Terminal | Code centre, Issues and Pull request Surfaces, and macOS, Windows and Linux (x64 and arm64) releases.
+The site-owned words the build works from. Updated to reflect Oxide's current architecture: a native Rust and GPUI desktop app with Open Projects and plain terminals, the split Terminal | Code centre, Issues and Pull request Surfaces, and macOS, Windows and Linux (x64 and arm64) releases.
 
 Build issues **cite** this file; they never copy it. A change to a locked string is a PR to this file, approved by Lorenzo or Matteo.
 
@@ -81,8 +81,8 @@ Four steps in order, each ending with a link labelled **Learn more** to its `/fe
 | # | Heading | Sentence | Link |
 | --- | --- | --- | --- |
 | 1 | Projects | Open any local Git repository or clone from GitHub; each Project keeps its own Terminals, open files and split layout. | `/features#open-projects` |
-| 2 | Terminals | Run a server, an agent CLI and a test watcher in plain shells owned by Core, with Warp-like Command blocks and Session restore. | `/features#many-terminals` |
-| 3 | Code | Browse a Project's Files view in the sidebar and open files in the Code workspace beside the Terminal, with on-demand language servers. | `/features#files` |
+| 2 | Terminals | Run a server, an agent CLI and a test watcher in GPU-accelerated plain shells owned by Core, with Warp-like Command blocks and Session restore. | `/features#many-terminals` |
+| 3 | Code | Browse a Project's Files view in the sidebar and open files in the native GPUI Code workspace beside the Terminal, with tree-sitter highlighting and on-demand language servers. | `/features#files` |
 | 4 | GitHub | Read and create Issues, open and review pull requests, check CI status and merge or enable auto-merge from the right dock Surfaces. | `/features#pull-requests` |
 
 ## Closing CTA block *(locked)*
@@ -126,7 +126,7 @@ Each primary platform button carries a sublabel: macOS "Apple Silicon · .dmg ·
 
 - **macOS**: macOS blocks the first launch because the build isn't notarized yet. Open it once, then choose **Open Anyway** in System Settings → Privacy & Security. [Full steps](README#opening-an-unsigned-build)
 - **Windows**: SmartScreen may warn on first run. Choose **More info → Run anyway** after verifying the file. [Full steps](README#opening-an-unsigned-build)
-- **Linux**: The `.rpm` is signed with the Oxide repository key and the `.deb` is covered by the signed APT `InRelease`; the AppImage is unsigned. Requires WebKitGTK 4.1. [Full steps](README#opening-an-unsigned-build)
+- **Linux**: The `.rpm` is signed with the Oxide repository key and the `.deb` is covered by the signed APT `InRelease`; the AppImage is unsigned. Uses native Linux graphics libraries (Wayland or X11, Vulkan, `libxkbcommon` and `fontconfig`). [Full steps](README#opening-an-unsigned-build)
 - **Verify link**: [Verify your download](README#verifying-a-download) with SHA-256 checksums and the build attestation.
 
 **Unsupported platforms** (one quiet line)
@@ -178,7 +178,7 @@ Group key sentence: Browse files, edit code beside your terminal and handle GitH
 | --- | --- | --- | --- |
 | Issues. | Issues | `#issues` | List, read and create GitHub Issues for the Project through the GitHub CLI, with labels, sub-issues and the Activity Timeline. |
 | Pull requests. | Pull requests | `#pull-requests` | List, read, create, review and merge pull requests, check CI status, or turn on auto-merge while checks run. |
-| Files. | Files and Code workspace | `#files` | Browse the Project's folder from the Files view on its sidebar row and open a file in the Code workspace beside the Terminal, with on-demand language servers. |
+| Files. | Files and Code workspace | `#files` | Browse the Project's folder from the Files view on its sidebar row and open a file in the native GPUI Code workspace beside the Terminal, with tree-sitter syntax highlighting and on-demand language servers. |
 
 Capture captions are constraints-only: the build writes them, describing what the real capture shows.
 
@@ -212,7 +212,7 @@ Capture captions are constraints-only: the build writes them, describing what th
 
 **Job**: developers browsing files, splitting the Code workspace beside a Terminal and using on-demand language servers.
 
-**Intro key sentence**: A Project's Files view opens directly into a split Code workspace beside your Terminal, powered by Monaco and on-demand language servers.
+**Intro key sentence**: A Project's Files view opens directly into a split Code workspace beside your Terminal, powered by a native GPUI editor with tree-sitter syntax highlighting and on-demand language servers.
 
 | Section heading | Key sentences |
 | --- | --- |
@@ -245,4 +245,4 @@ Capture captions are constraints-only: the build writes them, describing what th
 | Choose your package format | Pick an AppImage if you want a portable binary with In-app update, or install the `.deb` or `.rpm` Package install so your system package manager handles upgrades. |
 | Signed APT repository (Debian, Ubuntu) | Add the Oxide repository key and source list once, then install and upgrade `oxide` through `apt` on x64 or arm64. |
 | Signed DNF repository (Fedora, RHEL, openSUSE) | Add `/etc/yum.repos.d/oxide.repo` once and install `oxide` with `dnf`; `dnf` imports the repository key on first use and checks both packages and metadata. |
-| Verifying downloads and requirements | Every release lists SHA-256 checksums and build-provenance attestations; Linux builds require WebKitGTK 4.1 (`libwebkit2gtk-4.1`). |
+| Verifying downloads and requirements | Every release lists SHA-256 checksums and build-provenance attestations; Linux builds use native graphics and windowing libraries (Wayland or X11, Vulkan, `libxkbcommon` and `fontconfig`). |
