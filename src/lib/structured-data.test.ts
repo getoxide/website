@@ -75,8 +75,12 @@ describe("the home @graph", () => {
       sameAs: ["https://github.com/getoxide/oxide"],
     });
     expect(markdownText(SNAPSHOT.readme.definition)).not.toMatch(/[*[\]]/);
-    // No stable release in the Snapshot: the version is omitted, not empty.
-    expect(app).not.toHaveProperty("softwareVersion");
+    if (SNAPSHOT.release.state === "stable") {
+      expect(app.softwareVersion).toBe(SNAPSHOT.release.latest!.version);
+    } else {
+      // No stable release in the Snapshot: the version is omitted, not empty.
+      expect(app).not.toHaveProperty("softwareVersion");
+    }
   });
 
   it("derives the platforms and the price from the Snapshot", () => {
@@ -127,6 +131,15 @@ describe("the home @graph", () => {
       (node) => node["@type"] === "SoftwareApplication",
     )!;
     expect(app.softwareVersion).toBe("1.2.3");
+
+    const noStable = {
+      ...SNAPSHOT,
+      release: { ...SNAPSHOT.release, state: "none" as const, latest: null },
+    };
+    const omitted = (
+      homeGraph(noStable)["@graph"] as Record<string, unknown>[]
+    ).find((node) => node["@type"] === "SoftwareApplication")!;
+    expect(omitted).not.toHaveProperty("softwareVersion");
   });
 
   it("never invents a rating or a review", () => {
