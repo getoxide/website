@@ -266,8 +266,7 @@ export function rewriteLinks(markdown, ref, file = "README.md") {
 export const RELEASES_URL = `https://github.com/${OXIDE_REPO}/releases`;
 
 /** Cloudflare R2 manifest for the latest stable Oxide release installers. */
-export const R2_MANIFEST_URL =
-  "https://updates.getoxide.dev/releases/latest.json";
+export const R2_MANIFEST_URL = "https://dl.getoxide.dev/releases/latest.json";
 
 /**
  * The installers Oxide ships, and the OS/architecture each one means

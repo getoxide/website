@@ -294,7 +294,7 @@ describe("releaseData", () => {
       tag: "v1.1.0",
       assets: {
         "Oxide_1.1.0_aarch64.dmg": {
-          url: "https://updates.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_aarch64.dmg",
+          url: "https://dl.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_aarch64.dmg",
           size: 105_000_000,
         },
       },
@@ -305,7 +305,7 @@ describe("releaseData", () => {
     });
     expect(matched.release.latest?.assets.macos).toEqual({
       name: "Oxide_1.1.0_aarch64.dmg",
-      url: "https://updates.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_aarch64.dmg",
+      url: "https://dl.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_aarch64.dmg",
       size: 105_000_000,
     });
 

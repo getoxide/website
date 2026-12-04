@@ -340,11 +340,11 @@ describe("syncOxide: snapshot", () => {
       tag: "v1.1.0",
       assets: {
         "Oxide_1.1.0_aarch64.dmg": {
-          url: "https://updates.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_aarch64.dmg",
+          url: "https://dl.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_aarch64.dmg",
           size: 101_000_000,
         },
         "Oxide_1.1.0_x64-setup.exe": {
-          url: "https://updates.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_x64-setup.exe",
+          url: "https://dl.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_x64-setup.exe",
           size: 88_000_000,
         },
       },
@@ -356,12 +356,12 @@ describe("syncOxide: snapshot", () => {
     expect(snapshot.release.state).toBe("stable");
     expect(snapshot.release.latest.assets.macos).toEqual({
       name: "Oxide_1.1.0_aarch64.dmg",
-      url: "https://updates.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_aarch64.dmg",
+      url: "https://dl.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_aarch64.dmg",
       size: 101_000_000,
     });
     expect(snapshot.release.latest.assets.windows).toEqual({
       name: "Oxide_1.1.0_x64-setup.exe",
-      url: "https://updates.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_x64-setup.exe",
+      url: "https://dl.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_x64-setup.exe",
       size: 88_000_000,
     });
   });
