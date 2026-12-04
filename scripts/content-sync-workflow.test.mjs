@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// The workflow writes to `main` (ticket #33, ADR-0003), so its shape is
+// The workflow opens/updates a PR against `main` (ADR-0003), so its shape is
 // pinned: a text check, since the repo carries no YAML parser.
 const wf = readFileSync(
   new URL("../.github/workflows/content-sync.yml", import.meta.url),
@@ -23,15 +23,19 @@ describe("content-sync workflow", () => {
     expect(wf).toMatch(/required: false/);
   });
 
-  it("has the minimum permissions: contents write and nothing else", () => {
-    expect(wf).toMatch(/^permissions:\s*\n\s+contents: write\s*\n/m);
-    expect(wf.match(/^\s+[a-z-]+: (read|write|none)$/gm)).toHaveLength(1);
+  it("has the minimum permissions: contents write and pull-requests write", () => {
+    expect(wf).toMatch(
+      /^permissions:\s*\n\s+contents: write\s*\n\s+pull-requests: write\s*\n/m,
+    );
+    expect(wf.match(/^\s+[a-z-]+: (read|write|none)$/gm)).toHaveLength(2);
   });
 
-  it("always works on main and never overlaps itself", () => {
+  it("checks out main, never overlaps itself, and never pushes directly to main", () => {
     expect(wf).toMatch(/ref: main/);
     expect(wf).toMatch(/concurrency:\s*\n\s+group: content-sync/);
     expect(wf).not.toMatch(/cancel-in-progress: true/);
+    expect(wf).not.toMatch(/git push[^\n]*:main\b/);
+    expect(wf).not.toContain("HEAD:main");
   });
 
   it("does not interpolate the dispatch input into a script", () => {
@@ -39,86 +43,39 @@ describe("content-sync workflow", () => {
     expect(wf).toMatch(/SYNC_REF: \$\{\{ inputs\.ref \}\}/);
   });
 
-  it("syncs, stops when unchanged, checks, then commits and pushes last", () => {
+  it("syncs, regenerates the share card when tokens change, commits to chore/content-sync, and opens or updates a PR", () => {
     const order = [
       "pnpm sync:oxide",
       "changed=",
-      "pnpm test",
-      "pnpm build",
-      "pnpm check:budgets",
-      "pnpm check:copy",
-      "pnpm check:concept-links",
-      "pnpm e2e",
-      "pnpm check:lighthouse",
+      "pnpm exec playwright install",
+      "pnpm og:card",
       "git commit",
-      "git push origin HEAD:main",
+      "git push --force origin",
+      "gh pr edit",
+      "gh pr create",
     ].map(at);
     expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(wf).toContain('BRANCH="chore/content-sync"');
     expect(wf.match(/git push/g)).toHaveLength(1);
   });
 
-  // ADR-0003: a changed Snapshot is pushed only when the site's checks pass.
-  // engineering.md defines those as format, lint, typecheck, test, build,
-  // budgets, copy, concept links, e2e and Lighthouse (issue #29, item 3).
-  it("runs every check engineering.md defines", () => {
-    for (const cmd of [
-      "pnpm format:check",
-      "pnpm lint",
-      "pnpm typecheck",
-      "pnpm test",
-      "pnpm build",
-      "pnpm check:budgets",
-      "pnpm check:copy",
-      "pnpm check:concept-links",
-      "pnpm e2e",
-      "pnpm check:lighthouse",
-    ]) {
-      expect(wf, cmd).toContain(cmd);
-    }
-  });
-
-  it("installs the browser before every check that needs it", () => {
-    const browser = at("pnpm exec playwright install");
-    expect(browser).toBeLessThan(at("pnpm og:card"));
-    expect(browser).toBeLessThan(at("pnpm e2e"));
-    expect(browser).toBeLessThan(at("pnpm check:lighthouse"));
-  });
-
-  it("regenerates the share card before the tests when the tokens changed", () => {
+  it("installs the browser only when tokens changed and before regenerating the share card", () => {
+    const browser = stepOf("pnpm exec playwright install");
     const og = stepOf("pnpm og:card");
+    expect(browser).toContain("steps.sync.outputs.changed == 'true'");
+    expect(browser).toContain("steps.sync.outputs.tokens == 'true'");
+    expect(og).toContain("steps.sync.outputs.changed == 'true'");
     expect(og).toContain("steps.sync.outputs.tokens == 'true'");
-    expect(at("pnpm og:card")).toBeLessThan(at("pnpm test"));
+    expect(at("pnpm exec playwright install")).toBeLessThan(at("pnpm og:card"));
     expect(wf).toContain("content/oxide/brand");
     expect(wf).toContain("tokens=true");
   });
 
-  it("commits the regenerated card with the Snapshot", () => {
-    const commit = stepOf("git commit");
-    expect(commit).toContain("public/og.png");
-    expect(commit).toContain("assets/og-card.json");
-  });
-
-  it("gates every check step on a changed Snapshot", () => {
-    for (const cmd of [
-      "pnpm format:check",
-      "pnpm lint",
-      "pnpm typecheck",
-      "pnpm test",
-      "pnpm build",
-      "pnpm check:budgets",
-      "pnpm check:copy",
-      "pnpm check:concept-links",
-      "pnpm e2e",
-      "pnpm check:lighthouse",
-      "git commit",
-    ]) {
-      expect(stepOf(cmd), cmd).toContain(
-        "steps.sync.outputs.changed == 'true'",
-      );
-    }
-  });
-
-  it("commits as one chore(content) commit naming the Oxide ref", () => {
+  it("commits the regenerated card with the Snapshot as chore(content)", () => {
+    const prStep = stepOf("gh pr create");
+    expect(prStep).toContain("steps.sync.outputs.changed == 'true'");
+    expect(prStep).toContain("public/og.png");
+    expect(prStep).toContain("assets/og-card.json");
     expect(wf).toMatch(/chore\(content\): sync from oxide \$/);
   });
 

@@ -3,9 +3,9 @@ import { lintCopy } from "./copy-lint.mjs";
 
 /** A definition in the Snapshot's shape: Markdown, one paragraph. */
 const DEFINITION =
-  "Oxide is a free, open-source **desktop app**, built with [Tauri](https://tauri.app). It drives the agent CLIs you already have.";
+  "Oxide is a free, open-source **desktop app**, built with [GPUI](https://www.gpui.rs). It drives the agent CLIs you already have.";
 /** The same definition as the page renders it. */
-const RENDERED = `Oxide is a free, open-source <strong>desktop app</strong>, built with <a href="https://tauri.app">Tauri</a>. It drives the agent CLIs you already have.`;
+const RENDERED = `Oxide is a free, open-source <strong>desktop app</strong>, built with <a href="https://www.gpui.rs">GPUI</a>. It drives the agent CLIs you already have.`;
 
 /** An exported page: main content, then the footer with the definition. */
 function html({ main = "<h1>Title</h1>", definition = RENDERED } = {}) {

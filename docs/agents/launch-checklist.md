@@ -71,12 +71,11 @@ are Lorenzo's, in order. Tick each one on #44 as it is observed on production.
 
 - [ ] `ci.yml` runs on the PR and on `main` after merge.
 - [ ] `content-sync.yml` is dispatched with a ref that changes the Snapshot:
-      one `chore(content)` commit lands on `main` and Cloudflare Workers deploys it.
+      it opens or updates a `chore/content-sync` PR with one `chore(content)`
+      commit targeting `main`, and CI (`checks` and `e2e`) gates the merge.
 - [ ] Dispatched with a ref missing a marker: the run fails and `main` is
       untouched.
 - [ ] Dispatched twice with the same ref: the second run commits nothing.
-- [ ] If `main` requires pull requests or status checks, the bot push is
-      adjusted first (an App token or a PR-based sync).
 
 ## 7. Hand-over
 

@@ -1,6 +1,12 @@
-import { mkdtempSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  mkdtempSync,
+  existsSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { buildCaptures } from "./build-captures.mjs";
@@ -9,6 +15,7 @@ async function workspace(sources) {
   const dir = mkdtempSync(join(tmpdir(), "captures-"));
   const sourceDir = join(dir, "assets");
   const outDir = join(dir, "out");
+  const cacheFile = join(dir, ".next/cache/captures.hash");
   const { mkdirSync } = await import("node:fs");
   mkdirSync(sourceDir);
   for (const [name, width] of Object.entries(sources)) {
@@ -24,7 +31,7 @@ async function workspace(sources) {
       .toBuffer();
     writeFileSync(join(sourceDir, name), png);
   }
-  return { sourceDir, outDir };
+  return { sourceDir, outDir, cacheFile };
 }
 
 const slots = {
@@ -78,5 +85,67 @@ describe("buildCaptures", () => {
     });
     expect(result.violations).toHaveLength(2);
     expect(result.violations[0]).toMatch(/hero-1280\.avif.*> /);
+  });
+
+  it("reuses existing outputs when cacheFile matches", async () => {
+    const dir = await workspace({ "hero.png": 800 });
+    const first = await buildCaptures({ ...dir, slots });
+    expect(first.cached).toBe(false);
+    const outFile = join(dir.outDir, "hero-640.avif");
+    const mtimeBefore = statSync(outFile).mtimeMs;
+
+    const second = await buildCaptures({ ...dir, slots });
+    expect(second.cached).toBe(true);
+    expect(second.manifest).toEqual(first.manifest);
+    expect(second.empty).toEqual(["later"]);
+    expect(statSync(outFile).mtimeMs).toBe(mtimeBefore);
+  });
+
+  it("rebuilds when a source image or slot quality changes", async () => {
+    const dir = await workspace({ "hero.png": 800 });
+    await buildCaptures({ ...dir, slots });
+
+    const changed = await buildCaptures({
+      ...dir,
+      slots: { ...slots, hero: { kind: "image", alt: "Hero", quality: 45 } },
+    });
+    expect(changed.cached).toBe(false);
+
+    const png = await sharp({
+      create: { width: 800, height: 400, channels: 3, background: "#999" },
+    })
+      .png()
+      .toBuffer();
+    writeFileSync(join(dir.sourceDir, "hero.png"), png);
+    const rebuilt = await buildCaptures({
+      ...dir,
+      slots: { ...slots, hero: { kind: "image", alt: "Hero", quality: 45 } },
+    });
+    expect(rebuilt.cached).toBe(false);
+    expect(existsSync(dirname(dir.cacheFile))).toBe(true);
+  });
+
+  it("still checks ceilings on a cache hit", async () => {
+    const dir = await workspace({ "hero.png": 1500 });
+    const first = await buildCaptures({
+      ...dir,
+      slots: {
+        hero: { kind: "image", alt: "Hero" },
+      },
+    });
+    expect(first.cached).toBe(false);
+
+    const second = await buildCaptures({
+      ...dir,
+      slots: {
+        hero: {
+          kind: "image",
+          alt: "Hero",
+          ceiling: { width: 1280, bytes: 1 },
+        },
+      },
+    });
+    expect(second.cached).toBe(true);
+    expect(second.violations).toHaveLength(2);
   });
 });

@@ -2,8 +2,18 @@ import { createElement, type ReactElement } from "react";
 import { renderToReadableStream } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import releases from "../../e2e/fixtures/releases.json";
+import type { CaptureManifest } from "@/lib/captures";
 import { SNAPSHOT, type Snapshot } from "@/lib/snapshot";
 import { Hero } from "./Hero";
+
+const manifest: CaptureManifest = {
+  hero: {
+    kind: "image",
+    width: 2880,
+    height: 1800,
+    widths: [640, 960, 1280, 1920, 2560],
+  },
+};
 
 async function renderHtml(element: ReactElement): Promise<string> {
   const stream = await renderToReadableStream(element);
@@ -11,9 +21,13 @@ async function renderHtml(element: ReactElement): Promise<string> {
   return new Response(stream).text();
 }
 
-const render = (key: keyof typeof releases | null = "stable") =>
+const render = (
+  key: keyof typeof releases | null = "stable",
+  m: CaptureManifest = manifest,
+) =>
   renderHtml(
     createElement(Hero, {
+      manifest: m,
       snapshot: key
         ? {
             ...SNAPSHOT,
@@ -74,14 +88,16 @@ describe("Hero", () => {
     );
   });
 
-  it("rises the interactive app preview over the hero, in place of the capture", async () => {
+  it("rises the hero capture over the hero, not lazy", async () => {
     const html = await render();
+    expect(html).toContain("<picture>");
+    expect(html).not.toContain('loading="lazy"');
+  });
+
+  it("renders no frame when the hero slot has no source", async () => {
+    const html = await render("stable", {});
     expect(html).not.toContain("<picture");
-    expect(html).toMatch(
-      /<figure[^>]*role="group"[^>]*aria-label="Interactive preview of Oxide"/,
-    );
-    expect(html).toContain("data-capture");
-    expect(html).toContain("Squash and merge");
+    expect(html).not.toContain("<img");
   });
 
   it("paints the static gradient first, with the shader canvas over it", async () => {

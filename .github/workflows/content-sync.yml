@@ -1,10 +1,9 @@
 name: Content sync
 
-# Pulls the latest stable Oxide release into the committed Snapshot
-# (ADR-0003). A changed Snapshot that passes the site's checks is pushed
-# straight to main and Cloudflare Workers deploys it. No PR: PRs opened with GITHUB_TOKEN
-# trigger no workflows, and an extra PAT or App token was rejected.
-# Any failure happens before the push, so main keeps the last good Snapshot.
+# Pulls the latest stable Oxide release into the committed Snapshot (ADR-0003).
+# When the Snapshot changes, it commits to `chore/content-sync` and opens or
+# updates a Pull Request targeting `main` (never pushing directly to `main`),
+# so CI (`checks` and `e2e`) gates every merge.
 on:
   schedule:
     - cron: "17 5 * * *"
@@ -17,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 # Never cancel a run halfway: queue it behind the running one.
 concurrency:
@@ -26,15 +26,15 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 15
     env:
       NEXT_TELEMETRY_DISABLED: 1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -82,60 +82,76 @@ jobs:
           fi
 
       # The share card is a function of the brand tokens and the hero lines:
-      # regenerate it before the staleness test, or a token sync would fail
-      # every run and never reach main. It needs Chromium.
+      # regenerate it before opening the PR when tokens changed. It needs Chromium.
+      - name: Get Playwright version
+        id: playwright
+        if: steps.sync.outputs.changed == 'true' && steps.sync.outputs.tokens == 'true'
+        run: echo "version=$(node -p "require('./node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        id: pw-cache
+        if: steps.sync.outputs.changed == 'true' && steps.sync.outputs.tokens == 'true'
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       - name: Install the browser
-        if: steps.sync.outputs.changed == 'true'
-        run: pnpm exec playwright install --with-deps chromium
-
+        if: steps.sync.outputs.changed == 'true' && steps.sync.outputs.tokens == 'true'
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then
+            pnpm exec playwright install-deps chromium
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
       - name: Regenerate the share card
         if: steps.sync.outputs.changed == 'true' && steps.sync.outputs.tokens == 'true'
         run: pnpm og:card
 
-      # The site's own checks (docs/agents/engineering.md), on the synced
-      # files, before anything is pushed. Budgets, copy and Concept links read
-      # the export, so they run after the build.
-      - name: Format
+      - name: Open or update pull request
         if: steps.sync.outputs.changed == 'true'
-        run: pnpm format:check
-      - name: Lint
-        if: steps.sync.outputs.changed == 'true'
-        run: pnpm lint
-      - name: Typecheck
-        if: steps.sync.outputs.changed == 'true'
-        run: pnpm typecheck
-      - name: Snapshot schema and unit tests
-        if: steps.sync.outputs.changed == 'true'
-        run: pnpm test
-      - name: Build
-        if: steps.sync.outputs.changed == 'true'
-        run: pnpm build
-      - name: Budgets
-        if: steps.sync.outputs.changed == 'true'
-        run: pnpm check:budgets
-      - name: Copy
-        if: steps.sync.outputs.changed == 'true'
-        run: pnpm check:copy
-      - name: Concept links
-        if: steps.sync.outputs.changed == 'true'
-        run: pnpm check:concept-links
-      - name: End-to-end tests
-        if: steps.sync.outputs.changed == 'true'
-        run: pnpm e2e
-      - name: Lighthouse
-        if: steps.sync.outputs.changed == 'true'
-        run: pnpm check:lighthouse
-
-      - name: Commit the Snapshot
-        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          BRANCH="chore/content-sync"
           ref="$(node -p "JSON.parse(require('fs').readFileSync('content/oxide/source.json','utf8')).ref")"
+
+          git add -A content src/app public/og.png assets/og-card.json
+          git fetch origin "${BRANCH}" 2>/dev/null || true
+          pr_number="$(gh pr list --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')"
+
+          if [ -n "${pr_number}" ] && git rev-parse --verify "origin/${BRANCH}" >/dev/null 2>&1; then
+            if git diff --cached --quiet "origin/${BRANCH}" -- content src/app public/og.png assets/og-card.json; then
+              echo "Open PR #${pr_number} on ${BRANCH} is already up to date."
+              echo "Open PR #${pr_number} is already up to date." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+
+          git checkout -B "${BRANCH}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A content src/app public/og.png assets/og-card.json
           git commit -m "chore(content): sync from oxide ${ref}"
-          echo "Synced from oxide ${ref}." >> "$GITHUB_STEP_SUMMARY"
-      - name: Push to main
-        if: steps.sync.outputs.changed == 'true'
-        run: git push origin HEAD:main
+          git push --force origin "HEAD:refs/heads/${BRANCH}"
+
+          {
+            echo "Syncs the committed Snapshot from \`getoxide/oxide\` (\`${ref}\`)."
+            if grep -q "Glossary terms not on the site" sync.log || grep -q "installer asset" sync.log; then
+              echo
+              echo "### Warnings"
+              if grep -q "Glossary terms not on the site" sync.log; then
+                grep "Glossary terms not on the site" sync.log | sed 's/^/- /'
+              fi
+              if grep -q "installer asset" sync.log; then
+                grep "installer asset" sync.log | sed 's/^/- /'
+              fi
+            fi
+            echo
+            echo "> CI (\`checks\` and \`e2e\`) gates merge. Note: PRs opened by \`GITHUB_TOKEN\` require closing & reopening the PR (or pushing a commit) to trigger CI workflows."
+          } > pr-body.md
+
+          if [ -n "${pr_number}" ]; then
+            pr_url="$(gh pr edit "${pr_number}" --title "chore(content): sync from oxide ${ref}" --body-file pr-body.md)"
+          else
+            pr_url="$(gh pr create --base main --head "${BRANCH}" --title "chore(content): sync from oxide ${ref}" --body-file pr-body.md)"
+          fi
+          echo "Synced from oxide ${ref}: ${pr_url}" >> "$GITHUB_STEP_SUMMARY"

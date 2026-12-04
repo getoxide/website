@@ -98,7 +98,7 @@ Restored output sits above a quiet \`Restored session\` divider with a fresh she
         heading: "Why plain shells",
         body: `A Terminal is your own zsh, bash or PowerShell with your startup files, aliases and PATH intact. Oxide adds no launch flags, prompts or wrappers around what runs inside it.
 
-Because Core owns each PTY process directly and never interprets its output, every interactive TUI, colour theme, spinner and prompt behaves the same as in your standalone terminal. Whatever you run uses its own login and billing, and switching between Projects or Terminals keeps every running process alive.`,
+Because Core owns each PTY process directly and renders it through a native GPU-accelerated GPUI terminal grid without interpreting its output, every interactive TUI, colour theme, spinner and prompt behaves the same as in your standalone terminal. Whatever you run uses its own login and billing, and switching between Projects or Terminals keeps every running process alive.`,
       },
       {
         id: "running-claude-code-and-codex-side-by-side",
@@ -112,7 +112,7 @@ Click the \`+\` button on a Project row in the sidebar to open a fresh shell alr
         heading: "Code and GitHub next to the shell",
         body: `Open the Files view from the Project row to inspect or edit files in the Code workspace beside the Terminal, then use the Issues and Pull request Surfaces in the right dock.
 
-Opening a file splits the centre into a Terminal half and a Code half with a draggable divider, so you can read or edit a file in Monaco while watching an agent or test suite run beside it. When the branch is ready, switch to the [Pull requests](/features#pull-requests) Surface to review checks, comment and merge without leaving the window.`,
+Opening a file splits the centre into a Terminal half and a Code half with a draggable divider, so you can read or edit a file in the native GPUI editor while watching an agent or test suite run beside it. When the branch is ready, switch to the [Pull requests](/features#pull-requests) Surface to review checks, comment and merge without leaving the window.`,
       },
       {
         id: "terminal-priority-for-shortcuts",
@@ -130,7 +130,7 @@ Interactive CLIs that ask for \`Ctrl+C\` twice to exit, shell history search wit
     summary:
       "Browse a project's files view, split the code workspace beside your terminal and install language servers on demand.",
     intro:
-      "A Project's Files view opens directly into a split Code workspace beside your Terminal, powered by Monaco and on-demand language servers.",
+      "A Project's Files view opens directly into a split Code workspace beside your Terminal, powered by a native GPUI editor with tree-sitter syntax highlighting and on-demand language servers.",
     sections: [
       {
         id: "browsing-the-files-view",
@@ -246,7 +246,7 @@ The \`.repo\` file sets \`skip_if_unavailable=1\`, so an unreachable Oxide repos
       {
         id: "verifying-downloads-and-requirements",
         heading: "Verifying downloads and requirements",
-        body: `Every release lists SHA-256 checksums and build-provenance attestations; Linux builds require WebKitGTK 4.1 (\`libwebkit2gtk-4.1\`).
+        body: `Every release lists SHA-256 checksums and build-provenance attestations; Linux builds use native graphics and windowing libraries (Wayland or X11, Vulkan, \`libxkbcommon\` and \`fontconfig\`).
 
 Verify any downloaded file with \`sha256sum\` against the release notes, or run \`gh attestation verify <file> --repo getoxide/oxide\`. To get started inside Oxide, see [Working with projects, terminals and command blocks](/guides/working-with-projects-and-terminals).`,
       },

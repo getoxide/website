@@ -85,7 +85,7 @@ Three variable fonts, Latin subset, self-hosted with `next/font/local`, `font-di
 | `--site-radius-frame` | 12px | Capture frames (image and video) |
 | `--site-radius-sm` | 8px | Code blocks, chips |
 
-Round things (proof-path nodes) use `50%`. No other radius exists, except inside the App preview, which keeps the app's own small radii (4–6px) so it reads as the product.
+Round things (proof-path nodes) use `50%`. No other radius exists.
 
 ### Widths
 
@@ -153,25 +153,7 @@ The full-bleed raw-WebGL thin-film shader behind the home hero, tier 2 of ADR-00
 
 ### Capture frame
 
-A real product capture in a frame: `--site-w-frame`, `--site-radius-frame`, `--ox-surface-background`, `--ox-element-border` border with a lighter top edge, and a deep drop shadow, as in the prototype. Two variants: **image** and **video**, the latter behaving as decided in Motion approach. Never a mock-up or a DOM recreation of the app; the one exception is the App preview.
-
-### App preview
-
-[ADR-0004](../adr/0004-live-app-preview.md). The Oxide workbench as HTML in the Capture frame's look, **explorable and never moving by itself**: title bar, the sidebar (**Terminals view** with Open Projects and their Terminals, or the **Files view** of a Project), the split centre (**Terminal half** with Command blocks and optional **Code half** for the Code workspace), and the right dock Surfaces (**Issues** and **Pull request**). It opens on the hero Capture's Project and Terminal. The visitor can:
-
-- switch between Projects and their Terminals in the sidebar;
-- enter a command in the Terminal input, which appends a preview Command block saying no shell is attached;
-- open the Files view from a Project row and click a file to open the Code workspace beside the Terminal;
-- maximize or restore the Terminal half or the Code half;
-- switch between the Issues and Pull request Surfaces, inspect an Issue, or merge / enable auto-merge on a pull request.
-
-Rules:
-
-- On the home it rises over the hero in the hero Capture's place (−150px, −110px below 860px). One caption line under the frame says it can be explored.
-- The server HTML is the starting state; without JavaScript it is a complete, static picture.
-- Fixed height (680px; below 860px the centre at 540px over the Surfaces at 420px), panes scroll inside it, so nothing it does moves the page. Below 1100px the sidebar becomes a compact strip.
-- A named `role="group"` of real buttons and an input, every target at least 24px, focus visible; marked `data-capture` so the copy gates read it like a Capture.
-- Only user actions change it.
+A real product capture in a frame: `--site-w-frame`, `--site-radius-frame`, `--ox-surface-background`, `--ox-element-border` border with a lighter top edge, and a deep drop shadow, as in the prototype. Two variants: **image** and **video**, the latter behaving as decided in Motion approach. Never a mock-up or a DOM recreation of the app.
 
 ### Definition line
 
