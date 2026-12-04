@@ -31,7 +31,6 @@ Shared CI runners are the noise floor: the same commit has measured 73 ms and 16
 **Home LCP.**
 - The LCP element is the hero H1. It is text in the static HTML, so it does not wait for the capture.
 - The shader mounts after first paint (on idle or after `load`) and is never on the critical path.
-- The App preview rising over the shader has a fixed height at every width and its panes scroll inside it, so exploring it causes no layout shift.
 
 ## Per-page ceilings
 

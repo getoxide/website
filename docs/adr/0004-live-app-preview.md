@@ -1,4 +1,6 @@
-# An interactive app preview in place of the hero capture
+# [Superseded] An interactive app preview in place of the hero capture
+
+> **Superseded:** The interactive HTML app preview was removed and replaced by the real hero Capture (`assets/captures/hero.png`).
 
 The home hero shows the Oxide workbench as real HTML the visitor can explore, instead of a still or a video loop: switch Projects and Terminals, run a command in the plain shell, browse the Files view, open a file in the Code workspace, and inspect Issues and Pull request Surfaces. Cursor and Claude Code present their products this way: text stays sharp at every size, nothing weighs like a video, and on a phone the window is relaid at the app's own text size rather than shrunk. This partly supersedes ADR-0001's rule that product visuals are "never DOM re-creations of the app UI", and the Capture frame's "never a mock-up" in the Design system: the exception is this one component, the **App preview**.
 
