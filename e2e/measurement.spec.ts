@@ -104,7 +104,9 @@ test.describe("measurement on every page", () => {
         if (event === "github-cta") {
           expect(href).toMatch(/^https:\/\/github\.com\/getoxide\/oxide/);
         } else {
-          expect(href).toMatch(/^https:\/\/github\.com\/getoxide\/oxide\//);
+          expect(href).toMatch(
+            /^https:\/\/(dl\.getoxide\.dev\/releases\/|github\.com\/getoxide\/oxide\/)/,
+          );
           expect(event).toMatch(/^download-/);
         }
       }
