@@ -57,7 +57,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       "Open a Project, open as many clean shells as you like in its folder, and run whatever you want in them.",
     features: [
       {
-        leadIn: "Open Projects.",
+        leadIn: "Terminals that follow their folder.",
         heading: "Open Projects",
         anchor: "open-projects",
         keySentences: [

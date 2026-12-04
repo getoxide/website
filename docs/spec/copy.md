@@ -166,7 +166,7 @@ Group key sentence: Open a Project, open as many clean shells as you like in its
 
 | README lead-in | Heading | Anchor | Key sentences |
 | --- | --- | --- | --- |
-| Open Projects. | Open Projects | `#open-projects` | The sidebar lists the Open Projects and, under each, its Terminals. A New terminal control on a Project opens a fresh shell already in its folder. |
+| Terminals that follow their folder. | Open Projects | `#open-projects` | The sidebar lists the Open Projects and, under each, its Terminals. A New terminal control on a Project opens a fresh shell already in its folder. |
 | Many terminals. | Many terminals | `#many-terminals` | Run a server, an agent CLI and a test watcher side by side. The selected Terminal fills the centre; switching keeps each one's scrollback, working directory and running process. |
 | Command blocks. | Command blocks | `#command-blocks` | The Warp-like grouping of command, output and exit status. Each Command block belongs to a persistent shell session. |
 
