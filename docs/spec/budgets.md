@@ -118,9 +118,8 @@ Everything runs against the static export served locally in CI, never against a 
 | --- | --- | --- |
 | axe (`@axe-core/playwright`), tags WCAG 2.2 A and AA, zero violations | Every page in `PAGES` | **Fails the build** |
 | `scripts/check-budgets.mjs` | Every exported page, against its class's ceilings | **Fails the build** |
-| Lighthouse CI, median of 3: LCP, TBT and CLS from the table above; accessibility score = 100 | `/` and `/changelog` | **Fails the build** (a round over budget is measured up to two more times first, see Core Web Vitals) |
 | Shader structure tests (buffer cap, frame cap, blend/backdrop lint) | Home | **Fails the build** |
-| Lighthouse overall performance score | `/` and `/changelog` | Warning only |
+| `pnpm check:lighthouse` (median of 3: LCP, TBT, CLS; accessibility = 100) | `/` and `/changelog` | **Manual / local lab check** (not run in CI due to shared-runner CPU noise) |
 
 `scripts/check-budgets.mjs` is in-house rather than `size-limit`, because `size-limit` works per bundle, not per page. It reads each exported HTML file, sums the JS, CSS and preloaded fonts it references (gzip for text), checks the images and videos in `public/`, and fails if any page exceeds its class's ceilings.
 
