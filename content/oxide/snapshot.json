@@ -87,49 +87,49 @@
       "prerelease": false,
       "assets": {
         "macos": {
-          "name": null,
-          "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.3",
-          "size": null
+          "name": "Oxide_1.0.3_aarch64.dmg",
+          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide_1.0.3_aarch64.dmg",
+          "size": 20386816
         },
         "windows": {
-          "name": null,
-          "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.3",
-          "size": null
+          "name": "Oxide_1.0.3_x64-setup.exe",
+          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide_1.0.3_x64-setup.exe",
+          "size": 13113990
         },
         "windowsArm64": {
-          "name": null,
-          "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.3",
-          "size": null
+          "name": "Oxide_1.0.3_arm64-setup.exe",
+          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide_1.0.3_arm64-setup.exe",
+          "size": 11758806
         },
         "linux": {
-          "name": null,
-          "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.3",
-          "size": null
+          "name": "Oxide_1.0.3_amd64.AppImage",
+          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide_1.0.3_amd64.AppImage",
+          "size": 27740664
         },
         "linuxDeb": {
-          "name": null,
-          "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.3",
-          "size": null
+          "name": "Oxide_1.0.3_amd64.deb",
+          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide_1.0.3_amd64.deb",
+          "size": 30353586
         },
         "linuxRpm": {
-          "name": null,
-          "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.3",
-          "size": null
+          "name": "Oxide-1.0.3-1.x86_64.rpm",
+          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide-1.0.3-1.x86_64.rpm",
+          "size": 31204656
         },
         "linuxArm64": {
-          "name": null,
-          "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.3",
-          "size": null
+          "name": "Oxide_1.0.3_aarch64.AppImage",
+          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide_1.0.3_aarch64.AppImage",
+          "size": 28142088
         },
         "linuxArm64Deb": {
-          "name": null,
-          "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.3",
-          "size": null
+          "name": "Oxide_1.0.3_arm64.deb",
+          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide_1.0.3_arm64.deb",
+          "size": 31216436
         },
         "linuxArm64Rpm": {
-          "name": null,
-          "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.3",
-          "size": null
+          "name": "Oxide-1.0.3-1.aarch64.rpm",
+          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide-1.0.3-1.aarch64.rpm",
+          "size": 31903537
         }
       }
     },
@@ -138,7 +138,7 @@
       "Windows (x64, arm64)",
       "Linux (x64, arm64)"
     ],
-    "platformsFrom": "readme"
+    "platformsFrom": "release"
   },
   "changelog": [
     {
