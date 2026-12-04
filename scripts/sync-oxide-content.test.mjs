@@ -289,6 +289,37 @@ describe("releaseData", () => {
     expect(data.release.latest?.tag).toBe("v1.0.0-rc.2");
   });
 
+  it("prefers the R2 manifest when its tag matches the newest release and ignores mismatched tags", () => {
+    const manifest = {
+      tag: "v1.1.0",
+      assets: {
+        "Oxide_1.1.0_aarch64.dmg": {
+          url: "https://updates.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_aarch64.dmg",
+          size: 105_000_000,
+        },
+      },
+    };
+    const matched = releaseData([release("v1.1.0", { assets: [] })], {
+      install: INSTALL,
+      manifest,
+    });
+    expect(matched.release.latest?.assets.macos).toEqual({
+      name: "Oxide_1.1.0_aarch64.dmg",
+      url: "https://updates.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_aarch64.dmg",
+      size: 105_000_000,
+    });
+
+    const mismatched = releaseData([release("v1.2.0", { assets: [] })], {
+      install: INSTALL,
+      manifest,
+    });
+    expect(mismatched.release.latest?.assets.macos).toEqual({
+      name: null,
+      url: `${PAGE}/v1.2.0`,
+      size: null,
+    });
+  });
+
   it("an asset it cannot resolve falls back to the release page", () => {
     const data = releaseData(
       [

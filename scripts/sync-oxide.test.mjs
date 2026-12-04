@@ -211,7 +211,7 @@ const STABLE = {
 
 async function run(
   files,
-  { ref, releases = [], releasesError, local, logs = [] } = {},
+  { ref, releases = [], releasesError, manifest = null, local, logs = [] } = {},
 ) {
   const fetched = [];
   const written = new Map();
@@ -229,6 +229,7 @@ async function run(
       if (releasesError) throw new Error(releasesError);
       return releases;
     },
+    fetchReleaseManifest: async () => manifest,
     writeFile: async (path, data) => written.set(path, Buffer.from(data)),
     log: (line) => logs.push(line),
   });
@@ -332,6 +333,37 @@ describe("syncOxide: snapshot", () => {
     });
     expect(result.unlisted).toEqual(["Open Project"]);
     expect(logs).toContain("Glossary terms not on the site: Open Project");
+  });
+
+  it("resolves installer URLs and sizes from the R2 manifest when GitHub release has no binary assets", async () => {
+    const manifest = {
+      tag: "v1.1.0",
+      assets: {
+        "Oxide_1.1.0_aarch64.dmg": {
+          url: "https://updates.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_aarch64.dmg",
+          size: 101_000_000,
+        },
+        "Oxide_1.1.0_x64-setup.exe": {
+          url: "https://updates.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_x64-setup.exe",
+          size: 88_000_000,
+        },
+      },
+    };
+    const { snapshot } = await run(source(), {
+      releases: [{ ...STABLE, assets: [] }],
+      manifest,
+    });
+    expect(snapshot.release.state).toBe("stable");
+    expect(snapshot.release.latest.assets.macos).toEqual({
+      name: "Oxide_1.1.0_aarch64.dmg",
+      url: "https://updates.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_aarch64.dmg",
+      size: 101_000_000,
+    });
+    expect(snapshot.release.latest.assets.windows).toEqual({
+      name: "Oxide_1.1.0_x64-setup.exe",
+      url: "https://updates.getoxide.dev/releases/v1.1.0/Oxide_1.1.0_x64-setup.exe",
+      size: 88_000_000,
+    });
   });
 
   it("writes the release state and the changelog", async () => {

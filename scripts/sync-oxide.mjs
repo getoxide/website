@@ -265,6 +265,10 @@ export function rewriteLinks(markdown, ref, file = "README.md") {
 /** GitHub's page listing every Oxide release. */
 export const RELEASES_URL = `https://github.com/${OXIDE_REPO}/releases`;
 
+/** Cloudflare R2 manifest for the latest stable Oxide release installers. */
+export const R2_MANIFEST_URL =
+  "https://updates.getoxide.dev/releases/latest.json";
+
 /**
  * The installers Oxide ships, and the OS/architecture each one means
  * (Copy deck, Tokens: `⟨platforms⟩`).
@@ -385,9 +389,22 @@ function noteSection(body, name) {
   return section.join("\n").trim() || null;
 }
 
-/** The exact installer asset of a release, or the release page instead. */
-function installer(release, version, { file }) {
+/** The exact installer asset of a release (from R2 manifest or GitHub), or the release page instead. */
+function installer(release, version, { file }, manifest) {
   const name = file(version);
+  if (manifest && manifest.tag === release.tag_name) {
+    const r2Asset = manifest.assets?.[name];
+    if (
+      r2Asset &&
+      typeof r2Asset.url === "string" &&
+      r2Asset.url.trim() &&
+      typeof r2Asset.size === "number" &&
+      Number.isFinite(r2Asset.size) &&
+      r2Asset.size >= 0
+    ) {
+      return { name, url: r2Asset.url, size: r2Asset.size };
+    }
+  }
   const asset = release.assets?.find((a) => a.name === name);
   return asset
     ? { name, url: asset.browser_download_url, size: asset.size }
@@ -447,11 +464,12 @@ function readmePlatforms(install) {
 
 /**
  * Release state, latest release, platforms and the stable-only changelog,
- * from the GitHub Releases API (`GET /repos/{repo}/releases`).
+ * from the GitHub Releases API (`GET /repos/{repo}/releases`) and, when
+ * available for the matching tag, the Cloudflare R2 manifest.
  * @param {any[]} releases
- * @param {{ install: string }} readme the `site:install` section
+ * @param {{ install: string, manifest?: any }} options
  */
-export function releaseData(releases, { install }) {
+export function releaseData(releases, { install, manifest = null }) {
   const published = releases
     .filter((r) => !r.draft)
     .sort((a, b) => b.published_at.localeCompare(a.published_at));
@@ -470,7 +488,7 @@ export function releaseData(releases, { install }) {
   if (newest) {
     const version = newest.tag_name.replace(/^v/, "");
     const assets = Object.fromEntries(
-      INSTALLERS.map((i) => [i.key, installer(newest, version, i)]),
+      INSTALLERS.map((i) => [i.key, installer(newest, version, i, manifest)]),
     );
     latest = {
       version,
@@ -717,6 +735,7 @@ export function buildSnapshot({
   readme,
   glossary,
   releases,
+  manifest = null,
   local,
 }) {
   // A tag never moves; `main` does, so pin every rewritten link to the commit
@@ -733,6 +752,7 @@ export function buildSnapshot({
   const { concepts, unlisted } = extractConcepts(glossary);
   const { release, changelog, unresolved } = releaseData(releases, {
     install: readmeData.install,
+    manifest,
   });
   const snapshot = {
     source: { repo: OXIDE_REPO, ref, commit, ...(local ? { local } : {}) },
@@ -768,6 +788,7 @@ export function buildSnapshot({
  *   fetchFile: (ref: string, path: string) => Promise<Buffer>,
  *   fetchCommit: (ref: string) => Promise<string>,
  *   fetchReleases: () => Promise<any[]>,
+ *   fetchReleaseManifest?: () => Promise<any>,
  *   writeFile?: (path: string, data: Buffer | string) => Promise<void>,
  *   writeFiles?: (outputs: [string, Buffer | string][]) => Promise<void>,
  *   log?: (line: string) => void,
@@ -779,6 +800,7 @@ export async function syncOxide({
   fetchFile,
   fetchCommit,
   fetchReleases,
+  fetchReleaseManifest = async () => null,
   writeFile,
   writeFiles,
   log = () => {},
@@ -786,10 +808,11 @@ export async function syncOxide({
   const releases = await fetchReleases();
   const ref = requested ?? latestStableTag(releases) ?? OXIDE_REF;
   const commit = local?.commit ?? (await fetchCommit(ref));
-  const [brand, readme, glossary] = await Promise.all([
+  const [brand, readme, glossary, manifest] = await Promise.all([
     brandOutputs(commit, fetchFile),
     fetchFile(commit, "README.md"),
     fetchFile(commit, "GLOSSARY.md"),
+    fetchReleaseManifest(),
   ]);
   const { snapshot, unlisted, unresolved } = buildSnapshot({
     ref,
@@ -797,6 +820,7 @@ export async function syncOxide({
     readme: readme.toString("utf8"),
     glossary: glossary.toString("utf8"),
     releases,
+    manifest,
     local,
   });
 
@@ -893,6 +917,19 @@ async function fetchReleases() {
 }
 
 /**
+ * Fetches the Cloudflare R2 release manifest (`latest.json`). Returns `null`
+ * on 404 (e.g. before the first R2-hosted release is published).
+ */
+async function fetchR2Manifest() {
+  const res = await fetch(R2_MANIFEST_URL, {
+    headers: { "user-agent": "oxide-website-sync" },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`R2 manifest answered ${res.status}`);
+  return res.json();
+}
+
+/**
  * Writes every output to a temp file first, then renames them into place, so
  * a failure while fetching or staging leaves the committed files untouched.
  * All-or-nothing across files: the renames happen only after every temp file
@@ -970,6 +1007,7 @@ async function main() {
     fetchFile: local?.fetchFile ?? fetchRaw,
     fetchCommit: fetchCommitOf,
     fetchReleases,
+    fetchReleaseManifest: fetchR2Manifest,
     writeFiles: (outputs) => writeOutputsAtomically(root, outputs),
     log: (line) => console.log(line),
   });
