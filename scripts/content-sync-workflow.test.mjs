@@ -87,4 +87,20 @@ describe("content-sync workflow", () => {
   it("puts unresolved installer warnings in the summary too", () => {
     expect(wf).toContain('grep -q "installer asset" sync.log');
   });
+
+  it("uses a GitHub App token for checkout and PRs and enables squash auto-merge", () => {
+    expect(at("actions/create-github-app-token")).toBeLessThan(
+      at("actions/checkout"),
+    );
+    expect(wf).toContain("secrets.WEBSITE_SYNC_APP_ID");
+    expect(wf).toContain("secrets.WEBSITE_SYNC_APP_PRIVATE_KEY");
+    expect(wf).toContain("token: ${{ steps.app-token.outputs.token }}");
+
+    const prStep = stepOf("gh pr create");
+    expect(prStep).toContain("GH_TOKEN: ${{ steps.app-token.outputs.token }}");
+    expect(at("gh pr create")).toBeLessThan(
+      at('gh pr merge --auto --squash "$pr_url"'),
+    );
+    expect(wf).not.toContain("closing & reopening the PR");
+  });
 });
