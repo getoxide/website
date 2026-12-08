@@ -1,8 +1,8 @@
 {
   "source": {
     "repo": "getoxide/oxide",
-    "ref": "v1.0.3",
-    "commit": "72d9c6e6f4fbbb2848e0d32aeff7f0ab177ab4b5"
+    "ref": "v1.0.4",
+    "commit": "75058a89212e9182e0d92caaa0b94cd584db0f2b"
   },
   "readme": {
     "definition": "Oxide is a free, open-source desktop terminal app that knows your GitHub Projects: open as many clean terminals as you like and run whatever you want in them; a terminal in a Project's folder joins that Project, with its GitHub Issues, pull requests and files at hand.",
@@ -27,7 +27,7 @@
     "install": "| Platform | File | Notes |\n| --- | --- | --- |\n| macOS (Apple Silicon) | [`Oxide.dmg`](https://github.com/getoxide/oxide/releases/latest/download/Oxide.dmg) | Drag Oxide onto Applications. |\n| Windows 10/11 (x64) | [`Oxide-x64.exe`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-x64.exe) | NSIS installer. |\n| Windows 11 (arm64) | [`Oxide-arm64.exe`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-arm64.exe) | NSIS installer. |\n| Linux (x64) | [`Oxide-x64.AppImage`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-x64.AppImage), [`.deb`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-x64.deb) or [`.rpm`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-x64.rpm) | |\n| Linux (arm64) | [`Oxide-arm64.AppImage`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-arm64.AppImage), [`.deb`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-arm64.deb) or [`.rpm`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-arm64.rpm) | |",
     "requirements": "`git` is required. The [GitHub CLI](https://cli.github.com) (`gh`, logged in) is optional and enables the pull request and Issues features. Anything else you run in a terminal, an agent CLI included, is installed and logged in the way it is outside Oxide.",
     "quickStart": "1. Launch Oxide: a terminal opens in your home folder. For another, click **New terminal** (or press ⌘N): pick Home or a Project, or add a Project from a folder, create one with `git init`, or clone a repository (from a URL, or one of your GitHub repositories through `gh`).\n2. You get a shell in that folder. Run whatever you want, `claude` or `codex` included.\n3. Open as many terminals as you like and switch between them in the sidebar. It lists your terminals, each under the Project its folder is in, and follows them as you `cd` from one folder to another.\n4. The selected terminal's Project gives the rest of the window: **Files** below the terminals in the sidebar, and the right dock for **Issues** and **Pull request**.",
-    "faq": "**What is Oxide?**\nOxide is a free, open-source desktop terminal app that knows your GitHub Projects: open as many clean terminals as you like and run whatever you want in them; a terminal in a Project's folder joins that Project, with its Issues, pull requests and files at hand.\n\nOxide is not a coding agent and does not drive one: a terminal is a plain shell. Oxide is not affiliated with Oxide Computer Company.\n\n**Do I need an API key?**\nNo. Oxide has no account and no key. Whatever you run in a terminal uses its own login, exactly as it does anywhere else.\n\n**Does Oxide send my code anywhere?**\nOxide has no telemetry and no server. It talks to GitHub only through your own `gh` login, when you open Issues or Pull request.\n\n**Can I run Claude Code or Codex in it?**\nYes: type `claude` or `codex` in a terminal like any other command. Oxide adds nothing around it.\n\n**Which platforms are supported?**\nOfficial builds target macOS on Apple Silicon, Windows (x64 and arm64) and Linux (x64 and arm64, as an AppImage, `.deb` and `.rpm`). Linux is new, so expect more rough edges there than on macOS and Windows.\n\n**Is it free?**\nYes. Oxide is open source under the [MIT License](https://github.com/getoxide/oxide/blob/v1.0.3/LICENSE)."
+    "faq": "**What is Oxide?**\nOxide is a free, open-source desktop terminal app that knows your GitHub Projects: open as many clean terminals as you like and run whatever you want in them; a terminal in a Project's folder joins that Project, with its Issues, pull requests and files at hand.\n\nOxide is not a coding agent and does not drive one: a terminal is a plain shell. Oxide is not affiliated with Oxide Computer Company.\n\n**Do I need an API key?**\nNo. Oxide has no account and no key. Whatever you run in a terminal uses its own login, exactly as it does anywhere else.\n\n**Does Oxide send my code anywhere?**\nOxide has no telemetry and no server. It talks to GitHub only through your own `gh` login, when you open Issues or Pull request.\n\n**Can I run Claude Code or Codex in it?**\nYes: type `claude` or `codex` in a terminal like any other command. Oxide adds nothing around it.\n\n**Which platforms are supported?**\nOfficial builds target macOS on Apple Silicon, Windows (x64 and arm64) and Linux (x64 and arm64, as an AppImage, `.deb` and `.rpm`). Linux is new, so expect more rough edges there than on macOS and Windows.\n\n**Is it free?**\nYes. Oxide is open source under the [MIT License](https://github.com/getoxide/oxide/blob/v1.0.4/LICENSE)."
   },
   "concepts": [
     {
@@ -38,7 +38,7 @@
     {
       "term": "Terminal",
       "id": "terminal",
-      "definition": "A shell session in a folder, shown in the centre of the window and listed in the sidebar. It belongs to the innermost known Project whose folder contains the folder its shell is in, or to no Project; this changes at the shell prompt as the user moves with `cd` (a `cd` inside a running command moves nothing), and at once when a Project containing its folder is added (ADR-0027). A projectless Terminal shows its folder (`~`, `~/Desktop`) above its name. New Terminals are named `Terminal N`, numbered across all Terminals. Core owns each shell, independent of the UI layer, so switching to another Terminal and back shows the same scrollback and a still-running process keeps running. A Terminal can be renamed in place from the sidebar (double-click, Force Click or Rename on its menu, as a file in the Finder) and closed there. Until it is renamed, its sidebar row shows the program a long-running command runs (`dnf` for `sudo dnf update`) and its default name again once the shell is idle; the name is a label read from the command line, not a status. The shell is the user's own zsh (with their startup files, so aliases, `PATH` and plugins load as in any terminal) where zsh is their login shell, else bash; PowerShell on Windows. Ctrl+C reaches the running program as a key. It is a plain shell that Oxide does not interpret: whatever the user runs in it, an agent CLI included, runs with no Oxide launch flags, prompts, statuses or permissions. Terminals end when the user closes them or when Oxide quits. With **Session restore** on, the next launch reopens them with their names, folder and recent Command blocks, in new shells. See ADR-0018 and ADR-0023."
+      "definition": "A shell session in a folder, shown in the centre of the window and listed in the sidebar. It belongs to the innermost known Project whose folder contains the folder its shell is in, or to no Project; this changes at the shell prompt as the user moves with `cd` (a `cd` inside a running command moves nothing), and at once when a Project containing its folder is added (ADR-0027). A projectless Terminal shows its folder (`~`, `~/Desktop`) above its name. New Terminals are named `Terminal N`, numbered across all Terminals. Core owns each shell, independent of the UI layer, so switching to another Terminal and back shows the same scrollback and a still-running process keeps running. A Terminal can be renamed in place from the sidebar (double-click, Force Click or Rename on its menu, as a file in the Finder) and closed there. Until it is renamed, its sidebar row shows the program a long-running command runs (`dnf` for `sudo dnf update`) and its default name again once the shell is idle; the name is a label, not a status. For an agent CLI it recognises (from the command, the shell's foreground process or what it prints, so `cc` aliased to `claude` counts) the row shows the agent's icon and, as its name, the session name the agent puts in the window title, else the agent's name (`Claude Code`, also after `/clear`); both are cosmetic and change nothing in how the Terminal behaves (ADR-0028). The shell is the user's own zsh (with their startup files, so aliases, `PATH` and plugins load as in any terminal) where zsh is their login shell, else bash; PowerShell on Windows. Ctrl+C reaches the running program as a key. It is a plain shell that Oxide does not interpret: whatever the user runs in it, an agent CLI included, runs with no Oxide launch flags, prompts or permissions; the only thing Oxide listens for is the **Terminal status** it reports. Terminals end when the user closes them or when Oxide quits. With **Session restore** on, the next launch reopens them with their names, folder and recent Command blocks, in new shells. See ADR-0018 and ADR-0023."
     },
     {
       "term": "Command block",
@@ -80,56 +80,56 @@
     "state": "stable",
     "releasesUrl": "https://github.com/getoxide/oxide/releases",
     "latest": {
-      "version": "1.0.3",
-      "tag": "v1.0.3",
-      "date": "2026-12-04",
-      "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.3",
+      "version": "1.0.4",
+      "tag": "v1.0.4",
+      "date": "2026-12-07",
+      "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.4",
       "prerelease": false,
       "assets": {
         "macos": {
-          "name": "Oxide_1.0.3_aarch64.dmg",
-          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide_1.0.3_aarch64.dmg",
-          "size": 20386816
+          "name": "Oxide_1.0.4_aarch64.dmg",
+          "url": "https://dl.getoxide.dev/releases/v1.0.4/Oxide_1.0.4_aarch64.dmg",
+          "size": 22063104
         },
         "windows": {
-          "name": "Oxide_1.0.3_x64-setup.exe",
-          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide_1.0.3_x64-setup.exe",
-          "size": 13113990
+          "name": "Oxide_1.0.4_x64-setup.exe",
+          "url": "https://dl.getoxide.dev/releases/v1.0.4/Oxide_1.0.4_x64-setup.exe",
+          "size": 14566976
         },
         "windowsArm64": {
-          "name": "Oxide_1.0.3_arm64-setup.exe",
-          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide_1.0.3_arm64-setup.exe",
-          "size": 11758806
+          "name": "Oxide_1.0.4_arm64-setup.exe",
+          "url": "https://dl.getoxide.dev/releases/v1.0.4/Oxide_1.0.4_arm64-setup.exe",
+          "size": 13064394
         },
         "linux": {
-          "name": "Oxide_1.0.3_amd64.AppImage",
-          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide_1.0.3_amd64.AppImage",
-          "size": 27740664
+          "name": "Oxide_1.0.4_amd64.AppImage",
+          "url": "https://dl.getoxide.dev/releases/v1.0.4/Oxide_1.0.4_amd64.AppImage",
+          "size": 29600248
         },
         "linuxDeb": {
-          "name": "Oxide_1.0.3_amd64.deb",
-          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide_1.0.3_amd64.deb",
-          "size": 30353586
+          "name": "Oxide_1.0.4_amd64.deb",
+          "url": "https://dl.getoxide.dev/releases/v1.0.4/Oxide_1.0.4_amd64.deb",
+          "size": 32553406
         },
         "linuxRpm": {
-          "name": "Oxide-1.0.3-1.x86_64.rpm",
-          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide-1.0.3-1.x86_64.rpm",
-          "size": 31204656
+          "name": "Oxide-1.0.4-1.x86_64.rpm",
+          "url": "https://dl.getoxide.dev/releases/v1.0.4/Oxide-1.0.4-1.x86_64.rpm",
+          "size": 33462472
         },
         "linuxArm64": {
-          "name": "Oxide_1.0.3_aarch64.AppImage",
-          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide_1.0.3_aarch64.AppImage",
-          "size": 28142088
+          "name": "Oxide_1.0.4_aarch64.AppImage",
+          "url": "https://dl.getoxide.dev/releases/v1.0.4/Oxide_1.0.4_aarch64.AppImage",
+          "size": 29989384
         },
         "linuxArm64Deb": {
-          "name": "Oxide_1.0.3_arm64.deb",
-          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide_1.0.3_arm64.deb",
-          "size": 31216436
+          "name": "Oxide_1.0.4_arm64.deb",
+          "url": "https://dl.getoxide.dev/releases/v1.0.4/Oxide_1.0.4_arm64.deb",
+          "size": 33485754
         },
         "linuxArm64Rpm": {
-          "name": "Oxide-1.0.3-1.aarch64.rpm",
-          "url": "https://dl.getoxide.dev/releases/v1.0.3/Oxide-1.0.3-1.aarch64.rpm",
-          "size": 31903537
+          "name": "Oxide-1.0.4-1.aarch64.rpm",
+          "url": "https://dl.getoxide.dev/releases/v1.0.4/Oxide-1.0.4-1.aarch64.rpm",
+          "size": 34238199
         }
       }
     },
@@ -141,6 +141,15 @@
     "platformsFrom": "release"
   },
   "changelog": [
+    {
+      "version": "1.0.4",
+      "tag": "v1.0.4",
+      "date": "2026-12-07",
+      "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.4",
+      "breaking": null,
+      "features": "- **app:** show terminal status on sidebar rows ([#734](https://github.com/getoxide/oxide/pull/734))\n- **app:** name agent Terminals after the agent and its session ([#733](https://github.com/getoxide/oxide/pull/733))\n- **app:** refine active pane indicator, editor gutter, and add Java + custom LSP support ([#731](https://github.com/getoxide/oxide/pull/731))\n- **app:** expand top menu bar and render in Linux/Windows titlebar ([#726](https://github.com/getoxide/oxide/pull/726))\n- **editor:** VS Code / Zed-grade Code workspace editing experience ([#720](https://github.com/getoxide/oxide/pull/720))\n- **terminal:** confirm before closing terminals with running programs ([#701](https://github.com/getoxide/oxide/pull/701))",
+      "fixes": "- **app:** make terminal working spinner crisp and smooth ([#737](https://github.com/getoxide/oxide/pull/737))\n- **deps:** bump serde_json to 1.0.157 for RUSTSEC-2026-0649 and 0650 ([#735](https://github.com/getoxide/oxide/pull/735))\n- **settings:** avoid clipping custom LSP language placeholder ([#732](https://github.com/getoxide/oxide/pull/732))\n- **app:** fix terminal bracket input, split resize bar, non-project Code open, completion dismiss, and active indicator ([#730](https://github.com/getoxide/oxide/pull/730))\n- **editor:** filter and rank completions, add HTML tag auto-close, and keep LSP install controls visible in split view ([#725](https://github.com/getoxide/oxide/pull/725))\n- **app:** redesign language popover, improve LSP errors, and optimize GitHub sidebar scrolling for 120Hz ([#724](https://github.com/getoxide/oxide/pull/724))\n- **terminal:** isolate non-ASCII cells so animations do not shift columns ([#723](https://github.com/getoxide/oxide/pull/723))\n- **editor:** surface LSP exit reason and redesign language popover ([#722](https://github.com/getoxide/oxide/pull/722))\n- **terminal:** silence spurious ESRCH and close-race warnings on shutdown ([#721](https://github.com/getoxide/oxide/pull/721))\n- **terminal:** paste copied images as paths and keep agent exit output ([#719](https://github.com/getoxide/oxide/pull/719))\n- **ui:** reopen the main window where it was, maximized on first launch ([#704](https://github.com/getoxide/oxide/pull/704))\n- **ui:** show the agent icon in the sidebar for aliased agent commands ([#703](https://github.com/getoxide/oxide/pull/703))\n- **terminal:** complete only the typed folder's files in a hidden-bar menu ([#702](https://github.com/getoxide/oxide/pull/702))\n- **workspace:** free Cmd/Ctrl-W and quit when the window closes ([#700](https://github.com/getoxide/oxide/pull/700))\n- **editor:** stop the crash when opening a file with a language server ([#699](https://github.com/getoxide/oxide/pull/699))\n- **terminal:** prevent stray composer newlines, auto-focus input, and open links ([#698](https://github.com/getoxide/oxide/pull/698))\n- **security:** harden git commands, lsp trust, updater, and terminal paste ([#696](https://github.com/getoxide/oxide/pull/696))"
+    },
     {
       "version": "1.0.3",
       "tag": "v1.0.3",
