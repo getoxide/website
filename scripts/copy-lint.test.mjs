@@ -101,6 +101,13 @@ describe("lintCopy: banned phrases", () => {
     const main = `<div role="img" aria-label="Oxide" data-capture=""><p>the best GUI</p></div>`;
     expect(lint("/changelog", html({ main }))).toEqual([]);
   });
+
+  it("ignores derived Snapshot prose while still linting site-owned siblings", () => {
+    const main = `<div data-derived=""><p>the only thing Oxide listens for</p><p>A desktop GUI.</p></div><p>The best way</p>`;
+    expect(lint("/docs/concepts", html({ main }))).toEqual([
+      `/docs/concepts: banned phrase "the best" in "The best way"`,
+    ]);
+  });
 });
 
 describe("lintCopy: GUI", () => {

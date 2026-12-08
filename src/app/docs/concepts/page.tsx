@@ -48,7 +48,7 @@ export default function ConceptsPage() {
                   {term}
                 </AnchoredHeading>
               </div>
-              <Prose id={`${id}-definition`}>
+              <Prose id={`${id}-definition`} derived>
                 <Markdown source={definition} conceptLinks={seen[i]} />
               </Prose>
             </section>

@@ -50,6 +50,12 @@ const GUI = /\bGUIs?\b/i;
 export { markdownText };
 
 /**
+ * Derived Snapshot prose (`data-derived`) is authored in `getoxide/oxide`, not
+ * in this repo's copy deck, so Rules 2 and 3 only check site-owned copy.
+ */
+const isDerived = (node) => attrOf(node, "data-derived") !== null;
+
+/**
  * @param {{ path: string, html: string, definition: string }} page
  *   `definition` is the Snapshot's canonical definition, Markdown.
  * @returns {string[]} one line per broken rule, empty when the copy is clean
@@ -77,8 +83,10 @@ export function lintCopy({ path, html, definition }) {
     }
   }
 
+  const ownedBlocks = blocksOf(document, isDerived);
+
   // Rule 2: no banned phrase.
-  for (const block of blocksOf(document)) {
+  for (const block of ownedBlocks) {
     for (const [phrase, pattern] of BANNED) {
       if (pattern.test(block)) {
         violations.push(`${path}: banned phrase "${phrase}" in "${block}"`);
@@ -87,7 +95,7 @@ export function lintCopy({ path, html, definition }) {
   }
 
   // Rule 3: "GUI" never appears on any page.
-  for (const block of blocksOf(document)) {
+  for (const block of ownedBlocks) {
     if (GUI.test(block)) {
       violations.push(`${path}: "GUI" is not allowed in "${block}"`);
     }

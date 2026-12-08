@@ -28,7 +28,12 @@ export default function FaqPage() {
         <PageHeader title={page.h1} path={page.path} width="wide" />
         <div className={ui.rows}>
           {faq.map(({ question, id, answer }, i) => (
-            <section key={id} className={ui.row} aria-labelledby={id}>
+            <section
+              key={id}
+              className={ui.row}
+              aria-labelledby={id}
+              data-derived=""
+            >
               <div>
                 <AnchoredHeading id={id} label={COPY.anchorLabel(question)}>
                   {question}
