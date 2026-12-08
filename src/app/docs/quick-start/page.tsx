@@ -46,7 +46,7 @@ export default function QuickStartPage() {
               </span>
               {copy.requirements}
             </h2>
-            <Prose>
+            <Prose derived>
               <Markdown source={requirements} conceptLinks={seen[1]} />
             </Prose>
           </section>
@@ -57,7 +57,7 @@ export default function QuickStartPage() {
               </span>
               {copy.steps}
             </h2>
-            <Prose>
+            <Prose derived>
               <Markdown source={steps} conceptLinks={seen[2]} />
             </Prose>
           </section>

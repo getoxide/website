@@ -93,10 +93,12 @@ export function Changelog({ snapshot }: { snapshot: Snapshot }) {
                     <h3 className={`${styles.group} ${styles[group]}`}>
                       {copy.groups[group]}
                     </h3>
-                    <Markdown
-                      source={notes}
-                      conceptLinks={seen.get(`${entry.version}/${group}`)}
-                    />
+                    <div data-derived="">
+                      <Markdown
+                        source={notes}
+                        conceptLinks={seen.get(`${entry.version}/${group}`)}
+                      />
+                    </div>
                   </Fragment>
                 ) : null;
               })}
