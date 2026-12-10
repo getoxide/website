@@ -55,6 +55,9 @@ if (CONFIG.warning) console.warn(`Measurement: ${CONFIG.warning}`);
 /** The site code of Lorenzo's GoatCounter site, or the local fallback. */
 export const GOATCOUNTER_CODE = CONFIG.code;
 
+/** True when built without an explicit production GoatCounter site code. */
+export const GOATCOUNTER_IS_PLACEHOLDER = CONFIG.placeholder;
+
 /** GoatCounter's counter script, loaded async on every page. */
 export const GOATCOUNTER_SCRIPT = "https://gc.zgo.at/count.js";
 

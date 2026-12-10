@@ -118,20 +118,19 @@ test.describe("structured data", () => {
   }
 });
 
-test("every page carries the Search Console verification meta tag", async ({
+test("Search Console verification meta tag ships only when configured (never a placeholder)", async ({
   page,
 }) => {
+  const configured = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
   for (const entry of PAGES_ALL) {
     await page.goto(urlOf(entry));
-    const content = await page
-      .locator('meta[name="google-site-verification"]')
-      .getAttribute("content");
-    expect(content, entry.path).toBeTruthy();
-    // A configured production build must ship the real token; only an
-    // unconfigured local build may ship the documented placeholder.
-    expect(content, entry.path).toBe(
-      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
-        SEARCH_CONSOLE_PLACEHOLDER,
-    );
+    const tag = page.locator('meta[name="google-site-verification"]');
+    if (configured) {
+      await expect(tag, entry.path).toHaveAttribute("content", configured);
+    } else {
+      await expect(tag, entry.path).toHaveCount(0);
+    }
+    const html = await page.content();
+    expect(html, entry.path).not.toContain(SEARCH_CONSOLE_PLACEHOLDER);
   }
 });

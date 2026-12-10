@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { ConsentBanner } from "@/components/ConsentBanner";
 import { COPY } from "@/content/copy";
-import { GOATCOUNTER_ENDPOINT, GOATCOUNTER_SCRIPT } from "@/lib/measurement";
 import { GOOGLE_SITE_VERIFICATION } from "@/lib/verification";
 import "../../content/oxide/brand/oxide-tokens.css";
 import "../styles/tokens.css";
@@ -33,12 +33,13 @@ const code = localFont({
 
 export const viewport: Viewport = { colorScheme: "dark" };
 
-// Search Console verification (Measurement plan #16). Share-card meta lives
-// in `pageMetadata`, because Next replaces rather than merges a page's
+// Search Console verification (Measurement plan #16). Omitted when unconfigured
+// so placeholder tokens are never shipped in exported HTML. Share-card meta
+// lives in `pageMetadata`, because Next replaces rather than merges a page's
 // `openGraph`/`twitter` object over this layout's.
-export const metadata: Metadata = {
-  verification: { google: GOOGLE_SITE_VERIFICATION },
-};
+export const metadata: Metadata = GOOGLE_SITE_VERIFICATION
+  ? { verification: { google: GOOGLE_SITE_VERIFICATION } }
+  : {};
 
 export default function RootLayout({
   children,
@@ -54,12 +55,8 @@ export default function RootLayout({
         </a>
         {/* Each page wraps itself in SiteFrame: header, main, footer. */}
         {children}
-        {/* Measurement plan (#16): the only third-party script, async. */}
-        <script
-          async
-          src={GOATCOUNTER_SCRIPT}
-          data-goatcounter={GOATCOUNTER_ENDPOINT}
-        />
+        {/* Opt-in analytics consent banner: loads GoatCounter only after consent. */}
+        <ConsentBanner />
       </body>
     </html>
   );

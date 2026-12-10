@@ -9,7 +9,8 @@ import { HeroMotion } from "./HeroMotion";
 import { OxideMark } from "./OxideMark";
 import styles from "./Hero.module.css";
 
-const EARLY = `try{document.currentScript.parentElement.setAttribute("data-reveal","")}catch(e){}`;
+// Must match PAUSED_KEY in `@/lib/hero-shader` (asserted in Hero.test.ts).
+const EARLY = `try{var s=document.currentScript.parentElement;s.setAttribute("data-reveal","");if(localStorage.getItem("oxide-hero-paused")==="1")s.setAttribute("data-paused","")}catch(e){}`;
 
 /**
  * The home hero (Copy deck, Home → Hero, frozen; Design system, Animated
@@ -35,7 +36,8 @@ export function Hero({
       <section className={styles.hero} data-hero="" suppressHydrationWarning>
         {/* Runs while the HTML is parsed, before the hero first paints: marks
             a full load (the headline reveal plays; a client navigation never
-            runs this script). */}
+            runs this script) and applies a saved "Pause animation" so a
+            paused visitor never sees a frame of motion. */}
         <script dangerouslySetInnerHTML={{ __html: EARLY }} />
         <div className={styles.gradient} aria-hidden="true" />
         <HeroMotion />

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { CONSENT_KEY } from "../src/lib/consent";
 import {
   CLICK_EVENTS,
   GOATCOUNTER_ENDPOINT,
@@ -7,8 +8,9 @@ import {
 } from "../src/lib/measurement";
 import { REGISTERED, urlOf } from "./pages";
 
-// Measurement plan (#16), Budgets > Third parties: GoatCounter is the only
-// third-party origin, nothing sets a cookie, and the click events are frozen.
+// Opt-in analytics & Zero Third-Party Requests before consent (GDPR Art. 6(1)(a)
+// & Garante Privacy Guidelines of 10 June 2021): nothing contacts any external
+// origin until explicit opt-in, nothing sets a cookie, and click events stay frozen.
 
 /**
  * A stand-in for GoatCounter's count.js, so the suite never depends on the
@@ -21,10 +23,19 @@ const COUNT_JS = `
     const script = document.currentScript;
     const endpoint = script.dataset.goatcounter;
     const send = (params) => new Image().src = endpoint + "?" + new URLSearchParams(params);
+    window.goatcounter = {
+      count: (opts) => send({ p: opts?.path ?? location.pathname }),
+      bind_events: () => {},
+    };
     send({ p: location.pathname });
     document.addEventListener("click", (e) => {
       const el = e.target.closest("[data-goatcounter-click]");
-      if (el) send({ p: el.dataset.goatcounterClick, e: "true" });
+      if (el && window.goatcounter?.count) {
+        window.goatcounter.count({ path: el.dataset.goatcounterClick });
+        if (window.goatcounter.count.toString().includes("send")) {
+          send({ p: el.dataset.goatcounterClick, e: "true" });
+        }
+      }
     });
   })();
 `;
@@ -37,15 +48,156 @@ async function stubGoatCounter(page: Page, requests: string[]) {
     requests.push(route.request().url());
     return route.fulfill({ status: 200, contentType: "image/gif", body: "" });
   });
-  // A click must not leave the page (GitHub and release links are external).
+}
+
+async function blockNavigationClicks(page: Page) {
   await page.addInitScript(() =>
-    window.addEventListener("click", (e) => e.preventDefault(), true),
+    window.addEventListener(
+      "click",
+      (e) => {
+        const a = (e.target as Element | null)?.closest("a");
+        if (a) e.preventDefault();
+      },
+      true,
+    ),
   );
 }
 
-test.describe("measurement on every page", () => {
+async function grantConsent(page: Page) {
+  await page.addInitScript((key) => {
+    localStorage.setItem(key, JSON.stringify({ v: "granted", t: Date.now() }));
+  }, CONSENT_KEY);
+}
+
+test.describe("zero third-party requests before consent", () => {
   for (const entry of REGISTERED) {
-    test(`${entry.path}: counts one page view, contacts only the site and GoatCounter, sets no cookie`, async ({
+    test(`${entry.path}: makes zero third-party requests, sets no cookie, and shows the consent banner`, async ({
+      page,
+      context,
+      baseURL,
+    }) => {
+      const origins = new Set<string>();
+      page.on("request", (request) => {
+        const { protocol, origin } = new URL(request.url());
+        if (protocol === "http:" || protocol === "https:") origins.add(origin);
+      });
+
+      await page.goto(urlOf(entry));
+      await page.waitForLoadState("load");
+
+      const siteOrigin = new URL(baseURL!).origin;
+      expect([...origins].filter((o) => o !== siteOrigin)).toEqual([]);
+      expect(await context.cookies()).toEqual([]);
+      expect(await page.evaluate(() => document.cookie)).toBe("");
+      await expect(
+        page.locator(`script[src="${GOATCOUNTER_SCRIPT}"]`),
+      ).toHaveCount(0);
+
+      const banner = page.getByRole("region", { name: "Analytics consent" });
+      await expect(banner).toBeVisible();
+      await expect(
+        banner.getByRole("button", { name: "Reject", exact: true }),
+      ).toBeVisible();
+      await expect(
+        banner.getByRole("button", { name: "Accept analytics" }),
+      ).toBeVisible();
+      await expect(
+        banner.getByRole("button", { name: "Close and reject analytics" }),
+      ).toBeVisible();
+    });
+  }
+});
+
+test.describe("consent banner choices and revocation", () => {
+  test("rejecting or closing saves denied consent, hides the banner across reloads, and makes zero third-party requests", async ({
+    page,
+    baseURL,
+  }) => {
+    const origins = new Set<string>();
+    page.on("request", (request) => {
+      const { protocol, origin } = new URL(request.url());
+      if (protocol === "http:" || protocol === "https:") origins.add(origin);
+    });
+
+    await page.goto("/privacy");
+    const banner = page.getByRole("region", { name: "Analytics consent" });
+    await expect(banner).toBeVisible();
+    await banner.getByRole("button", { name: "Reject", exact: true }).click();
+    await expect(banner).toBeHidden();
+
+    const stored = await page.evaluate(
+      (k) => localStorage.getItem(k),
+      CONSENT_KEY,
+    );
+    expect(JSON.parse(stored!).v).toBe("denied");
+
+    await page.reload();
+    await expect(banner).toBeHidden();
+    const siteOrigin = new URL(baseURL!).origin;
+    expect([...origins].filter((o) => o !== siteOrigin)).toEqual([]);
+
+    // Reopen via footer "Cookie preferences" and close with "×" (equivalent to Reject).
+    await page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "Cookie preferences" })
+      .click();
+    await expect(banner).toBeVisible();
+    await banner
+      .getByRole("button", { name: "Close and reject analytics" })
+      .click();
+    await expect(banner).toBeHidden();
+    expect([...origins].filter((o) => o !== siteOrigin)).toEqual([]);
+  });
+
+  test("accepting loads GoatCounter immediately, and revoking from footer preferences disables it", async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    const counted: string[] = [];
+    const origins = new Set<string>();
+    page.on("request", (request) => {
+      const { protocol, origin } = new URL(request.url());
+      if (protocol === "http:" || protocol === "https:") origins.add(origin);
+    });
+    await stubGoatCounter(page, counted);
+
+    await page.goto("/privacy");
+    const banner = page.getByRole("region", { name: "Analytics consent" });
+    await expect(banner).toBeVisible();
+    expect(counted).toEqual([]);
+
+    await banner.getByRole("button", { name: "Accept analytics" }).click();
+    await expect(banner).toBeHidden();
+    await expect.poll(() => counted.length).toBeGreaterThan(0);
+
+    const allowed = new Set([new URL(baseURL!).origin, ...GOATCOUNTER_ORIGINS]);
+    expect([...origins].filter((o) => !allowed.has(o))).toEqual([]);
+    expect(await context.cookies()).toEqual([]);
+
+    // Revoke via footer link
+    await page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "Cookie preferences" })
+      .click();
+    await expect(banner).toBeVisible();
+    await banner.getByRole("button", { name: "Reject", exact: true }).click();
+    await expect(banner).toBeHidden();
+
+    const stored = await page.evaluate(
+      (k) => localStorage.getItem(k),
+      CONSENT_KEY,
+    );
+    expect(JSON.parse(stored!).v).toBe("denied");
+    await expect(
+      page.locator(`script[src="${GOATCOUNTER_SCRIPT}"]`),
+    ).toHaveCount(0);
+  });
+});
+
+test.describe("measurement after opt-in consent", () => {
+  for (const entry of REGISTERED) {
+    test(`${entry.path}: counts one page view after consent, contacts only site and GoatCounter, sets no cookie`, async ({
       page,
       context,
       baseURL,
@@ -56,6 +208,7 @@ test.describe("measurement on every page", () => {
         const { protocol, origin } = new URL(request.url());
         if (protocol === "http:" || protocol === "https:") origins.add(origin);
       });
+      await grantConsent(page);
       await stubGoatCounter(page, counted);
 
       await page.goto(urlOf(entry));
@@ -114,7 +267,7 @@ test.describe("measurement on every page", () => {
   }
 });
 
-test.describe("click events", () => {
+test.describe("click events after consent", () => {
   const eventsSent = (counted: string[]) =>
     counted
       .map((url) => new URL(url).searchParams)
@@ -124,10 +277,13 @@ test.describe("click events", () => {
   test("the GitHub link in the header sends github-cta from every page", async ({
     page,
   }) => {
+    await grantConsent(page);
+    await blockNavigationClicks(page);
     for (const entry of REGISTERED) {
       const counted: string[] = [];
       await stubGoatCounter(page, counted);
       await page.goto(urlOf(entry));
+      await expect.poll(() => counted.length).toBeGreaterThan(0);
       await page
         .getByRole("banner")
         .locator('a[data-goatcounter-click="github-cta"]')
@@ -144,8 +300,11 @@ test.describe("click events", () => {
       page,
     }) => {
       const counted: string[] = [];
+      await grantConsent(page);
+      await blockNavigationClicks(page);
       await stubGoatCounter(page, counted);
       await page.goto(path);
+      await expect.poll(() => counted.length).toBeGreaterThan(0);
       const events = await page
         .locator("main [data-goatcounter-click]")
         .evaluateAll((els) =>

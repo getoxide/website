@@ -72,7 +72,27 @@ export const COPY = {
       ] satisfies Link[],
     },
     privacy: { label: "Privacy", href: "/privacy" },
+    cookies: { label: "Cookies", href: "/privacy#cookies" },
+    legal: { label: "Legal", href: "/legal" },
     licence: "Licence",
+    cookiePreferences: {
+      label: "Cookie preferences",
+      href: "/privacy#cookies",
+    },
+  },
+
+  /**
+   * Opt-in analytics consent banner (GDPR Art. 6(1)(a) & Garante Privacy
+   * Guidelines of 10 June 2021). Equal prominence for Accept and Reject.
+   */
+  consent: {
+    regionLabel: "Analytics consent",
+    title: "Analytics preferences",
+    closeLabel: "Close and reject analytics",
+    body: "This site sets no cookies and uses no advertising trackers. With your permission, we load cookieless aggregate page-view counts via GoatCounter. No third-party domain is contacted unless you accept.",
+    policyLink: "Privacy & Cookies",
+    reject: "Reject",
+    accept: "Accept analytics",
   },
 
   /**
@@ -294,25 +314,29 @@ export const COPY = {
   },
 
   /**
-   * `/privacy`, build-written (not in the Copy deck): a draft Lorenzo
-   * or Matteo approves in review. Wording constraints from the Measurement plan (#16):
-   * the app has no telemetry, the site counts page views without cookies
-   * through GoatCounter, aggregate only, and never "collects nothing".
+   * `/privacy` (GDPR Art. 13 & Cookie Policy, Art. 122 Italian Privacy Code).
+   * Wording constraints: the app has no telemetry, the site counts page views
+   * without cookies through GoatCounter (opt-in only, aggregate only), and
+   * never "collects nothing".
    */
   privacy: {
-    lead: "What the Oxide app and this website count, and what they don't.",
+    lead: "What the Oxide app and this website process, why, and how to exercise your GDPR rights.",
+    lastUpdated: "December 10, 2026",
+    contactEmail: "privacy@getoxide.dev",
     app: {
       heading: "The Oxide app",
       sentence: "The Oxide app has no telemetry.",
       readmeLead: "Where your code and GitHub requests go is answered in the",
       readmeLink: "Oxide README's FAQ",
+      details:
+        "Automatic update checks contact updates.getoxide.dev and dl.getoxide.dev to look up and download releases. Optional language servers are downloaded only when you explicitly install them, and GitHub features use your own logged-in gh CLI.",
     },
     site: {
       heading: "This website",
       paragraphs: [
-        "This site counts page views with GoatCounter, without cookies. GoatCounter keeps aggregate counts only: no IP address and no visitor ID are stored, so a count never points back to you.",
-        "Clicks on the download and GitHub buttons are counted the same way, as aggregate events. The real number of downloads comes from GitHub's own release statistics, not from this site.",
-        "The site contacts no third party other than GoatCounter. Fonts and images are served from this site, and there are no embeds or other analytics.",
+        "This website is a static site served through Cloudflare Workers and sets no HTTP cookies. Downloadable installers are hosted on dl.getoxide.dev (Cloudflare R2) and mirrored on GitHub Releases.",
+        "With your explicit opt-in consent, this site counts page views with GoatCounter, without cookies. GoatCounter keeps aggregate counts only: no IP address and no visitor ID are stored permanently, so a count never points back to you.",
+        "Clicks on the download and GitHub buttons are counted the same way after consent, as aggregate events. Fonts, icons and images are self-hosted on this site, and no third-party analytics domain is contacted unless you accept.",
       ],
     },
   },
