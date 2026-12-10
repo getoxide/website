@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { SEARCH_CONSOLE_PLACEHOLDER, verificationConfig } from "./verification";
 
-// Issue #29, item 8: the token is env-driven, and a production build either
-// has a real one or says loudly that the placeholder is still shipping.
+// Issue #29, item 8: the token is env-driven. When unset, no placeholder meta
+// tag is emitted, and a production build warns loudly.
 describe("verificationConfig", () => {
   it("uses the env-configured token", () => {
     expect(verificationConfig("abc123", true)).toEqual({
@@ -12,17 +12,18 @@ describe("verificationConfig", () => {
     });
   });
 
-  it("keeps the local fallback outside production", () => {
+  it("omits the token outside production when unset, without a warning", () => {
     expect(verificationConfig(undefined, false)).toEqual({
-      token: SEARCH_CONSOLE_PLACEHOLDER,
+      token: null,
       placeholder: true,
       warning: null,
     });
   });
 
-  it("warns loudly when a production build leaves the token unset", () => {
+  it("warns loudly and omits the token when a production build leaves it unset", () => {
     const config = verificationConfig(undefined, true);
-    expect(config.token).toBe(SEARCH_CONSOLE_PLACEHOLDER);
+    expect(config.token).toBeNull();
+    expect(config.placeholder).toBe(true);
     expect(config.warning).toMatch(/NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION/);
   });
 

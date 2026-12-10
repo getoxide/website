@@ -67,9 +67,7 @@ describe("ClosingCta", () => {
     ]);
   });
 
-  it("counts View on GitHub as the GitHub CTA", () => {
-    expect(render("none")).toMatch(
-      /<a [^>]*href="https:\/\/github.com\/getoxide\/oxide"[^>]*data-goatcounter-click="github-cta"/,
-    );
+  it("carries no third-party tracking attributes", () => {
+    expect(render("none")).not.toContain("data-goatcounter");
   });
 });

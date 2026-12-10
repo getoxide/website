@@ -3,18 +3,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { SiteHeader } from "./SiteHeader";
 
-describe("SiteHeader measurement", () => {
+describe("SiteHeader", () => {
   const html = renderToStaticMarkup(createElement(SiteHeader, { path: "/" }));
 
-  it("counts the GitHub link as github-cta", () => {
-    expect(html).toMatch(
-      /<a [^>]*href="https:\/\/github.com\/getoxide\/oxide"[^>]*data-goatcounter-click="github-cta"/,
-    );
-  });
-
-  it("carries no other click event", () => {
-    expect([
-      ...html.matchAll(/data-goatcounter-click="([^"]+)"/g),
-    ]).toHaveLength(1);
+  it("links the Oxide GitHub repository without tracking attributes", () => {
+    expect(html).toContain('href="https://github.com/getoxide/oxide"');
+    expect(html).not.toContain("data-goatcounter");
   });
 });

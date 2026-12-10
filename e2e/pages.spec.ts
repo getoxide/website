@@ -180,7 +180,7 @@ test.describe("404", () => {
   });
 });
 
-test.describe("privacy", () => {
+test.describe("privacy and legal", () => {
   test("says the app has no telemetry and links the README answer", async ({
     page,
   }) => {
@@ -192,16 +192,42 @@ test.describe("privacy", () => {
     ).toHaveCount(1);
   });
 
-  test("says the site counts page views without cookies, in aggregate", async ({
+  test("covers GDPR Art. 13, Italian Garante, Cloudflare hosting, zero analytics/cookies and local storage", async ({
     page,
   }) => {
     await page.goto(PAGES.privacy.path);
     const text = await page.locator("main").innerText();
-    expect(text).toContain("GoatCounter");
-    expect(text).toMatch(/page views/);
-    expect(text).toMatch(/without cookies/);
-    expect(text).toMatch(/aggregate/);
+    expect(text).toContain("Cloudflare");
+    expect(text).toContain("Lorenzo Cavallini");
+    expect(text).toContain("Matteo Benassi");
+    expect(text).toContain("Garante per la protezione dei dati personali");
+    expect(text).toContain("zero HTTP cookies");
+    expect(text).toContain("oxide-hero-paused");
+    expect(text).not.toContain("GoatCounter");
     expect(text).not.toMatch(/collects? nothing|nothing is collected/i);
+  });
+
+  test("/legal lists maintainers, MIT AS IS disclaimer, trademark notice and OFL font licences", async ({
+    page,
+    request,
+  }) => {
+    await page.goto(PAGES.legal.path);
+    const main = page.locator("main");
+    await expect(main).toContainText("Lorenzo Cavallini");
+    await expect(main).toContainText("Matteo Benassi");
+    await expect(main).toContainText("AS IS");
+    await expect(main).toContainText(
+      "Not affiliated with Oxide Computer Company".replace("Not", "not"),
+    );
+    for (const file of [
+      "/licenses/OFL-space-grotesk.txt",
+      "/licenses/OFL-inter.txt",
+      "/licenses/OFL-jetbrains-mono.txt",
+    ]) {
+      await expect(main.locator(`a[href="${file}"]`)).toHaveCount(1);
+      const res = await request.get(file);
+      expect(res.status(), file).toBe(200);
+    }
   });
 });
 

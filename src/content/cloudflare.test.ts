@@ -45,7 +45,23 @@ const redirects = parseRedirects(
   readFileSync(new URL("../../public/_redirects", import.meta.url), "utf8"),
 );
 
+const headers = readFileSync(
+  new URL("../../public/_headers", import.meta.url),
+  "utf8",
+);
+
 describe("Cloudflare Workers config", () => {
+  it("defines strict first-party HTTP security headers in public/_headers (GDPR Art. 32)", () => {
+    expect(headers).toContain("Content-Security-Policy:");
+    expect(headers).toContain("default-src 'self'");
+    expect(headers).toContain("connect-src 'self'");
+    expect(headers).not.toMatch(/goatcounter|zgo\.at/i);
+    expect(headers).toContain("Referrer-Policy:");
+    expect(headers).toContain("Strict-Transport-Security:");
+    expect(headers).toContain("X-Content-Type-Options: nosniff");
+    expect(headers).toContain("X-Frame-Options: DENY");
+    expect(headers).toContain("Permissions-Policy:");
+  });
   it("serves the static export in out/ with clean URLs and a 404 page", () => {
     expect(wrangler.name).toBe("oxide-website");
     expect(wrangler.assets).toEqual({

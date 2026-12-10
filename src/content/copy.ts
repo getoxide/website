@@ -72,6 +72,8 @@ export const COPY = {
       ] satisfies Link[],
     },
     privacy: { label: "Privacy", href: "/privacy" },
+    cookies: { label: "Cookies", href: "/privacy#cookies" },
+    legal: { label: "Legal", href: "/legal" },
     licence: "Licence",
   },
 
@@ -294,25 +296,28 @@ export const COPY = {
   },
 
   /**
-   * `/privacy`, build-written (not in the Copy deck): a draft Lorenzo
-   * or Matteo approves in review. Wording constraints from the Measurement plan (#16):
-   * the app has no telemetry, the site counts page views without cookies
-   * through GoatCounter, aggregate only, and never "collects nothing".
+   * `/privacy` (GDPR Art. 13 & Cookie Policy, Art. 122 Italian Privacy Code).
+   * Zero cookies, zero analytics, zero third-party scripts; only Cloudflare
+   * infrastructure logs are processed to serve static assets.
    */
   privacy: {
-    lead: "What the Oxide app and this website count, and what they don't.",
+    lead: "What the Oxide app and this website process, why, and how to exercise your GDPR rights.",
+    lastUpdated: "December 10, 2026",
+    contactEmail: "privacy@getoxide.dev",
     app: {
       heading: "The Oxide app",
       sentence: "The Oxide app has no telemetry.",
       readmeLead: "Where your code and GitHub requests go is answered in the",
       readmeLink: "Oxide README's FAQ",
+      details:
+        "Automatic update checks contact updates.getoxide.dev and dl.getoxide.dev to look up and download releases. Optional language servers are downloaded only when you explicitly install them, and GitHub features use your own logged-in gh CLI.",
     },
     site: {
       heading: "This website",
       paragraphs: [
-        "This site counts page views with GoatCounter, without cookies. GoatCounter keeps aggregate counts only: no IP address and no visitor ID are stored, so a count never points back to you.",
-        "Clicks on the download and GitHub buttons are counted the same way, as aggregate events. The real number of downloads comes from GitHub's own release statistics, not from this site.",
-        "The site contacts no third party other than GoatCounter. Fonts and images are served from this site, and there are no embeds or other analytics.",
+        "This website is a static site served through Cloudflare Workers. It uses no analytics scripts, sets no HTTP cookies, and makes zero requests to third-party domains when you load a page.",
+        "Fonts, icons and images are self-hosted on this site. Downloadable installers are hosted on dl.getoxide.dev (Cloudflare R2) and mirrored on GitHub Releases.",
+        "Technical network metadata (such as your IP address and requested path) is processed transiently by Cloudflare strictly to deliver static pages, prevent abuse and maintain security.",
       ],
     },
   },

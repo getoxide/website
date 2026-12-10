@@ -68,6 +68,8 @@ for (const entry of REGISTERED) {
       ["Lorenzo Cavallini", "https://cavallinilorenzo.com"],
       ["Matteo Benassi", "https://benassimatteo.dev"],
       ["Privacy", "/privacy"],
+      ["Cookies", "/privacy#cookies"],
+      ["Legal", "/legal"],
       ["Licence", oxideFileUrl("LICENSE")],
     ];
     for (const [name, href] of links) {

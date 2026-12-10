@@ -140,6 +140,8 @@ test.describe("at 1280px", () => {
       "llms.txt",
       "getoxide/oxide",
       "Privacy",
+      "Cookies",
+      "Legal",
       "Licence",
       "Lorenzo Cavallini",
       "Matteo Benassi",

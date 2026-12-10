@@ -54,12 +54,9 @@ type Shown = { name: string; href: string; primary: boolean };
 
 /** The three primary platform buttons in visual order, with their look. */
 async function platformButtons(page: Page): Promise<Shown[]> {
-  const buttons = page.locator(
-    'main a[role!="none"][data-goatcounter-click^="download-"]',
-  );
   // First 3 buttons are the main platform buttons inside `.buttons`
   const mainButtons = page.locator(
-    'main div[class*="buttons"] a[data-goatcounter-click^="download-"]',
+    'main div[class*="buttons"] a[aria-describedby^="download-"]',
   );
   await expect(mainButtons).toHaveCount(3);
   const shown = await mainButtons.evaluateAll((links) => {
@@ -83,7 +80,6 @@ async function platformButtons(page: Page): Promise<Shown[]> {
       (await b.innerText()).replace(/\s+/g, " ").trim(),
     ),
   );
-  void buttons;
   return shown
     .map((s, i) => ({ ...s, name: names[i] }))
     .sort((a, b) => a.top - b.top || a.left - b.left)
@@ -262,9 +258,9 @@ test.describe("none", () => {
   }) => {
     const page = await open(browser, "none", { ua: UA.mac });
     const main = page.locator("main");
-    await expect(
-      main.locator('a[data-goatcounter-click^="download-"]'),
-    ).toHaveCount(0);
+    await expect(main.locator('a[aria-describedby^="download-"]')).toHaveCount(
+      0,
+    );
     await expect(
       main.getByRole("link", { name: "Follow on GitHub" }),
     ).toHaveAttribute("href", "https://github.com/getoxide/oxide");

@@ -178,9 +178,6 @@ async function main() {
     if (loadsClientRuntime(html)) {
       throw new Error(`${page.path}: a Next client script survived the strip`);
     }
-    if (!/data-goatcounter=/.test(html)) {
-      throw new Error(`${page.path}: the GoatCounter script was removed`);
-    }
     if (html !== page.html) {
       writeFileSync(join(OUT_DIR, htmlFileOf(page.path)), html);
       stripped++;

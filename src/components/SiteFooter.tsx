@@ -34,6 +34,8 @@ export function SiteFooter({ path }: { path: string }) {
   const meta: Link[] = [
     footer.repo,
     footer.privacy,
+    footer.cookies,
+    footer.legal,
     { label: footer.licence, href: LICENCE_URL },
   ];
   const { madeBy } = footer;
@@ -80,7 +82,7 @@ export function SiteFooter({ path }: { path: string }) {
         <div className={styles.bottom}>
           <p className={styles.meta}>
             {meta.map((link, i) => (
-              <Fragment key={link.href}>
+              <Fragment key={`${link.label}:${link.href}`}>
                 {i > 0 ? <span aria-hidden="true"> · </span> : null}
                 <FooterLink link={link} path={path} />
               </Fragment>

@@ -181,7 +181,18 @@ export const PAGES = {
     h1: "Privacy",
     title: "Privacy · Oxide",
     description:
-      "The Oxide app has no telemetry. This site counts page views with GoatCounter, without cookies and only in aggregate. Here is what is counted.",
+      "The Oxide app has no telemetry and this website uses no analytics or cookies. Read our GDPR privacy and storage notice, Cloudflare hosting and rights.",
+    budgetClass: "reading",
+    structuredData: "WebPage",
+    indexable: true,
+    llmsSection: "Pages",
+  },
+  legal: {
+    path: "/legal",
+    h1: "Legal notice",
+    title: "Legal notice · Oxide",
+    description:
+      "Legal notice, terms of use, MIT software disclaimer, trademark notices and open-source font and icon licences for the Oxide website.",
     budgetClass: "reading",
     structuredData: "WebPage",
     indexable: true,

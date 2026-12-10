@@ -139,20 +139,9 @@ describe("DownloadBlock, an installer that could not be resolved", () => {
   });
 });
 
-describe("DownloadBlock, click events (Measurement plan #16)", () => {
-  const eventsOf = (html: string) =>
-    [...html.matchAll(/data-goatcounter-click="([^"]+)"/g)].map(([, e]) => e);
-
-  it("names each download button's event, macOS first", () => {
-    expect(eventsOf(render("stable")).slice(0, 4)).toEqual([
-      "download-macos-arm",
-      "download-windows",
-      "download-linux",
-      "github-cta",
-    ]);
-  });
-
-  it("counts Follow on GitHub as the GitHub CTA", () => {
-    expect(eventsOf(render("none"))).toEqual(["github-cta"]);
+describe("DownloadBlock, zero third-party tracking", () => {
+  it("emits no tracking attributes in any release state", () => {
+    expect(render("stable")).not.toContain("data-goatcounter");
+    expect(render("none")).not.toContain("data-goatcounter");
   });
 });

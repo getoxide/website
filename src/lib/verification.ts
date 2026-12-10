@@ -17,14 +17,14 @@ export const SEARCH_CONSOLE_PLACEHOLDER = "search-console-verification-pending";
 export function verificationConfig(
   configured: string | undefined,
   production: boolean,
-): { token: string; placeholder: boolean; warning: string | null } {
+): { token: string | null; placeholder: boolean; warning: string | null } {
   const token = configured?.trim();
   if (!token) {
     return {
-      token: SEARCH_CONSOLE_PLACEHOLDER,
+      token: null,
       placeholder: true,
       warning: production
-        ? "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION is unset: this production build ships the placeholder Search Console token, so the property cannot verify."
+        ? "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION is unset: omitting the google-site-verification meta tag."
         : null,
     };
   }
@@ -34,7 +34,7 @@ export function verificationConfig(
         `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION is still the placeholder "${SEARCH_CONSOLE_PLACEHOLDER}" in a production build.`,
       );
     }
-    return { token, placeholder: true, warning: null };
+    return { token: null, placeholder: true, warning: null };
   }
   return { token, placeholder: false, warning: null };
 }
@@ -46,5 +46,5 @@ const CONFIG = verificationConfig(
 );
 if (CONFIG.warning) console.warn(`Search Console: ${CONFIG.warning}`);
 
-/** The `google-site-verification` meta tag's content. */
+/** The `google-site-verification` meta tag's content, or null when unconfigured. */
 export const GOOGLE_SITE_VERIFICATION = CONFIG.token;
