@@ -61,12 +61,7 @@ export function Hero({
             <Button href="/download" variant="primary" icon="download">
               {none ? copy.getOxide : copy.download}
             </Button>
-            <Button
-              href={GITHUB_REPO_URL}
-              variant="ghost"
-              icon="mark-github"
-              event="github-cta"
-            >
+            <Button href={GITHUB_REPO_URL} variant="ghost" icon="mark-github">
               {copy.github}
             </Button>
           </div>

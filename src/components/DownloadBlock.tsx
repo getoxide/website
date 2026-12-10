@@ -7,7 +7,6 @@ import {
   type InstallerKey,
   type Snapshot,
 } from "@/lib/snapshot";
-import type { ClickEvent } from "@/lib/measurement";
 import { Button } from "./Button";
 import { DeckText } from "./DeckText";
 import styles from "./DownloadBlock.module.css";
@@ -17,39 +16,16 @@ type Platform = "macos" | "windows" | "linux";
 /** macOS is primary without JavaScript (Download experience #13). */
 const PLATFORMS: Platform[] = ["macos", "windows", "linux"];
 
-const EVENTS = {
-  macos: "download-macos-arm",
-  windows: "download-windows",
-  linux: "download-linux",
-} as const satisfies Record<Platform, ClickEvent>;
-
 const EXTRA_PACKAGES: {
   key: InstallerKey;
   label: string;
-  event: ClickEvent;
 }[] = [
-  {
-    key: "windowsArm64",
-    label: "Windows arm64 (.exe)",
-    event: "download-windows",
-  },
-  { key: "linuxDeb", label: "Linux x64 (.deb)", event: "download-linux" },
-  { key: "linuxRpm", label: "Linux x64 (.rpm)", event: "download-linux" },
-  {
-    key: "linuxArm64",
-    label: "Linux arm64 (AppImage)",
-    event: "download-linux",
-  },
-  {
-    key: "linuxArm64Deb",
-    label: "Linux arm64 (.deb)",
-    event: "download-linux",
-  },
-  {
-    key: "linuxArm64Rpm",
-    label: "Linux arm64 (.rpm)",
-    event: "download-linux",
-  },
+  { key: "windowsArm64", label: "Windows arm64 (.exe)" },
+  { key: "linuxDeb", label: "Linux x64 (.deb)" },
+  { key: "linuxRpm", label: "Linux x64 (.rpm)" },
+  { key: "linuxArm64", label: "Linux arm64 (AppImage)" },
+  { key: "linuxArm64Deb", label: "Linux arm64 (.deb)" },
+  { key: "linuxArm64Rpm", label: "Linux arm64 (.rpm)" },
 ];
 
 /**
@@ -69,12 +45,7 @@ export function DownloadBlock({
     return (
       <div className={styles.block}>
         <div className={styles.buttons}>
-          <Button
-            href={GITHUB_REPO_URL}
-            variant="primary"
-            icon="mark-github"
-            event="github-cta"
-          >
+          <Button href={GITHUB_REPO_URL} variant="primary" icon="mark-github">
             {copy.buttons.followGithub}
           </Button>
           <Button href={readmeUrl("build-from-source")} variant="ghost">
@@ -116,7 +87,6 @@ export function DownloadBlock({
                 platform={platform}
                 icon="download"
                 describedBy={id}
-                event={EVENTS[platform]}
               >
                 {copy.buttons[platform]}
               </Button>
@@ -129,25 +99,18 @@ export function DownloadBlock({
         {/* Design system, Download block: a ghost GitHub button in every
             Release state, not only while there is no release. */}
         <div className={styles.github}>
-          <Button
-            href={GITHUB_REPO_URL}
-            variant="ghost"
-            icon="mark-github"
-            event="github-cta"
-          >
+          <Button href={GITHUB_REPO_URL} variant="ghost" icon="mark-github">
             {COPY.hero.github}
           </Button>
         </div>
       </div>
       {extras.length > 0 ? (
         <ul className={styles.extras} aria-label="Additional installers">
-          {extras.map(({ key, label, event }) => {
+          {extras.map(({ key, label }) => {
             const size = token(`asset-size:${key}`);
             return (
               <li key={key}>
-                <a href={latest.assets[key].url} data-goatcounter-click={event}>
-                  {label}
-                </a>
+                <a href={latest.assets[key].url}>{label}</a>
                 {size ? (
                   <span className={styles.extraSize}> · {size}</span>
                 ) : null}

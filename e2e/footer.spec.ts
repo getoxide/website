@@ -71,7 +71,6 @@ for (const entry of REGISTERED) {
       ["Cookies", "/privacy#cookies"],
       ["Legal", "/legal"],
       ["Licence", oxideFileUrl("LICENSE")],
-      ["Cookie preferences", "/privacy#cookies"],
     ];
     for (const [name, href] of links) {
       await expect(

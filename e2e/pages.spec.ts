@@ -192,21 +192,18 @@ test.describe("privacy and legal", () => {
     ).toHaveCount(1);
   });
 
-  test("covers GDPR Art. 13, Italian Garante, Cloudflare hosting, opt-in GoatCounter and local storage", async ({
+  test("covers GDPR Art. 13, Italian Garante, Cloudflare hosting, zero analytics/cookies and local storage", async ({
     page,
   }) => {
     await page.goto(PAGES.privacy.path);
     const text = await page.locator("main").innerText();
-    expect(text).toContain("GoatCounter");
     expect(text).toContain("Cloudflare");
     expect(text).toContain("Lorenzo Cavallini");
     expect(text).toContain("Matteo Benassi");
     expect(text).toContain("Garante per la protezione dei dati personali");
-    expect(text).toMatch(/page views/);
-    expect(text).toMatch(/without cookies/);
-    expect(text).toMatch(/aggregate/);
-    expect(text).toContain("oxide-analytics-consent");
+    expect(text).toContain("zero HTTP cookies");
     expect(text).toContain("oxide-hero-paused");
+    expect(text).not.toContain("GoatCounter");
     expect(text).not.toMatch(/collects? nothing|nothing is collected/i);
   });
 

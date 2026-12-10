@@ -181,7 +181,7 @@ export const PAGES = {
     h1: "Privacy",
     title: "Privacy · Oxide",
     description:
-      "The Oxide app has no telemetry. Read our GDPR privacy and cookie policy: Cloudflare hosting, opt-in GoatCounter analytics, storage and rights.",
+      "The Oxide app has no telemetry and this website uses no analytics or cookies. Read our GDPR privacy and storage notice, Cloudflare hosting and rights.",
     budgetClass: "reading",
     structuredData: "WebPage",
     indexable: true,

@@ -1,5 +1,5 @@
 /* `/privacy`: two summary panels, followed by numbered GDPR Art. 13 and
-   Cookie Policy rows. */
+   Cookie / Storage Policy rows. */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
@@ -23,27 +23,6 @@
 
 .tableWrap {
   overflow-x: auto;
-}
-
-.prefsButton {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 0 var(--site-space-4);
-  border: 1px solid var(--ox-element-border);
-  border-radius: var(--site-radius-pill);
-  background: var(--ox-element-background);
-  color: var(--ox-text-bright);
-  font: 500 var(--site-text-caption) var(--site-font-body);
-  cursor: pointer;
-  transition:
-    background-color var(--site-dur-fast) var(--site-ease-fade),
-    border-color var(--site-dur-fast) var(--site-ease-fade);
-}
-
-.prefsButton:hover {
-  background: var(--ox-element-hover);
-  border-color: var(--ox-border-focused);
 }
 
 .updated {

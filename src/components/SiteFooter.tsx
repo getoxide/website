@@ -7,23 +7,12 @@ import logo from "../../content/oxide/brand/oxide-logo.svg";
 import { InlineMarkdown } from "./InlineMarkdown";
 import styles from "./SiteFooter.module.css";
 
-function FooterLink({
-  link,
-  path,
-  consentOpen,
-}: {
-  link: Link;
-  path: string;
-  consentOpen?: boolean;
-}) {
+function FooterLink({ link, path }: { link: Link; path: string }) {
   return (
     <a
       className={styles.link}
       href={link.href}
-      aria-current={
-        !consentOpen && isCurrent(link.href, path) ? "page" : undefined
-      }
-      data-consent-open={consentOpen ? "" : undefined}
+      aria-current={isCurrent(link.href, path) ? "page" : undefined}
     >
       {link.label}
     </a>
@@ -42,13 +31,12 @@ const headingId = (heading: string) =>
  */
 export function SiteFooter({ path }: { path: string }) {
   const { footer } = COPY;
-  const meta: (Link & { consentOpen?: boolean })[] = [
+  const meta: Link[] = [
     footer.repo,
     footer.privacy,
     footer.cookies,
     footer.legal,
     { label: footer.licence, href: LICENCE_URL },
-    { ...footer.cookiePreferences, consentOpen: true },
   ];
   const { madeBy } = footer;
   return (
@@ -96,11 +84,7 @@ export function SiteFooter({ path }: { path: string }) {
             {meta.map((link, i) => (
               <Fragment key={`${link.label}:${link.href}`}>
                 {i > 0 ? <span aria-hidden="true"> · </span> : null}
-                <FooterLink
-                  link={link}
-                  path={path}
-                  consentOpen={link.consentOpen}
-                />
+                <FooterLink link={link} path={path} />
               </Fragment>
             ))}
           </p>

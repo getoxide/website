@@ -5,7 +5,6 @@ import { Prose } from "@/components/Prose";
 import { SiteFrame } from "@/components/SiteFrame";
 import { COPY } from "@/content/copy";
 import { PAGES } from "@/content/pages";
-import { CONSENT_KEY } from "@/lib/consent";
 import { PAUSED_KEY } from "@/lib/hero-shader";
 import { pageMetadata } from "@/lib/metadata";
 import { readmeUrl } from "@/lib/oxide";
@@ -110,26 +109,11 @@ export default function PrivacyPage() {
                   website.
                 </li>
                 <li>
-                  <strong>
-                    Optional cookieless website analytics (GoatCounter):
-                  </strong>{" "}
-                  Only if you explicitly click <strong>Accept analytics</strong>{" "}
-                  in the consent banner, this site loads GoatCounter to count
-                  aggregate page views and four outbound button clicks (
-                  <code>download-macos-arm</code>, <code>download-windows</code>
-                  , <code>download-linux</code>, <code>github-cta</code>).
-                  GoatCounter hashes your IP address and user agent with a
-                  rotating daily salt transiently in memory to deduplicate
-                  visits and discards the raw IP address; it sets no cookies and
-                  stores no persistent visitor ID. <strong>Legal basis:</strong>{" "}
-                  consent (Art. 6(1)(a) GDPR), which you may refuse or withdraw
-                  at any time without affecting site access.
-                </li>
-                <li>
-                  <strong>No accounts, forms or profiling:</strong> This website
-                  contains no user accounts, contact forms, newsletters or
-                  advertising trackers, and carries out no profiling or
-                  automated decision-making (Art. 22 GDPR).
+                  <strong>No analytics, accounts, forms or profiling:</strong>{" "}
+                  This website uses no web analytics scripts, advertising
+                  trackers, user accounts, contact forms or newsletters, and
+                  carries out no profiling or automated decision-making (Art. 22
+                  GDPR).
                 </li>
               </ul>
             </Prose>
@@ -161,11 +145,6 @@ export default function PrivacyPage() {
                   GDPR) and the European Commission&apos;s{" "}
                   <strong>Standard Contractual Clauses (SCCs)</strong> (Art.
                   46(2)(c) GDPR).
-                </li>
-                <li>
-                  <strong>GoatCounter</strong> (Martin Tournoij / Arp242) — acts
-                  as Data Processor for optional aggregate analytics, contacted{" "}
-                  <strong>exclusively after your opt-in consent</strong>.
                 </li>
                 <li>
                   <strong>External links (independent controllers):</strong>{" "}
@@ -200,11 +179,6 @@ export default function PrivacyPage() {
                   archive.
                 </li>
                 <li>
-                  <strong>GoatCounter analytics (if consented):</strong>{" "}
-                  In-memory session deduplication hashes are discarded within
-                  hours; resulting aggregate counts contain no personal data.
-                </li>
-                <li>
                   <strong>Browser storage preferences:</strong> See the{" "}
                   <a href="#cookies">Cookies and local storage</a> section
                   below.
@@ -229,16 +203,11 @@ export default function PrivacyPage() {
                 Under Articles 15–22 GDPR you have the right to request access
                 to your personal data, rectification, erasure, restriction of
                 processing, data portability (where applicable), and to object
-                to processing based on legitimate interest (Art. 21 GDPR). Where
-                processing relies on consent, you may withdraw consent at any
-                time (Art. 7(3) GDPR) without affecting the lawfulness of prior
-                processing.
+                to processing based on legitimate interest (Art. 21 GDPR).
               </p>
               <p>
                 Providing technical connection data is necessary to load the
-                website; granting analytics consent is entirely optional and
-                declining has no impact on browsing or downloading Oxide. To
-                exercise any right, email{" "}
+                website in your browser. To exercise any right, email{" "}
                 <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
               </p>
               <p>
@@ -270,12 +239,14 @@ export default function PrivacyPage() {
                 Italian Garante&apos;s Guidelines on cookies and other tracking
                 tools of 10 June 2021, this website sets{" "}
                 <strong>zero HTTP cookies</strong> (neither first-party nor
-                third-party).
+                third-party) and loads no tracking or analytics scripts. Because
+                no non-technical cookies or tracking tools are used, no cookie
+                consent banner is required.
               </p>
               <p>
-                Two strictly necessary first-party entries may be stored in your
-                browser&apos;s <code>localStorage</code> solely to remember
-                explicit choices you make on this site:
+                A single strictly necessary first-party entry may be stored in
+                your browser&apos;s <code>localStorage</code> only if you
+                explicitly pause the home page background animation:
               </p>
               <div className={styles.tableWrap}>
                 <table>
@@ -288,17 +259,6 @@ export default function PrivacyPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td>
-                        <code>{CONSENT_KEY}</code>
-                      </td>
-                      <td>Strictly necessary (technical)</td>
-                      <td>
-                        Records your analytics opt-in or opt-out choice so the
-                        consent banner is not shown again on every visit.
-                      </td>
-                      <td>180 days (6 months)</td>
-                    </tr>
                     <tr>
                       <td>
                         <code>{PAUSED_KEY}</code>
@@ -314,20 +274,9 @@ export default function PrivacyPage() {
                 </table>
               </div>
               <p>
-                You can update or withdraw your analytics consent at any time
-                using the button below or the{" "}
-                <strong>Cookie preferences</strong> link in the footer, and you
-                can clear browser storage at any time via your browser&apos;s
-                site-data settings.
-              </p>
-              <p>
-                <button
-                  type="button"
-                  className={styles.prefsButton}
-                  data-consent-open=""
-                >
-                  Manage analytics preferences
-                </button>
+                You can remove this preference at any time by clicking{" "}
+                <strong>Play animation</strong> on the home page or clearing
+                browser storage via your browser&apos;s site-data settings.
               </p>
             </Prose>
           </section>

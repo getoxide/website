@@ -178,9 +178,6 @@ async function main() {
     if (loadsClientRuntime(html)) {
       throw new Error(`${page.path}: a Next client script survived the strip`);
     }
-    if (!/data-consent-banner/.test(html)) {
-      throw new Error(`${page.path}: the consent banner markup was removed`);
-    }
     if (html !== page.html) {
       writeFileSync(join(OUT_DIR, htmlFileOf(page.path)), html);
       stripped++;

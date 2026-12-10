@@ -143,7 +143,6 @@ test.describe("at 1280px", () => {
       "Cookies",
       "Legal",
       "Licence",
-      "Cookie preferences",
       "Lorenzo Cavallini",
       "Matteo Benassi",
     ]);

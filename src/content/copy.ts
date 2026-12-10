@@ -75,24 +75,6 @@ export const COPY = {
     cookies: { label: "Cookies", href: "/privacy#cookies" },
     legal: { label: "Legal", href: "/legal" },
     licence: "Licence",
-    cookiePreferences: {
-      label: "Cookie preferences",
-      href: "/privacy#cookies",
-    },
-  },
-
-  /**
-   * Opt-in analytics consent banner (GDPR Art. 6(1)(a) & Garante Privacy
-   * Guidelines of 10 June 2021). Equal prominence for Accept and Reject.
-   */
-  consent: {
-    regionLabel: "Analytics consent",
-    title: "Analytics preferences",
-    closeLabel: "Close and reject analytics",
-    body: "This site sets no cookies and uses no advertising trackers. With your permission, we load cookieless aggregate page-view counts via GoatCounter. No third-party domain is contacted unless you accept.",
-    policyLink: "Privacy & Cookies",
-    reject: "Reject",
-    accept: "Accept analytics",
   },
 
   /**
@@ -315,9 +297,8 @@ export const COPY = {
 
   /**
    * `/privacy` (GDPR Art. 13 & Cookie Policy, Art. 122 Italian Privacy Code).
-   * Wording constraints: the app has no telemetry, the site counts page views
-   * without cookies through GoatCounter (opt-in only, aggregate only), and
-   * never "collects nothing".
+   * Zero cookies, zero analytics, zero third-party scripts; only Cloudflare
+   * infrastructure logs are processed to serve static assets.
    */
   privacy: {
     lead: "What the Oxide app and this website process, why, and how to exercise your GDPR rights.",
@@ -334,9 +315,9 @@ export const COPY = {
     site: {
       heading: "This website",
       paragraphs: [
-        "This website is a static site served through Cloudflare Workers and sets no HTTP cookies. Downloadable installers are hosted on dl.getoxide.dev (Cloudflare R2) and mirrored on GitHub Releases.",
-        "With your explicit opt-in consent, this site counts page views with GoatCounter, without cookies. GoatCounter keeps aggregate counts only: no IP address and no visitor ID are stored permanently, so a count never points back to you.",
-        "Clicks on the download and GitHub buttons are counted the same way after consent, as aggregate events. Fonts, icons and images are self-hosted on this site, and no third-party analytics domain is contacted unless you accept.",
+        "This website is a static site served through Cloudflare Workers. It uses no analytics scripts, sets no HTTP cookies, and makes zero requests to third-party domains when you load a page.",
+        "Fonts, icons and images are self-hosted on this site. Downloadable installers are hosted on dl.getoxide.dev (Cloudflare R2) and mirrored on GitHub Releases.",
+        "Technical network metadata (such as your IP address and requested path) is processed transiently by Cloudflare strictly to deliver static pages, prevent abuse and maintain security.",
       ],
     },
   },

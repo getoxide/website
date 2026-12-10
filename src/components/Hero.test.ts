@@ -74,7 +74,7 @@ describe("Hero", () => {
       { href: "/download", text: "Download Oxide" },
       { href: "https://github.com/getoxide/oxide", text: "View on GitHub" },
     ]);
-    expect(html).toContain('data-goatcounter-click="github-cta"');
+    expect(html).not.toContain("data-goatcounter");
   });
 
   it("reads Get Oxide while there is no release at all", async () => {
