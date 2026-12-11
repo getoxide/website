@@ -3,7 +3,6 @@ import { featureSlot } from "@/content/features";
 import { COPY } from "@/content/copy";
 import { loadCaptureManifest } from "@/lib/capture-manifest";
 import type { CaptureManifest } from "@/lib/captures";
-import { seenBefore } from "@/lib/concept-links";
 import { featureSections, type FeatureSection } from "@/lib/features";
 import { SNAPSHOT, type Snapshot } from "@/lib/snapshot";
 import { AnchoredHeading } from "./AnchoredHeading";
@@ -41,28 +40,16 @@ function paragraphs(feature: FeatureSection): string[] {
  * features are panels in a two-column grid (a captured one spans both);
  * they reveal as on the home, the second column one stagger later. All the
  * text and every capture is in the HTML regardless.
- * @param seen the Concepts terms already mentioned earlier on the page
  */
 export function FeatureSections({
   snapshot = SNAPSHOT,
   manifest = loadCaptureManifest(),
-  seen = new Set<string>(),
 }: {
   snapshot?: Snapshot;
   manifest?: CaptureManifest;
-  seen?: ReadonlySet<string>;
 }) {
   const groups = featureSections(snapshot);
-  // Concept links go on the first mention of each term, in reading order.
-  const sources = groups.flatMap((group) => [
-    group.sentence,
-    ...group.features.flatMap(paragraphs),
-  ]);
-  const before = seenBefore(sources, seen);
-  let next = 0;
-  const line = (source: string) => (
-    <DeckText source={source} conceptLinks={before[next++]} />
-  );
+  const line = (source: string) => <DeckText source={source} />;
 
   return (
     <>

@@ -58,7 +58,8 @@ pre {
   position: absolute;
   top: var(--site-space-3);
   left: var(--site-space-3);
-  z-index: 10;
+  /* Above the sticky header (z-index 10), which comes later in the DOM. */
+  z-index: 20;
   padding: var(--site-space-2) var(--site-space-4);
   border-radius: var(--site-radius-pill);
   background: var(--ox-element-background);

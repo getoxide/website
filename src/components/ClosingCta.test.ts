@@ -18,6 +18,7 @@ const render = (key: keyof typeof releases) =>
 const textOf = (html: string) =>
   html
     .replace(/<[^>]+>/g, " ")
+    .replace(/&#x27;/g, "'")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -25,20 +26,16 @@ const allLinks = (html: string) =>
   [...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/g)].map(
     ([, href, inner]) => ({ href, text: textOf(inner) }),
   );
-const CONCEPT = "/docs/concepts#";
-const links = (html: string) =>
-  allLinks(html).filter((l) => !l.href.startsWith(CONCEPT));
-const conceptLinks = (html: string) =>
-  allLinks(html).filter((l) => l.href.startsWith(CONCEPT));
+const links = allLinks;
 
 describe("ClosingCta", () => {
   it("states the heading and the sentence", () => {
     const html = render("stable");
     const heading = html.match(/<h2[^>]*>(.*?)<\/h2>/)![1];
-    expect(textOf(heading)).toBe("Open a folder and start a clean shell.");
+    expect(textOf(heading)).toBe("Try it on the repo you're working on.");
     const sentence = html.match(/<p[^>]*>(.*?)<\/p>/)![1];
-    expect(sentence.replace(/<[^>]+>/g, "")).toBe(
-      "Open a Project from the sidebar, run as many plain Terminals as you like, and keep your Files view, Issues and pull requests beside them.",
+    expect(textOf(sentence)).toBe(
+      "Download Oxide, open a terminal in that folder and run what you'd run anyway. It's free and open source.",
     );
   });
 
@@ -56,14 +53,6 @@ describe("ClosingCta", () => {
     expect(links(render("none"))).toEqual([
       { href: "/download", text: "Get Oxide" },
       { href: "https://github.com/getoxide/oxide", text: "View on GitHub" },
-    ]);
-  });
-
-  it("links its first mention of Project, Terminal and Files view", () => {
-    expect(conceptLinks(render("stable"))).toEqual([
-      { href: "/docs/concepts#project", text: "Project" },
-      { href: "/docs/concepts#terminal", text: "Terminals" },
-      { href: "/docs/concepts#files-view", text: "Files view" },
     ]);
   });
 

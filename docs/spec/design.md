@@ -201,15 +201,11 @@ Highlighted **at build time** with Shiki, using a theme generated from the `--ox
 
 ### FAQ
 
-Headings and visible answers, no JS. Each question is a heading with an `id` and an anchor link, revealed on hover and focus as on Concepts; each answer is Prose, visible text in the HTML, never collapsed (no `<details>`). Decided on [Oxide website v1](https://github.com/getoxide/website/issues/29); the page FAQs in the Copy deck follow the same rule.
+Headings and visible answers, no JS. Each question is a heading with an `id` and an anchor link, revealed on hover and focus; each answer is Prose, visible text in the HTML, never collapsed (no `<details>`). Decided on [Oxide website v1](https://github.com/getoxide/website/issues/29); the page FAQs in the Copy deck follow the same rule.
 
 ### Changelog entry
 
 One release on `/changelog`: version and date as a heading with an anchor, then the Breaking / Features / Fixes groups from the snapshot, in Prose. Releases sit on a Rail (the latest node lit), version and date in a sticky left column; each group heading is a pill chip with a dot in `--ox-error`, `--ox-success` or `--ox-text-accent`. With no stable release, the one line sits in a dashed panel.
-
-### Concept link
-
-The link on the first capitalised mention of a Concepts term, to `/docs/concepts#<term>`. Styled as a normal prose link; the rule for when it appears is in the Copy deck.
 
 ### Footer
 

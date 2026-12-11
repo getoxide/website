@@ -3,10 +3,10 @@ import styles from "./Performance.module.css";
 
 /**
  * Home → Performance (Copy deck): the statement beside two measured figures,
- * numbers only, linking to how they were measured on `/features`.
+ * numbers only.
  */
 export function Performance() {
-  const { heading, sentence, figures, link } = COPY.performance.home;
+  const { heading, sentence, figures } = COPY.performance.home;
   return (
     <section className={styles.performance} aria-labelledby="performance">
       <div>
@@ -14,9 +14,6 @@ export function Performance() {
           {heading}
         </h2>
         <p className={styles.sentence}>{sentence}</p>
-        <a className={styles.link} href={link.href}>
-          {link.label}
-        </a>
       </div>
       <dl className={styles.figures}>
         {figures.map((figure) => (

@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { COPY } from "@/content/copy";
-import { seenBefore } from "@/lib/concept-links";
 import { proofSteps } from "@/lib/proof-path";
 import { SNAPSHOT, type Snapshot } from "@/lib/snapshot";
 import { DeckText } from "./DeckText";
@@ -15,21 +14,10 @@ import styles from "./ProofPath.module.css";
  * "Pull requests, from review to merge." (oxide#416). On reveal the line draws
  * and the nodes light one `--site-stagger` apart; all of the text is in the
  * HTML regardless.
- * @param seen the Concepts terms already mentioned earlier on the page
  */
-export function ProofPath({
-  snapshot = SNAPSHOT,
-  seen = new Set<string>(),
-}: {
-  snapshot?: Snapshot;
-  seen?: ReadonlySet<string>;
-}) {
+export function ProofPath({ snapshot = SNAPSHOT }: { snapshot?: Snapshot }) {
   const copy = COPY.proofPath;
   const steps = proofSteps(snapshot);
-  const before = seenBefore(
-    steps.map((s) => s.sentence),
-    seen,
-  );
   return (
     <section className={styles.path} aria-labelledby="proof-path">
       <h2 id="proof-path" className={styles.heading}>
@@ -49,7 +37,7 @@ export function ProofPath({
                 <Icon name={step.icon} className={styles.icon} />
                 <h3 className={styles.title}>{step.heading}</h3>
                 <p className={styles.sentence}>
-                  <DeckText source={step.sentence} conceptLinks={before[i]} />
+                  <DeckText source={step.sentence} />
                 </p>
                 <a
                   className={styles.more}

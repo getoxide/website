@@ -29,7 +29,7 @@ describe("DefinitionLine", () => {
       html.indexOf('data-testid="definition"'),
     );
     expect(text(html)).toContain(
-      "Free and open source (MIT) · Local · No account · No telemetry",
+      "Free and open source (MIT) · No account · No telemetry",
     );
   });
 });

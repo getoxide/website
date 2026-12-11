@@ -33,10 +33,10 @@ export type Page = {
 export const PAGES = {
   home: {
     path: "/",
-    h1: "The complete desktop app for agentic coding.",
+    h1: "Your terminal for agentic coding.",
     title: "Oxide: a desktop terminal app for your GitHub Projects",
     description:
-      "Open a Project, run as many plain terminals as you like in its folder, and keep your files, GitHub Issues and pull requests in the same window.",
+      "Open a terminal in any folder and run whatever you want in it. Oxide groups terminals by repository and keeps its files, issues and pull requests nearby.",
     budgetClass: "showcase",
     structuredData: "HomeGraph",
     indexable: true,
@@ -44,10 +44,10 @@ export const PAGES = {
   },
   features: {
     path: "/features",
-    h1: "Everything around your terminals and GitHub",
+    h1: "Features",
     title: "Features: terminals, code and GitHub · Oxide",
     description:
-      "Open Projects, run many plain terminals with Command blocks, edit files beside them, and handle GitHub Issues and pull requests without leaving Oxide.",
+      "Terminals grouped by the repository they're in, Command blocks, an editor beside the shell, and GitHub Issues and pull requests through your gh login.",
     budgetClass: "showcase",
     structuredData: "WebPage",
     indexable: true,
@@ -58,7 +58,7 @@ export const PAGES = {
     h1: "Guides",
     title: "Guides · Oxide",
     description:
-      "Five practical guides for Oxide: Projects and Terminals, running agent CLIs, the Code workspace with LSPs, GitHub workflows and Linux packages.",
+      "Five guides to Oxide: Terminals and Projects, running agent CLIs, the Code workspace and language servers, GitHub issues and PRs, and Linux packages.",
     budgetClass: "reading",
     structuredData: "WebPage",
     indexable: true,
@@ -69,7 +69,7 @@ export const PAGES = {
     h1: "Working with projects, terminals and command blocks",
     title: "Projects, terminals and command blocks · Oxide",
     description:
-      "Open local repositories or clone from GitHub, run parallel Terminals with Command blocks, keep running shells alive and rely on Session restore.",
+      "Open terminals from the New terminal picker, see how they group under Projects as you cd, read Command blocks and get your session back after a restart.",
     budgetClass: "reading",
     structuredData: "TechArticle",
     indexable: true,
@@ -80,7 +80,7 @@ export const PAGES = {
     h1: "Running Claude Code, Codex and any CLI in Oxide",
     title: "Running Claude Code and Codex in Oxide · Oxide",
     description:
-      "Run Claude Code, Codex or any shell tool side by side in Oxide's plain terminals, keeping your shell config, shortcuts, code editor and GitHub tools.",
+      "Run Claude Code, Codex or any other CLI in Oxide's plain terminals with your own shell config, and see from the sidebar which one is waiting for you.",
     budgetClass: "reading",
     structuredData: "TechArticle",
     indexable: true,
@@ -91,7 +91,7 @@ export const PAGES = {
     h1: "Editing code beside your terminals with on-demand LSPs",
     title: "Code workspace and language servers · Oxide",
     description:
-      "Browse a Project's Files view, open files in the split Code workspace beside your Terminal and install language servers for Rust, TS, Python or C/C++.",
+      "Browse files in the sidebar, open them in the Code workspace beside your terminal, and install language servers for Rust, TypeScript, Python or C/C++.",
     budgetClass: "reading",
     structuredData: "TechArticle",
     indexable: true,
@@ -102,7 +102,7 @@ export const PAGES = {
     h1: "From GitHub Issue to merged pull request in Oxide",
     title: "GitHub Issues and pull requests · Oxide",
     description:
-      "Triage GitHub Issues with sub-issues and labels, open pull requests, watch CI checks and merge or enable auto-merge from Oxide's right dock Surfaces.",
+      "Triage GitHub Issues with sub-issues and labels, open pull requests, watch CI checks, and merge or turn on auto-merge from the right dock in Oxide.",
     budgetClass: "reading",
     structuredData: "TechArticle",
     indexable: true,
@@ -125,17 +125,6 @@ export const PAGES = {
     title: "Quick start · Oxide",
     description:
       "Check what Oxide needs, open a Project, start as many plain terminals as you like, browse Files and open Issues or pull requests in four steps.",
-    budgetClass: "reading",
-    structuredData: "TechArticle",
-    indexable: true,
-    llmsSection: "Docs",
-  },
-  docsConcepts: {
-    path: "/docs/concepts",
-    h1: "Concepts",
-    title: "Concepts · Oxide",
-    description:
-      "The words Oxide uses and what they mean: Project, Terminal, Command block, Surface, Files view, Code workspace, Session restore and update channels.",
     budgetClass: "reading",
     structuredData: "TechArticle",
     indexable: true,
@@ -181,7 +170,7 @@ export const PAGES = {
     h1: "Privacy",
     title: "Privacy · Oxide",
     description:
-      "The Oxide app has no telemetry and this website uses no analytics or cookies. Read our GDPR privacy and storage notice, Cloudflare hosting and rights.",
+      "What the Oxide app and this website collect: no telemetry, no analytics, no cookies. Plus hosting on Cloudflare, log retention and your GDPR rights.",
     budgetClass: "reading",
     structuredData: "WebPage",
     indexable: true,

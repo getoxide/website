@@ -44,50 +44,50 @@ export const featureSlot = (anchor: string) => `feature-${anchor}`;
 export const FEATURES_INTRO = {
   /** Copy deck: locked in meaning. */
   keySentence:
-    "Oxide gives every GitHub Project a clean set of plain terminals, a side-by-side code editor and GitHub tools in one window.",
+    "Oxide is a terminal first. The editor, the file tree and the GitHub tools all follow the Terminal you have selected and the Project it's in.",
   /** Build-written running text under the key sentence. */
   detail:
-    "Built natively in Rust with GPUI (no webview), Oxide gives every Terminal a GPU-accelerated plain shell owned by Core, so any CLI you run — `claude`, `codex`, `agy`, a dev server or a test runner — behaves just like it does outside Oxide, while Files view, the Code workspace and GitHub Surfaces stay at hand.",
+    "It's a native Rust app built on GPUI, with no webview. A Terminal is your own shell and Oxide doesn't interpret it, so `claude`, `codex`, a dev server or a test runner behaves exactly as it would anywhere else. Around it, Oxide adds Command blocks, the Files view, the Code workspace and two GitHub Surfaces.",
 };
 
 export const FEATURE_GROUPS: FeatureGroup[] = [
   {
     heading: "Projects and plain terminals",
     sentence:
-      "Open a Project, open as many clean shells as you like in its folder, and run whatever you want in them.",
+      "Open as many shells as you like, anywhere. The ones inside a repository are grouped under its Project.",
     features: [
       {
         leadIn: "Terminals that follow their folder.",
-        heading: "Open Projects",
+        heading: "Terminals that follow their folder",
         anchor: "open-projects",
         keySentences: [
-          "The sidebar lists the Open Projects and, under each, its Terminals.",
-          "A New terminal control on a Project opens a fresh shell already in its folder.",
+          "The sidebar lists your Terminals, each under the Project whose folder it's in.",
+          "`cd` into another repository and the Terminal moves to that Project.",
         ],
         detail:
-          "Use the Project palette to search local repositories, run `git init` in a new folder, or clone from GitHub through `gh`. Closing a Project ends its Terminals and keeps the Project known.",
+          "New terminal (`Mod+N`) asks where to open the shell: your home folder, a Project Oxide already knows, or a new one from an existing folder, `git init` or a clone from GitHub. A Project with two or more Terminals becomes a group you can fold, and it leaves the sidebar when its last Terminal closes.",
         caption:
-          "The Project palette over the sidebar listing Open Projects and their Terminals.",
+          "New terminal asks where to open the shell: Home, a known Project, or a new one.",
         captureAlt:
-          "Oxide's Project palette open over the sidebar, searching local and GitHub repositories",
+          "Oxide's New Terminal picker over the sidebar, listing Home, two Projects and the options to add, create or clone one",
       },
       {
         leadIn: "Many terminals.",
         heading: "Many terminals",
         anchor: "many-terminals",
         keySentences: [
-          "Run a server, an agent CLI and a test watcher side by side.",
+          "Run a dev server, an agent CLI and a test watcher side by side.",
           "The selected Terminal fills the centre; switching keeps each one's scrollback, working directory and running process.",
         ],
         detail:
-          "Rename any Terminal in place from the sidebar, or let it show the long-running program automatically. Terminals render natively on the GPU through GPUI, and with Session restore on, Oxide reopens your Terminals and recent Command blocks after a restart.",
+          "Until you rename it, a Terminal's row shows the program it's running. Agent CLIs such as Claude Code get their icon and session name, and a status mark tells you when a command is working, needs input, has finished or has failed.",
         caption:
-          "Multiple Terminals nested under a Project in the sidebar, with a plain shell in the centre.",
+          "Three Terminals under the oxide Project and one under website, with the Files view below.",
         captureAlt:
-          "Oxide showing multiple Terminals under one Project in the sidebar and the active shell in the centre",
+          "Oxide's sidebar with claude, cargo watch and tests under the oxide Project and pnpm dev under website, the selected Terminal in the centre",
         guide: {
-          lead: "To run coding agents in them:",
-          label: "running Claude Code, Codex and any CLI in Oxide",
+          lead: "Guide:",
+          label: "Running Claude Code, Codex and any CLI in Oxide",
           href: "/guides/running-agents-in-oxide",
         },
       },
@@ -96,22 +96,22 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         heading: "Command blocks",
         anchor: "command-blocks",
         keySentences: [
-          "The Warp-like grouping of command, output and exit status.",
-          "Each Command block belongs to a persistent shell session.",
+          "Each command is kept together with its output, its duration and its exit status.",
+          "The shell session persists, so `cd` and variables carry into the next block.",
         ],
         detail:
-          "Your working directory and shell variables carry from one Command block to the next. Bare `Ctrl+<letter>` and standard terminal control keys go straight to the PTY when a Terminal has focus.",
+          'With Session restore on, the last ten blocks of every Terminal come back after a restart, above a "Restored session" line.',
         caption:
-          "Command blocks grouping each command with its output and exit status.",
+          "Command blocks from the last session, each with its duration, above the Restored session line.",
         captureAlt:
-          "Oxide's Terminal showing multiple Command blocks with grouped output and exit status badges",
+          "An Oxide Terminal with Command blocks for git status, cargo clippy, cargo nextest and claude, each with its duration, above a Restored session line",
       },
     ],
   },
   {
     heading: "GitHub at hand",
     sentence:
-      "Browse files, edit code beside your terminal and handle GitHub Issues and pull requests without leaving the window.",
+      "The right dock has the Project's issues and pull requests, through your own `gh` login. Its files and an editor are next to the Terminal.",
     features: [
       {
         leadIn: "Issues.",
@@ -121,39 +121,40 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
           "List, read and create GitHub Issues for the Project through the GitHub CLI, with labels, sub-issues and the Activity Timeline.",
         ],
         detail:
-          "Issues is one of the two Surfaces in the right dock, talking directly to GitHub through your own `gh` login.",
+          "New issues follow the repository's own templates, YAML forms included. Comment, react, close and reopen without switching to the browser.",
         caption:
-          "The Issues Surface showing issue details, labels, sub-issues and the Activity Timeline.",
+          "An issue open in the right dock, next to the Terminal that's working on it.",
         captureAlt:
-          "Oxide's Issues Surface in the right dock displaying an open GitHub issue with labels and comments",
+          "Oxide's Issues Surface in the right dock showing an open issue with its description and a Close as completed button",
       },
       {
         leadIn: "Pull requests.",
         heading: "Pull requests",
         anchor: "pull-requests",
         keySentences: [
-          "List, read, create, review and merge pull requests, check CI status, or turn on auto-merge while checks run.",
+          "List, read, create, review and merge pull requests, or turn on auto-merge while checks run.",
         ],
         detail:
-          "The Pull request Surface lives beside Issues in the right dock, keeping reviews, checks, timeline comments and merge controls next to your Terminals.",
+          "Each pull request shows its branches, diff stats, checks, reviewers and labels. The merge button offers the methods the repository allows.",
         caption:
-          "The Pull request Surface with CI checks, review status and merge controls.",
+          "A pull request with checks still running and Merge when ready, which turns on auto-merge.",
         captureAlt:
-          "Oxide's Pull request Surface in the right dock showing checks, review status and merge options",
+          "Oxide's Pull request Surface showing a branch into main, +298 −31 in 5 files, running checks, a reviewer and a Merge when ready button",
       },
       {
         leadIn: "Files.",
         heading: "Files and Code workspace",
         anchor: "files",
         keySentences: [
-          "Browse the Project's folder from the Files view on its sidebar row and open a file in the native GPUI Code workspace beside the Terminal, with tree-sitter syntax highlighting and on-demand language servers.",
+          "The lower part of the sidebar lists the folder the selected Terminal is in and follows it as you `cd`.",
+          "Open a file and the Code workspace takes half of the centre, beside the Terminal.",
         ],
         detail:
-          "Opening a file splits the centre into a Terminal half and a Code half with a draggable divider, and each half can be maximized and restored. The built-in `gpui-kit` editor uses tree-sitter for syntax highlighting, and language servers for Rust, TypeScript/JavaScript, Python and C/C++ install only when you press Install.",
+          "The editor is native, with tree-sitter highlighting. Language servers for Rust, TypeScript/JavaScript, Python and C/C++ download the first time you open a file in that language, and only after you press Install.",
         caption:
-          "The Files view in the sidebar with the split Terminal and Code workspace in the centre.",
+          "Cargo.toml open in the Code workspace, with the Terminal's output on the left.",
         captureAlt:
-          "Oxide with the Files view open in the sidebar and a split centre showing the Terminal beside the native GPUI Code workspace",
+          "Oxide with the Files view in the sidebar, the Terminal on the left of the centre and Cargo.toml open in the Code workspace on the right",
       },
     ],
   },

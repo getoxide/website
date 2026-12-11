@@ -30,5 +30,5 @@ export function readmeUrl(anchor: string): string {
 /** Oxide's MIT licence, the footer's Licence link. */
 export const LICENCE_URL = fileUrl("LICENSE");
 
-/** Oxide's GLOSSARY.md, the source of /docs/concepts. */
+/** Oxide's GLOSSARY.md. */
 export const GLOSSARY_URL = fileUrl("GLOSSARY.md");

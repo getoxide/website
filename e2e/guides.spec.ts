@@ -7,7 +7,7 @@ import { PAGES } from "../src/content/pages";
 // following every internal link in the content; the CI gates cover axe, the
 // budgets and the Concept links.
 
-const CTA_HEADING = "Open a folder and start a clean shell.";
+const CTA_HEADING = "Try it on the repo you're working on.";
 
 test.describe("/guides", () => {
   test("lists all guides, in order, with their locked H1s", async ({
@@ -93,7 +93,7 @@ for (const guide of GUIDES) {
         .evaluateAll((links) => [
           ...new Set(links.map((link) => link.getAttribute("href")!)),
         ]);
-      expect(hrefs.length).toBeGreaterThan(3);
+      expect(hrefs.length).toBeGreaterThan(1);
       for (const href of hrefs) {
         const url = new URL(href, "http://site.test");
         const response = await request.get(url.pathname);

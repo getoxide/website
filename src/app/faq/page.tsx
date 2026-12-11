@@ -5,7 +5,6 @@ import { Prose } from "@/components/Prose";
 import { SiteFrame } from "@/components/SiteFrame";
 import { COPY } from "@/content/copy";
 import { PAGES } from "@/content/pages";
-import { seenBefore } from "@/lib/concept-links";
 import { faqOf } from "@/lib/faq";
 import { pageMetadata } from "@/lib/metadata";
 import { SNAPSHOT } from "@/lib/snapshot";
@@ -21,13 +20,12 @@ export const metadata = pageMetadata(PAGES.faq);
 export default function FaqPage() {
   const page = PAGES.faq;
   const faq = faqOf(SNAPSHOT);
-  const seen = seenBefore(faq.map((entry) => entry.answer));
   return (
     <SiteFrame page={page}>
       <div className={ui.wide}>
         <PageHeader title={page.h1} path={page.path} width="wide" />
         <div className={ui.rows}>
-          {faq.map(({ question, id, answer }, i) => (
+          {faq.map(({ question, id, answer }) => (
             <section
               key={id}
               className={ui.row}
@@ -40,7 +38,7 @@ export default function FaqPage() {
                 </AnchoredHeading>
               </div>
               <Prose>
-                <Markdown source={answer} conceptLinks={seen[i]} />
+                <Markdown source={answer} />
               </Prose>
             </section>
           ))}
