@@ -10,12 +10,14 @@ const ANIMATED = [
   "src/components/HeroMotion.module.css",
   "src/components/Hero.module.css",
   "src/components/OxideMark.module.css",
+  "src/components/MarkToggle.module.css",
   "src/components/SiteHeader.module.css",
   "src/components/Capture.module.css",
   "src/components/HeroMotion.tsx",
   "src/components/Capture.tsx",
   "src/components/Hero.tsx",
   "src/components/OxideMark.tsx",
+  "src/components/MarkToggle.tsx",
   "src/lib/hero-shader.ts",
 ];
 

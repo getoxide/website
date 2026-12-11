@@ -129,8 +129,12 @@ test.describe("home", () => {
       "The complete desktop app for agentic coding.",
     );
     const sections = page.locator("main > section");
-    // Hero, definition line, proof path, closing CTA.
-    await expect(sections).toHaveCount(4);
+    // Hero, definition line, proof path, performance, closing CTA.
+    await expect(sections).toHaveCount(5);
+    await expect(sections.nth(3)).toHaveAttribute(
+      "aria-labelledby",
+      "performance",
+    );
     await expect(sections.first()).toContainText(
       "The complete desktop app for agentic coding.",
     );

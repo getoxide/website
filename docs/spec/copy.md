@@ -32,7 +32,7 @@ A `⟨…⟩` token is never typed out: the build renders it from the committed 
 2. None of the banned phrases from Copy (`copy-lint` rule 2) appears: "10x", "magic", "army of agents", "the only", "agentic engineering", "senior", "write code with Oxide", "code with Oxide", "Oxide writes code", "the most complete", "the best" and "the main app" (not bare "the main", which would match "the main branch").
 3. "GUI" never appears on any page.
 4. Glossary terms are capitalised (Project, Terminal, Command block, Surface, Files view, Code workspace, Session restore, In-app update, Package install, Open Project, Project palette, Terminals view, Settings). The **first** capitalised mention of one of the nine Concepts terms on a page links to `/docs/concepts#<term>`; that link is the build's job and is not marked below.
-5. Product facts (platforms, requirements, licence, telemetry, API key, version) are tokens or links, never typed out. Two hand-written exceptions: the footer trust line and the unsupported-platform line on `/download`. "Free" and "open-source" come from the canonical definition, so they count as identity and may appear in titles and descriptions; "MIT" is the licence fact and may not.
+5. Product facts (platforms, requirements, licence, telemetry, API key, version) are tokens or links, never typed out. Three hand-written exceptions: the footer trust line, the unsupported-platform line on `/download` and the measurement note under `/features` → Performance, which names the machine and the version it measured. "Free" and "open-source" come from the canonical definition, so they count as identity and may appear in titles and descriptions; "MIT" is the licence fact and may not.
 6. Oxide provides plain terminals; whatever runs in them uses its own CLI and login. Never "write code with Oxide".
 
 ## Metadata: every page
@@ -84,6 +84,21 @@ Four steps in order, each ending with a link labelled **Learn more** to its `/fe
 | 2 | Terminals | Run a server, an agent CLI and a test watcher in GPU-accelerated plain shells owned by Core, with Warp-like Command blocks and Session restore. | `/features#many-terminals` |
 | 3 | Code | Browse a Project's Files view in the sidebar and open files in the native GPUI Code workspace beside the Terminal, with tree-sitter highlighting and on-demand language servers. | `/features#files` |
 | 4 | GitHub | Read and create Issues, open and review pull requests, check CI status and merge or enable auto-merge from the right dock Surfaces. | `/features#pull-requests` |
+
+### Performance
+
+Below the proof points: a statement and two figures, numbers only. The figures are the measured ones of `/features` → Performance.
+
+Section heading: **Fast by design**
+
+Sentence: Native Rust, drawn on the GPU. No Electron, no webview.
+
+| Figure | Label |
+| --- | --- |
+| 0.27 s | Launch to window |
+| 78 MB | Memory in use |
+
+Link: **See the numbers** → `/features#performance`
 
 ## Closing CTA block *(locked)*
 
@@ -181,6 +196,21 @@ Group key sentence: Browse files, edit code beside your terminal and handle GitH
 | Files. | Files and Code workspace | `#files` | Browse the Project's folder from the Files view on its sidebar row and open a file in the native GPUI Code workspace beside the Terminal, with tree-sitter syntax highlighting and on-demand language servers. |
 
 Capture captions are constraints-only: the build writes them, describing what the real capture shows.
+
+### Performance
+
+After the feature groups, numbered after them, anchor `#performance`. Figures measured by hand on real hardware (December 2026); re-measure and update them when a release changes memory use or launch.
+
+Heading: **Performance**
+
+Sentence: A native app with no browser engine inside: little memory, and a window before you have let go of the click.
+
+| Figure | Label | Detail |
+| --- | --- | --- |
+| 78 MB | Memory with the window open | The whole app, as Activity Monitor counts it, on a fresh launch. |
+| 0.27 s | From launch to a window on screen | The median of ten warm launches. |
+
+Measurement note: Measured on an Apple M1 with 16 GB of memory running Oxide 1.0.4 with a fresh profile. Memory is the app's footprint 12 s after launch, the median of 5 launches.
 
 ## `/guides/working-with-projects-and-terminals` *(outline)*
 

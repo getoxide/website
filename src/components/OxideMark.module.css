@@ -1,7 +1,8 @@
 /* Design system, Animated mark: 120px, centred above the hero H1. The eyes
    blink and glance on two independent loops (11 s glance, 7 s blink; local to
    the mark, not tokens), only when `animated`. They stay still under reduced
-   motion and while the hero is paused (`data-paused` on the hero section). */
+   motion and while the hero is paused (`data-paused` on the hero section),
+   when they close: the mark is the pause control (MarkToggle). */
 .mark {
   display: block;
   width: 120px;
@@ -30,6 +31,15 @@
 :global([data-paused]) .animated .eyes,
 :global([data-paused]) .animated .eye {
   animation: none;
+}
+
+/* Closed: a wide, solid dash, not the blink's hairline. */
+:global([data-paused]) .animated .eye {
+  transform: scale(1.45, 0.3);
+}
+
+.animated .eye {
+  transition: transform var(--site-dur-fast) var(--site-ease-out);
 }
 
 @keyframes glance {

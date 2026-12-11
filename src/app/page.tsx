@@ -1,5 +1,6 @@
 import { DefinitionLine } from "@/components/DefinitionLine";
 import { Hero } from "@/components/Hero";
+import { Performance } from "@/components/Performance";
 import { ProofPath } from "@/components/ProofPath";
 import { SiteFrame } from "@/components/SiteFrame";
 import { COPY } from "@/content/copy";
@@ -23,6 +24,7 @@ export default function HomePage() {
       <Hero />
       <DefinitionLine seen={definitionSeen} />
       <ProofPath seen={proofSeen} />
+      <Performance />
     </SiteFrame>
   );
 }

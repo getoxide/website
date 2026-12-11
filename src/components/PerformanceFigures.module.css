@@ -1,0 +1,26 @@
+/* /features → Performance: the feature panels, each led by its figure. */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.value {
+  font: 500 var(--site-text-h1) var(--site-font-heading);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ox-text-bright);
+}
+
+.label {
+  margin-top: var(--site-space-3);
+  font: 400 var(--site-text-body) var(--site-font-body);
+  color: var(--ox-text);
+}
+
+.note {
+  max-width: var(--site-w-prose);
+  margin-top: var(--site-space-5);
+  font: 400 var(--site-text-mono-xs) var(--site-font-code);
+  color: var(--ox-text-disabled);
+}

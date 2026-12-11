@@ -95,6 +95,21 @@ describe("Hero", () => {
     expect(html).not.toContain('loading="lazy"');
   });
 
+  it("scopes the hero capture to wide screens, blank on a phone", async () => {
+    const html = await render();
+    const sources = [...html.matchAll(/<source [^>]*>/g)].map(([s]) => s);
+    expect(
+      sources
+        .slice(0, 2)
+        .every((s) => s.includes('media="(min-width: 861px)"')),
+    ).toBe(true);
+    expect(sources.at(-1)).toContain('srcSet="data:image/gif');
+    expect(sources.at(-1)).not.toContain("media=");
+    expect(html).toMatch(
+      /<link rel="preload"[^>]*media="\(min-width: 861px\)"/,
+    );
+  });
+
   it("renders no frame when the hero slot has no source", async () => {
     const html = await render("stable", {});
     expect(html).not.toContain("<picture");

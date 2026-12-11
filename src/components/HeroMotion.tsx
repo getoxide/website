@@ -1,12 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  heroPaused,
-  mountShader,
-  setHeroPaused,
-  type ShaderHandle,
-} from "@/lib/hero-shader";
+import { heroPaused, mountShader, type ShaderHandle } from "@/lib/hero-shader";
+import { HERO_PAUSE_EVENT } from "./MarkToggle";
 import styles from "./HeroMotion.module.css";
 
 /**
@@ -14,26 +10,22 @@ import styles from "./HeroMotion.module.css";
  * Budgets, Shader and Accessibility). The canvas sits over the static
  * gradient and fades in once the first frame is drawn; it mounts after first
  * paint (on idle, or after `load`) and never blocks it. Without WebGL it is
- * never shown and the gradient stays. The "Pause animation" toggle freezes the
- * shader and the mark's eyes (WCAG 2.2.2): the choice persists in
- * `localStorage`, and the inline script in `Hero` applies it to the section
- * (`data-paused`) before first paint, so a paused visitor never sees a frame
- * of motion. Under reduced motion the shader shows one still frame and the
- * toggle has nothing to freeze.
+ * never shown and the gradient stays. The mark is the "Pause animation"
+ * control (`MarkToggle`, WCAG 2.2.2): it announces a change with
+ * `HERO_PAUSE_EVENT` on the section, and the shader freezes or resumes. A
+ * saved pause is read here at mount, and the inline script in `Hero` applies
+ * it to the section before first paint. Under reduced motion the shader
+ * shows one still frame.
  */
 export function HeroMotion() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const shader = useRef<ShaderHandle | null>(null);
   const [ready, setReady] = useState(false);
-  const [paused, setPaused] = useState<boolean | null>(null);
 
   useEffect(() => {
     const el = canvas.current;
     const section = el?.closest("[data-hero]");
     if (!el || !section) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const initial = heroPaused();
-    setPaused(still ? null : initial);
 
     let cancelled = false;
     let handle: ShaderHandle | null = null;
@@ -41,11 +33,16 @@ export function HeroMotion() {
       if (cancelled) return;
       handle = mountShader(el, section, {
         still,
-        paused: initial,
+        // Read now, not at mount: the visitor may have paused meanwhile.
+        paused: heroPaused(),
         onReady: () => setReady(true),
       });
-      shader.current = handle;
     };
+    const onPause = (event: Event) =>
+      handle?.setPaused(
+        (event as CustomEvent<{ paused: boolean }>).detail.paused,
+      );
+    section.addEventListener(HERO_PAUSE_EVENT, onPause);
     // After first paint: on idle, else after `load`.
     let idle = 0;
     let timer = 0;
@@ -62,38 +59,16 @@ export function HeroMotion() {
       removeEventListener("load", onLoad);
       if (idle) cancelIdleCallback(idle);
       clearTimeout(timer);
+      section.removeEventListener(HERO_PAUSE_EVENT, onPause);
       handle?.destroy();
-      shader.current = null;
     };
   }, []);
 
-  function toggle() {
-    const next = !paused;
-    setPaused(next);
-    setHeroPaused(next);
-    const section = canvas.current?.closest("[data-hero]");
-    if (next) section?.setAttribute("data-paused", "");
-    else section?.removeAttribute("data-paused");
-    shader.current?.setPaused(next);
-  }
-
   return (
-    <>
-      <canvas
-        ref={canvas}
-        className={`${styles.canvas} ${ready ? styles.ready : ""}`}
-        aria-hidden="true"
-      />
-      {paused !== null && (
-        <button
-          type="button"
-          className={styles.toggle}
-          aria-pressed={paused}
-          onClick={toggle}
-        >
-          {paused ? "Play animation" : "Pause animation"}
-        </button>
-      )}
-    </>
+    <canvas
+      ref={canvas}
+      className={`${styles.canvas} ${ready ? styles.ready : ""}`}
+      aria-hidden="true"
+    />
   );
 }
