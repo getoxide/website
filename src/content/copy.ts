@@ -181,6 +181,41 @@ export const COPY = {
   },
 
   /**
+   * Copy deck, Home → Performance (the statement) and `/features` →
+   * Performance (the measured figures; the deck says how they were measured).
+   */
+  performance: {
+    home: {
+      heading: "Fast by design",
+      sentence: "Native Rust, drawn on the GPU. No Electron, no webview.",
+      figures: [
+        { value: "0.27 s", label: "Launch to window" },
+        { value: "78 MB", label: "Memory in use" },
+      ],
+      link: { label: "See the numbers", href: "/features#performance" },
+    },
+    features: {
+      heading: "Performance",
+      sentence:
+        "A native app with no browser engine inside: little memory, and a window before you have let go of the click.",
+      figures: [
+        {
+          value: "78 MB",
+          label: "Memory with the window open",
+          detail:
+            "The whole app, as Activity Monitor counts it, on a fresh launch.",
+        },
+        {
+          value: "0.27 s",
+          label: "From launch to a window on screen",
+          detail: "The median of ten warm launches.",
+        },
+      ],
+      note: "Measured on an Apple M1 with 16 GB of memory running Oxide 1.0.4 with a fresh profile. Memory is the app's footprint 12 s after launch, the median of 5 launches.",
+    },
+  },
+
+  /**
    * `/download`, Copy deck → `/download` (locked). Strings keep the deck's
    * notation: `[label](README#anchor)` links to the README at the pinned ref,
    * `` `x` `` is code and `**x**` is bold; `<DeckText>` renders them.

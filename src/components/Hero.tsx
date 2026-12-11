@@ -6,8 +6,11 @@ import { SNAPSHOT, tokensOf, type Snapshot } from "@/lib/snapshot";
 import { Button } from "./Button";
 import { Capture } from "./Capture";
 import { HeroMotion } from "./HeroMotion";
-import { OxideMark } from "./OxideMark";
+import { MarkToggle } from "./MarkToggle";
 import styles from "./Hero.module.css";
+
+/** Above the 860px breakpoint: a phone's home shows no hero capture. */
+export const HERO_CAPTURE_MEDIA = "(min-width: 861px)";
 
 // Must match PAUSED_KEY in `@/lib/hero-shader` (asserted in Hero.test.ts).
 const EARLY = `try{var s=document.currentScript.parentElement;s.setAttribute("data-reveal","");if(localStorage.getItem("oxide-hero-paused")==="1")s.setAttribute("data-paused","")}catch(e){}`;
@@ -18,7 +21,8 @@ const EARLY = `try{var s=document.currentScript.parentElement;s.setAttribute("da
  * buttons and the platform line, over a static radial gradient in `--ox-*`
  * colours so it is complete without WebGL or JavaScript. The H1 is the LCP
  * element: text in the HTML, never waiting for the capture. The hero capture
- * rises over the bottom of the hero; with no source file there is no frame.
+ * rises over the bottom of the hero, on wide screens only: below 860px it is
+ * neither shown nor downloaded. With no source file there is no frame.
  * While no release exists at all the primary reads "Get Oxide".
  */
 export function Hero({
@@ -42,7 +46,7 @@ export function Hero({
         <div className={styles.gradient} aria-hidden="true" />
         <HeroMotion />
         <div className={styles.inner}>
-          <OxideMark animated />
+          <MarkToggle />
           <h1 className={styles.title}>
             {PAGES.home.h1.split(" ").map((word, i, words) => (
               <Fragment key={i}>
@@ -72,7 +76,12 @@ export function Hero({
         </div>
       </section>
       <div className={styles.shot}>
-        <Capture slot="hero" priority manifest={manifest} />
+        <Capture
+          slot="hero"
+          priority
+          media={HERO_CAPTURE_MEDIA}
+          manifest={manifest}
+        />
       </div>
     </>
   );

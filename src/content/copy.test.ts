@@ -44,6 +44,27 @@ describe("Copy deck parity", () => {
     expect(deck).toContain(`**${COPY.proofPath.learnMore}**`);
   });
 
+  it("the performance statement and figures are verbatim", () => {
+    const { home, features } = COPY.performance;
+    const onHome = section("Home").split("### Performance")[1];
+    expect(onHome).toContain(`Section heading: **${home.heading}**`);
+    expect(onHome).toContain(`Sentence: ${home.sentence}`);
+    expect(onHome).toContain(
+      `Link: **${home.link.label}** → \`${home.link.href}\``,
+    );
+    for (const { value, label } of home.figures) {
+      expect(onHome).toContain(`| ${value} | ${label} |`);
+      expect(features.figures.map((f) => f.value)).toContain(value);
+    }
+    const onFeatures = section("`/features`").split("### Performance")[1];
+    expect(onFeatures).toContain(`Heading: **${features.heading}**`);
+    expect(onFeatures).toContain(`Sentence: ${features.sentence}`);
+    for (const { value, label, detail } of features.figures) {
+      expect(onFeatures).toContain(`| ${value} | ${label} | ${detail} |`);
+    }
+    expect(onFeatures).toContain(`Measurement note: ${features.note}`);
+  });
+
   it("the /download reassurance lines are verbatim", () => {
     const deck = section("`/download`");
     const { requirements, buttons, lines, signing, unsupported } =

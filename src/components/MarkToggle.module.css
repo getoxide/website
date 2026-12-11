@@ -1,0 +1,62 @@
+/* The animated mark as the hero's pause control (Budgets, Accessibility,
+   2.2.2). It keeps the mark's place and size (120px, 28px above the H1); the
+   caption sits in that 28px gap, so nothing moves when it appears. */
+.toggle {
+  position: relative;
+  display: block;
+  margin: 0 0 28px;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* No ring around the mark: keyboard focus shows as the caption appearing
+   and the mark lifting and glowing (the focus indicator, Budgets, Focus). */
+.toggle:focus-visible {
+  outline: none;
+}
+
+.toggle:focus-visible > svg {
+  transform: scale(1.04);
+  filter: drop-shadow(
+    0 0 14px color-mix(in srgb, var(--ox-text-accent) 55%, transparent)
+  );
+}
+
+/* The mark's own bottom margin moves to the button. */
+.toggle > svg {
+  margin-bottom: 0;
+  transition:
+    transform var(--site-dur-fast) var(--site-ease-out),
+    filter var(--site-dur-fast) var(--site-ease-fade);
+}
+
+.toggle:hover > svg {
+  transform: scale(1.04);
+}
+
+.caption {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  font: 400 var(--site-text-mono-xs) var(--site-font-code);
+  color: var(--ox-text-muted);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -2px);
+  transition:
+    opacity var(--site-dur-fast) var(--site-ease-fade),
+    transform var(--site-dur-fast) var(--site-ease-out);
+}
+
+.toggle:hover .caption,
+.toggle:focus-visible .caption,
+.toggle[aria-pressed="true"] .caption {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

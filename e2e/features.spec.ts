@@ -50,6 +50,7 @@ test("the groups follow the README, and every capture figure renders an image", 
   await expect(page.locator("main h2:not(#closing-cta)")).toHaveText([
     "Projects and plain terminals",
     "GitHub at hand",
+    "Performance",
   ]);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Everything around your terminals and GitHub",

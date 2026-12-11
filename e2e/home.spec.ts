@@ -22,6 +22,23 @@ test("home with JavaScript off shows the hero capture and the proof path", async
   await context.close();
 });
 
+test("a phone's home neither shows nor downloads the hero capture", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+  });
+  const page = await context.newPage();
+  const fetched: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().includes("/captures/hero-")) fetched.push(r.url());
+  });
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(page.locator("main picture").first()).toBeHidden();
+  expect(fetched).toEqual([]);
+  await context.close();
+});
+
 test("the reveal hides nothing in the server HTML", async ({ request }) => {
   const html = await (await request.get("/")).text();
   expect(html).not.toMatch(/opacity:\s*0/);

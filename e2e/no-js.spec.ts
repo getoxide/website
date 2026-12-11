@@ -3,7 +3,7 @@ import { REGISTERED, urlOf } from "./pages";
 
 // With JavaScript disabled every page shows all of its text (ADR-0001,
 // content is visible by default). JS-only controls (CodeBlock's Copy button
-// and the Hero "Pause animation" toggle) are intentionally shown only when JS
+// and the Hero mark's "Pause animation" control) are intentionally shown only when JS
 // is available.
 for (const page of REGISTERED) {
   test(`${page.path} shows the same text with JavaScript off`, async ({

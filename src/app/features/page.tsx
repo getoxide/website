@@ -1,6 +1,7 @@
 import { FeatureSections } from "@/components/FeatureSections";
 import { DeckText } from "@/components/DeckText";
 import { PageHeader } from "@/components/PageHeader";
+import { PerformanceFigures } from "@/components/PerformanceFigures";
 import { SiteFrame } from "@/components/SiteFrame";
 import { FEATURES_INTRO } from "@/content/features";
 import { PAGES } from "@/content/pages";
@@ -40,6 +41,7 @@ export default function FeaturesPage() {
         </PageHeader>
       </div>
       <FeatureSections seen={sectionsSeen} />
+      <PerformanceFigures />
     </SiteFrame>
   );
 }

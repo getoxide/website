@@ -1,0 +1,67 @@
+/* Home → Performance: the statement on the left, two figures on the right,
+   at --site-w-wide between hairlines; stacked below 860px. */
+.performance {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--site-space-8);
+  width: 100%;
+  max-width: var(--site-w-wide);
+  margin: 0 auto var(--site-section);
+  padding: var(--site-space-8) 0;
+  border-top: 1px solid var(--ox-border);
+  border-bottom: 1px solid var(--ox-border);
+}
+
+.heading {
+  font: 500 var(--site-text-h2) var(--site-font-heading);
+  letter-spacing: -0.03em;
+}
+
+.sentence {
+  margin-top: var(--site-space-3);
+  font: 400 var(--site-text-lead) var(--site-font-body);
+  color: var(--ox-text-muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  margin-top: var(--site-space-4);
+  font: 500 var(--site-text-small) var(--site-font-body);
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--site-space-6);
+  margin: 0;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--site-space-2);
+}
+
+.value {
+  margin: 0;
+  font: 500 var(--site-text-display) var(--site-font-heading);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ox-text-bright);
+  white-space: nowrap;
+}
+
+.label {
+  font: 400 var(--site-text-small) var(--site-font-body);
+  color: var(--ox-text-muted);
+}
+
+@media (max-width: 860px) {
+  .performance {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--site-space-6);
+  }
+}

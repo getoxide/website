@@ -104,7 +104,7 @@ The bar is **WCAG 2.2 AA** on every page.
 - **Structure.** `lang="en"`, one H1 per page, landmarks (`header`, `nav`, `main`, `footer`). Capture alt text says what the app shows, never "screenshot".
 - **Pause, stop, hide (WCAG 2.2.2).** This applies to every visitor, not only under reduced motion.
   - Every looping video has a visible pause/play button.
-  - The home hero has a small "Pause animation" toggle that freezes the shader and the mark's eyes. The choice persists in `localStorage`.
+  - The home hero's animated mark is its "Pause animation" control: pressing it closes the mark's eyes and freezes the shader, the eyes and the headline reveal. A caption under the mark names the action on hover and focus and stays while paused. The choice persists in `localStorage`. Without JavaScript, and under reduced motion, the mark is not a control.
 
 ## Third parties
 
