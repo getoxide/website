@@ -17,9 +17,10 @@
 }
 
 .sentence {
+  max-width: 36em;
   font: 400 var(--site-text-lead) var(--site-font-body);
   color: var(--ox-text-muted);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .buttons {

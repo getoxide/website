@@ -25,7 +25,13 @@
 .prose a {
   color: var(--ox-text-accent);
   text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   text-underline-offset: 0.2em;
+}
+
+.prose a:hover {
+  text-decoration-color: currentColor;
 }
 
 .prose strong {
@@ -33,11 +39,16 @@
   color: var(--ox-text-bright);
 }
 
+/* A quiet chip: tight sides so it never reads as a space before the
+   punctuation that follows it, on a fill that also shows inside panels. */
 .prose :not(pre) > code {
-  padding: 0.1em 0.35em;
+  padding: 0.12em 0.3em;
+  border: 1px solid var(--ox-border);
   border-radius: var(--site-radius-sm);
-  background: var(--ox-surface-background);
+  background: var(--ox-elevated-surface-background);
   font: 400 var(--site-text-mono) var(--site-font-code);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .prose ol,

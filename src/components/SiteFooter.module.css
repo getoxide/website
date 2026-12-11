@@ -89,6 +89,8 @@
 
 .link:hover {
   text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
 }
 
 .trust {
@@ -139,6 +141,7 @@
 .definition a {
   color: inherit;
   text-decoration: underline;
+  text-decoration-thickness: from-font;
   text-underline-offset: 0.2em;
 }
 
@@ -163,5 +166,12 @@
 
   .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The pill does not fit a phone's width on one line: the trust line
+     reads as plain mono text there, as under the home hero. */
+  .trust {
+    padding: 0;
+    border: 0;
   }
 }

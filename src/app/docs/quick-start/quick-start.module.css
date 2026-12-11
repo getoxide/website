@@ -69,6 +69,14 @@
   font: 500 13px / 1 var(--site-font-code);
 }
 
+/* Beside the panel, the Steps heading sits level with the Requirements
+   heading (the panel's padding plus its border). */
+@media (width > 860px) {
+  .steps {
+    padding-top: calc(var(--site-space-6) + 1px);
+  }
+}
+
 @media (max-width: 860px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
