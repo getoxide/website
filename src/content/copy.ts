@@ -47,7 +47,6 @@ export const COPY = {
         heading: "Docs & Guides",
         links: [
           { label: "Quick start", href: "/docs/quick-start" },
-          { label: "Concepts", href: "/docs/concepts" },
           { label: "Guides", href: "/guides" },
         ],
       },
@@ -60,7 +59,7 @@ export const COPY = {
         ],
       },
     ] satisfies { heading: string; links: Link[] }[],
-    trustLine: "Free and open source (MIT) · Local · No account · No telemetry",
+    trustLine: "Free and open source (MIT) · No account · No telemetry",
     repo: { label: "getoxide/oxide", href: GITHUB_REPO_URL },
     notAffiliated: "Not affiliated with Oxide Computer Company",
     madeBy: {
@@ -83,21 +82,10 @@ export const COPY = {
    * Lorenzo or Matteo approves in review. Everything else on these pages is derived.
    */
   docs: {
-    nav: {
-      label: "Docs",
-      links: [
-        { label: "Quick start", href: "/docs/quick-start" },
-        { label: "Concepts", href: "/docs/concepts" },
-      ] satisfies Link[],
-    },
     quickStart: {
-      lead: "What Oxide needs on your machine, then the steps from opening a Project to working in its terminals.",
+      lead: "What you need installed, then four steps from the first launch to a terminal in your Project.",
       requirements: "Requirements",
       steps: "Steps",
-    },
-    concepts: {
-      leadBefore: "The words Oxide uses, defined in the Oxide",
-      glossary: "glossary",
     },
   },
 
@@ -130,8 +118,6 @@ export const COPY = {
 
   /** Copy deck, Home → Hero (locked). */
   hero: {
-    subheadline:
-      "Open a folder, run as many clean shells as you like, and keep code, issues and pull requests at hand.",
     /** Locked buttons; the primary reads "Get Oxide" while the state is `none`. */
     download: "Download Oxide",
     getOxide: "Get Oxide",
@@ -152,28 +138,28 @@ export const COPY = {
       {
         heading: "Projects",
         sentence:
-          "Open any local Git repository or clone from GitHub; each Project keeps its own Terminals, open files and split layout.",
+          "Open a Terminal in any folder. If the folder is inside a Git repository, it joins that Project in the sidebar and follows you when you `cd`.",
         href: "/features#open-projects",
         icon: "repo",
       },
       {
         heading: "Terminals",
         sentence:
-          "Run a server, an agent CLI and a test watcher in GPU-accelerated plain shells owned by Core, with Warp-like Command blocks and Session restore.",
+          "Run a dev server, an agent CLI and a test watcher side by side. Each Terminal is your own shell, and switching between them leaves every process running.",
         href: "/features#many-terminals",
         icon: "terminal",
       },
       {
         heading: "Code",
         sentence:
-          "Browse a Project's Files view in the sidebar and open files in the native GPUI Code workspace beside the Terminal, with tree-sitter highlighting and on-demand language servers.",
+          "The sidebar lists the files of the folder you're in. Open one and it appears in an editor beside the Terminal, with language servers when you want them.",
         href: "/features#files",
         icon: "code",
       },
       {
         heading: "GitHub",
         sentence:
-          "Read and create Issues, open and review pull requests, check CI status and merge or enable auto-merge from the right dock Surfaces.",
+          "List and file issues, open and review pull requests, watch CI and merge, all through your own `gh` login.",
         href: "/features#pull-requests",
         icon: "git-pull-request",
       },
@@ -186,24 +172,24 @@ export const COPY = {
    */
   performance: {
     home: {
-      heading: "Fast by design",
-      sentence: "Native Rust, drawn on the GPU. No Electron, no webview.",
+      heading: "Fast to open, light on memory",
+      sentence:
+        "Oxide is written in Rust and draws its window on the GPU with GPUI.",
       figures: [
         { value: "0.27 s", label: "Launch to window" },
         { value: "78 MB", label: "Memory in use" },
       ],
-      link: { label: "See the numbers", href: "/features#performance" },
     },
     features: {
       heading: "Performance",
       sentence:
-        "A native app with no browser engine inside: little memory, and a window before you have let go of the click.",
+        "There's no browser engine inside Oxide, so it opens fast and stays small. These are hand measurements on one machine, not a benchmark suite.",
       figures: [
         {
           value: "78 MB",
           label: "Memory with the window open",
           detail:
-            "The whole app, as Activity Monitor counts it, on a fresh launch.",
+            "The whole app's footprint, as Activity Monitor reports it, after a fresh launch.",
         },
         {
           value: "0.27 s",
@@ -211,7 +197,7 @@ export const COPY = {
           detail: "The median of ten warm launches.",
         },
       ],
-      note: "Measured on an Apple M1 with 16 GB of memory running Oxide 1.0.4 with a fresh profile. Memory is the app's footprint 12 s after launch, the median of 5 launches.",
+      note: "Measured on an Apple M1 with 16 GB of memory, running Oxide 1.0.4 with a fresh profile. Memory is the app's footprint 12 s after launch, the median of 5 launches.",
     },
   },
 
@@ -224,7 +210,7 @@ export const COPY = {
     requirements: {
       heading: "What Oxide needs",
       sentence:
-        "`git` is required; the GitHub CLI (`gh`, logged in) is optional and enables Issues and pull requests. Anything else you run in a Terminal — Claude Code, Codex or any CLI — uses its own install and login.",
+        "`git` is required. The GitHub CLI (`gh`, logged in) is optional; Issues and pull requests need it. Anything you run in a Terminal, such as Claude Code or Codex, uses its own install and login.",
     },
     buttons: {
       macos: "Download for macOS",
@@ -269,7 +255,7 @@ export const COPY = {
       windows:
         "SmartScreen may warn on first run. Choose **More info → Run anyway** after verifying the file. [Full steps](README#opening-an-unsigned-build)",
       linux:
-        "The `.rpm` is signed with the Oxide repository key and the `.deb` is covered by the signed APT `InRelease`; the AppImage is unsigned. Uses native Linux graphics libraries (Wayland or X11, Vulkan, `libxkbcommon` and `fontconfig`). [Full steps](README#opening-an-unsigned-build)",
+        "The `.rpm` is signed with the Oxide repository key and the `.deb` is covered by the signed APT `InRelease`; the AppImage is unsigned. Oxide needs Wayland or X11, Vulkan, `libxkbcommon` and `fontconfig`. [Full steps](README#opening-an-unsigned-build)",
       verify:
         "[Verify your download](README#verifying-a-download) with SHA-256 checksums and the build attestation.",
     },
@@ -301,7 +287,7 @@ export const COPY = {
         id: "updates",
         question: "How do I stay up to date?",
         answer:
-          "On macOS, Windows and the Linux AppImage, Oxide checks for updates automatically and installs them from the titlebar or Settings → Updates. Test pre-releases never reach the stable APT and DNF repositories. New versions and what changed are on the [changelog](/changelog). [How updates work](README#updates).",
+          "On macOS, Windows and the Linux AppImage, Oxide checks for updates on its own; install them from the Update button in the titlebar or from Settings → Updates. Test pre-releases never reach the stable APT and DNF repositories. New versions and what changed are on the [changelog](/changelog). [How updates work](README#updates).",
       },
     ],
   },
@@ -311,9 +297,9 @@ export const COPY = {
    * The primary reads "Get Oxide" while the Release state is `none`.
    */
   closingCta: {
-    heading: "Open a folder and start a clean shell.",
+    heading: "Try it on the repo you're working on.",
     sentence:
-      "Open a Project from the sidebar, run as many plain Terminals as you like, and keep your Files view, Issues and pull requests beside them.",
+      "Download Oxide, open a terminal in that folder and run what you'd run anyway. It's free and open source.",
     download: "Download Oxide",
     getOxide: "Get Oxide",
     github: "View on GitHub",
@@ -322,7 +308,7 @@ export const COPY = {
   /** Copy deck, 404 (locked). */
   notFound: {
     sentence:
-      "This page doesn't exist. Oxide's published URLs never move without a redirect, so if a link brought you here, it's a bug worth reporting.",
+      "There's nothing at this address. We don't move pages without a redirect, so if a link sent you here, it's a bug and we'd like to hear about it.",
     links: [
       { label: "Home", href: "/" },
       { label: "Docs", href: "/docs/quick-start" },

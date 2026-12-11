@@ -31,7 +31,7 @@ export type Guide = {
 
 /** The /guides index: a lead, then one entry per guide. */
 export const GUIDE_INDEX = {
-  lead: "Practical guides for Oxide: projects and plain terminals, running coding agent CLIs, the split code workspace with on-demand LSPs, GitHub workflows and Linux packages.",
+  lead: "Walkthroughs that go further than the Quick start, one part of Oxide at a time.",
 } as const;
 
 /**
@@ -50,172 +50,174 @@ export const GUIDES: Guide[] = [
   {
     page: PAGES.guidesProjects,
     summary:
-      "Organize local folders and GitHub clones as projects, run parallel terminals with command blocks and rely on session restore.",
+      "Open terminals, see how they group under projects, read command blocks and get your session back after a restart",
     intro:
-      "Every Project in Oxide groups its own folder, plain Terminals, Command blocks and Session restore state under one sidebar entry.",
+      "In Oxide you open Terminals, not Projects: each Terminal joins the Project whose folder it's in, keeps its commands as Command blocks and comes back after a restart with Session restore.",
     sections: [
       {
         id: "opening-and-switching-projects",
-        heading: "Opening and switching Projects",
-        body: `Use Open Project or \`Mod+Shift+O\` to add a local folder, initialize a new Git repository or clone from GitHub without leaving the window.
+        heading: "Opening Terminals and Projects",
+        body: `Click New terminal at the top of the sidebar, or press \`Mod+N\`, and pick where the shell opens: your home folder or one of the Projects Oxide found on your disk.
 
-When you switch between Projects in the sidebar, Oxide keeps every Terminal process alive in Core, along with your scrollback, open files and layout. Closing a Project closes its Terminals cleanly with it. See [Open Projects](/features#open-projects).`,
+\`Mod\` is \`⌘\` on macOS and \`Ctrl\` on Windows and Linux.
+
+The picker lists Projects by most recent use and starts on the one you're in, so \`Mod+N\` then Enter opens another shell right where you are. Its last rows add a Project: an existing folder, a new one with \`git init\`, or a clone from a Git URL or from your GitHub repositories through \`gh\`. See [Terminals that follow their folder](/features#open-projects).`,
       },
       {
         id: "multiple-terminals-in-one-folder",
         heading: "Multiple Terminals in one folder",
-        body: `Each Project can hold as many Terminals as you need, with live program titles and \`Mod+Shift+T\` to start another shell in the same folder.
+        body: `A Project holds as many Terminals as you want, and \`Mod+Shift+T\` opens a new one next to the selected Terminal without going through the picker.
 
-Use \`Mod+PageUp\` and \`Mod+PageDown\` to step between Terminals, or double-click any row to give it a fixed label such as \`dev server\` or \`tests\`. When a row is not renamed manually, Oxide surfaces the active long-running program automatically and returns to the shell name once it exits. See [Many terminals](/features#many-terminals).`,
+Step through them with \`Mod+PageUp\` and \`Mod+PageDown\`. Until you rename a Terminal (double-click its row), the row shows the program it's running, such as \`cargo\` or \`pnpm\`, and goes back to its own name when the shell is idle. A Project with two or more Terminals becomes a group you can fold. When you \`cd\` into another repository, the Terminal moves to that Project at the next prompt. See [Many terminals](/features#many-terminals).`,
       },
       {
         id: "command-blocks-and-exit-status",
         heading: "Command blocks and exit status",
-        body: `Core groups each command's prompt, output, duration and exit status into a Command block with a subtle status rail so failures stand out immediately.
+        body: `Every command you run becomes a Command block: the command, its output, how long it took and its exit status, kept together.
 
-Full-screen interactive TUIs expand smoothly inside the Terminal viewport, while normal commands settle back into compact, scrollable blocks with a hairline divider between runs. See [Command blocks](/features#command-blocks).`,
+The shell under the blocks is one persistent session, so \`cd\`, exported variables and history carry from one block to the next. Full-screen programs such as \`vim\`, \`htop\` or an agent CLI take over the Terminal the way they do in any other terminal. See [Command blocks](/features#command-blocks).`,
       },
       {
         id: "session-restore-across-restarts",
         heading: "Session restore across restarts",
-        body: `When Session restore is enabled, reopening Oxide brings back your Open Projects, Terminals, open files and recent Command blocks as a record.
+        body: `Session restore is on by default: the next launch reopens your Terminals with their names, their folders and their last ten Command blocks.
 
-Restored output sits above a quiet \`Restored session\` divider with a fresh shell prompt ready below it, so you can see where you left off before running the next command.`,
+The restored output sits above a "Restored session" line, with a new shell below it. Programs that were running are not restarted, so your dev server needs starting again. Each Project's Code workspace comes back with its open files. To stop restoring, turn Session restore off in Settings → Session; that also forgets the saved session.`,
       },
     ],
     closing:
-      "Next: [Running Claude Code, Codex and any CLI in Oxide](/guides/running-agents-in-oxide) shows how to run agent CLIs side by side in those plain shells.",
+      "Next: [Running Claude Code, Codex and any CLI in Oxide](/guides/running-agents-in-oxide).",
   },
   {
     page: PAGES.guidesAgents,
     summary:
-      "Run Claude Code, Codex or any shell tool side by side in Oxide's plain terminals with your own shell config, code editor and GitHub tools.",
+      "Run Claude Code, Codex or any other CLI in plain shells and see from the sidebar which one needs you",
     intro:
-      "Oxide does not know about agents: every Terminal is a plain shell, so you run `claude`, `codex` or any CLI tool the same way you do outside Oxide.",
+      "Oxide doesn't know about agents. A Terminal is a plain shell, so you start `claude`, `codex` or any other CLI exactly as you would anywhere else.",
     sections: [
       {
         id: "why-plain-shells",
         heading: "Why plain shells",
-        body: `A Terminal is your own zsh, bash or PowerShell with your startup files, aliases and PATH intact. Oxide adds no launch flags, prompts or wrappers around what runs inside it.
+        body: `A Terminal runs your own zsh, bash or PowerShell with your startup files, aliases and \`PATH\`. Oxide adds no launch flags, prompts or wrappers.
 
-Because Core owns each PTY process directly and renders it through a native GPU-accelerated GPUI terminal grid without interpreting its output, every interactive TUI, colour theme, spinner and prompt behaves the same as in your standalone terminal. Whatever you run uses its own login and billing, and switching between Projects or Terminals keeps every running process alive.`,
+Oxide doesn't parse or rewrite what a program prints, so TUIs, colours and spinners look the way they do in your usual terminal. Each tool keeps its own login and its own billing, and Oxide itself [needs no account or API key](/faq#do-i-need-an-api-key). Switching to another Terminal or Project leaves every process running.`,
       },
       {
         id: "running-claude-code-and-codex-side-by-side",
         heading: "Running Claude Code and Codex side by side",
-        body: `Open as many Terminals as you need under one Project: run \`claude\` in one, \`codex\` in another and a test watcher in a third, with Session restore keeping your recent Command blocks across restarts.
+        body: `Open as many Terminals as you need: \`claude\` in one, \`codex\` in another, a test watcher in a third.
 
-Click the \`+\` button on a Project row in the sidebar to open a fresh shell already in that folder. Double-click a Terminal row (or use Rename on its context menu) to label it \`claude\`, \`codex\` or \`tests\`. See [Many terminals](/features#many-terminals) and [Command blocks](/features#command-blocks).`,
+Oxide recognises common agent CLIs, aliases included, and puts the agent's icon and session name on the Terminal's row. A row also gets a status mark when there is something to report: working, needs input, done or failed. While you're reading one Terminal, the sidebar shows which agent has finished and which one is waiting for an answer. A mark clears once you look at that Terminal, and none of this changes how the shell behaves. See [Many terminals](/features#many-terminals).`,
       },
       {
         id: "code-and-github-next-to-the-shell",
         heading: "Code and GitHub next to the shell",
-        body: `Open the Files view from the Project row to inspect or edit files in the Code workspace beside the Terminal, then use the Issues and Pull request Surfaces in the right dock.
+        body: `Open a file from the Files view to read or edit it in the Code workspace beside the Terminal; Issues and pull requests are in the right dock.
 
-Opening a file splits the centre into a Terminal half and a Code half with a draggable divider, so you can read or edit a file in the native GPUI editor while watching an agent or test suite run beside it. When the branch is ready, switch to the [Pull requests](/features#pull-requests) Surface to review checks, comment and merge without leaving the window.`,
+That's where you read the files an agent just changed while its session keeps running in the other half. When the branch is ready, open the [Pull requests](/features#pull-requests) Surface to create the pull request, watch the checks and merge.`,
       },
       {
         id: "terminal-priority-for-shortcuts",
         heading: "Terminal priority for shortcuts",
-        body: `When a Terminal has focus, bare \`Ctrl+<letter>\` and terminal control keys like \`Ctrl+C\`, \`Ctrl+D\` and \`Ctrl+R\` go straight to the PTY unless explicitly rebound in Settings.
+        body: `When a Terminal has focus, \`Ctrl+<letter>\` and control keys like \`Ctrl+C\`, \`Ctrl+D\` and \`Ctrl+R\` go to the program, unless you rebind them in Settings.
 
-Interactive CLIs that ask for \`Ctrl+C\` twice to exit, shell history search with \`Ctrl+R\`, and editor bindings inside the shell all work out of the box. If you want custom shortcuts for Oxide's own panels, configure them in Settings → Shortcuts.`,
+Pressing \`Ctrl+C\` twice to quit an agent, \`Ctrl+R\` for shell history and the usual readline bindings all work as expected. Oxide's own shortcuts are listed in Settings → Shortcuts.`,
       },
     ],
     closing:
-      "Next: [Editing code beside your terminals with on-demand LSPs](/guides/code-workspace-and-language-servers) covers the Files view and split Code workspace.",
+      "Next: [Editing code beside your terminals with on-demand LSPs](/guides/code-workspace-and-language-servers).",
   },
   {
     page: PAGES.guidesCode,
     summary:
-      "Browse a project's files view, split the code workspace beside your terminal and install language servers on demand.",
+      "Browse files in the sidebar, edit them beside your terminal and install language servers when you need them",
     intro:
-      "A Project's Files view opens directly into a split Code workspace beside your Terminal, powered by a native GPUI editor with tree-sitter syntax highlighting and on-demand language servers.",
+      "The Files view lists the folder your Terminal is in, and opening a file splits the centre between the Terminal and the Code workspace.",
     sections: [
       {
         id: "browsing-the-files-view",
         heading: "Browsing the Files view",
-        body: `Click the folder button on a Project row or press \`Mod+Shift+E\` to switch the sidebar to the Project's file tree and search across files.
+        body: `The Files view is the lower part of the sidebar: the file tree of the folder the selected Terminal is in. It follows the shell when you \`cd\` and reloads when a command ends or a file changes on disk.
 
-Use the back header at the top of the sidebar to return to your Terminals at any time. Switching between Projects preserves both your open tabs and any unsaved edits in the Code workspace. See [Files and Code workspace](/features#files).`,
+Drag the divider above it to give it more room; a double-click goes back to half and half. \`Mod+Shift+E\` focuses it from the keyboard. A click previews a file, and a double-click or Enter opens it. Outside every Project you can copy a file's path or reveal it, but not open it in the editor. See [Files and Code workspace](/features#files).`,
       },
       {
         id: "the-split-terminal-and-code-workspace",
         heading: "The split Terminal and Code workspace",
-        body: `Selecting a file opens the Code workspace beside the active Terminal with a draggable divider and \`Mod+Shift+Enter\` to maximize either half.
+        body: `Opening a file puts the Code workspace beside the Terminal, with a divider you can drag; \`Mod+Shift+Enter\` maximizes the focused half and restores it.
 
-You can keep tests or a dev server running on the left while reading stack traces or editing source files on the right, then maximize either side with a single keystroke when you need full width.`,
+Keep your tests running on one side while you open the file from the stack trace on the other. Each Project has its own Code workspace, so switching Terminals or Projects keeps your tabs, unsaved changes and layout.`,
       },
       {
         id: "on-demand-language-servers",
         heading: "On-demand language servers",
-        body: `Oxide supports Rust, TypeScript/JavaScript, Python and C/C++ and installs a language server only when you press Install on the prompt.
+        body: `Oxide supports Rust, TypeScript/JavaScript, Python and C/C++. The first file of a language offers to download its language server, and nothing downloads until you press Install.
 
-Core manages each language server process locally without an extension marketplace. Once installed, diagnostics, hover types and go-to-definition appear in the editor status bar and gutter.`,
+Language servers run locally and there is no extension system. Once one is running you get diagnostics, hover and go to definition. The language button in the status bar switches a file's language mode and installs or restarts its server.`,
       },
       {
         id: "shortcuts-that-stay-out-of-the-shells-way",
         heading: "Shortcuts that stay out of the shell's way",
-        body: `Saving (\`Mod+S\` and \`Mod+Shift+S\`) is scoped to the Code workspace so terminal focus always keeps raw shell shortcuts intact.
+        body: `Editor shortcuts such as save (\`Mod+S\`, or \`Mod+Shift+S\` for every file) act only in the Code workspace; with a Terminal focused, the keys go to the shell.
 
-When you click back into the Terminal half, \`Ctrl+S\` or \`Ctrl+C\` returns to the shell immediately without triggering editor actions.`,
+On Windows and Linux, where \`Mod\` is \`Ctrl\`, that means \`Ctrl+S\` in a Terminal reaches the shell instead of saving a file. Every editor shortcut, from find (\`Mod+F\`) to go to symbol (\`Mod+Shift+O\`), is listed and can be rebound in Settings → Shortcuts.`,
       },
     ],
     closing:
-      "Next: [From GitHub Issue to merged pull request in Oxide](/guides/github-issues-and-pull-requests) walks through the right-dock GitHub Surfaces.",
+      "Next: [From GitHub Issue to merged pull request in Oxide](/guides/github-issues-and-pull-requests).",
   },
   {
     page: PAGES.guidesGitHub,
     summary:
-      "Triage GitHub Issues with sub-issues and labels, open pull requests, watch CI checks and merge from the right dock.",
+      "Triage issues, open and review pull requests, watch the checks and merge from the right dock",
     intro:
-      "Oxide's right dock pairs your local Terminals with two GitHub Surfaces — Issues and Pull request — backed by the GitHub CLI (`gh`).",
+      "The right dock holds two GitHub Surfaces, Issues and Pull request, and both reach GitHub through the GitHub CLI (`gh`).",
     sections: [
       {
         id: "authenticating-with-the-github-cli",
         heading: "Authenticating with the GitHub CLI",
-        body: `Install \`gh\` and run \`gh auth login\` once; Oxide reads repository Issues and pull requests through your local \`gh\` session with no extra tokens.
+        body: `Install \`gh\` and run \`gh auth login\` once. Oxide uses that login for everything on GitHub, so there is no token to paste into Oxide.
 
-Because Core invokes \`gh\` on your behalf, your existing SSH keys, GitHub Enterprise hosts and repository permissions work automatically. See [Download Oxide](/download) for requirements.`,
+Because every request goes through \`gh\`, Oxide can see and change exactly what your login can. Without \`gh\`, Terminals, files and the editor work as usual; only Issues and pull requests need it. See [Download Oxide](/download) for the requirements.`,
       },
       {
         id: "triaging-issues-and-sub-issues",
         heading: "Triaging Issues and sub-issues",
-        body: `Open the Issues Surface (\`Mod+Shift+I\`) to filter issues, inspect sub-issues, labels and assignees, comment, close or create a new Issue from templates.
+        body: `Open Issues (\`Mod+Shift+I\`) to filter the Project's issues by label, assignee or state, read one with its sub-issues and timeline, comment on it, close it or file a new one.
 
-Clicking an issue shows its full description, reactions, sub-issue progress and timeline beside your active Terminal so you can reproduce or fix a bug without switching windows. See [Issues](/features#issues).`,
+New issues use the repository's own templates from \`.github/ISSUE_TEMPLATE\`, YAML forms included. The issue stays open in the dock while you reproduce the bug in the Terminal next to it. See [Issues](/features#issues).`,
       },
       {
         id: "opening-and-reviewing-pull-requests",
         heading: "Opening and reviewing pull requests",
-        body: `Switch to the Pull request Surface (\`Mod+Shift+G\`) to browse open pull requests, inspect branch diffs and create a new pull request from your current branch.
+        body: `Open Pull request (\`Mod+Shift+G\`) to browse the open pull requests, or create one from the branch you're on.
 
-Each pull request displays its head and base branches, diff stats, description and review state right next to the shell where you ran your tests. See [Pull requests](/features#pull-requests).`,
+Each pull request shows its head and base branches, how many lines and files it changes, its description, reviewers and checks. From there you can review, comment, mark a draft ready for review and update the branch. See [Pull requests](/features#pull-requests).`,
       },
       {
         id: "checks-reviewers-and-auto-merge",
         heading: "Checks, reviewers and auto-merge",
-        body: `Watch CI checks update in the review view, verify mergeability and choose Squash and merge or Enable auto-merge without leaving your Terminal.
+        body: `Watch the CI checks, see whether the pull request can merge, then merge it, or turn on auto-merge and let GitHub merge it when the checks pass.
 
-Use \`Mod+\\\` whenever you want to collapse or reopen the right dock so the Terminal and Code workspace get the full window width.`,
+The merge button offers the methods the repository allows and starts on the one you usually use. \`Mod+\\\` hides the right dock when you want the whole window for the Terminal and the editor.`,
       },
     ],
     closing:
-      "On Linux? [Installing, verifying and updating Oxide on Linux](/guides/linux-packages-and-updates) covers AppImage, `.deb` (APT) and `.rpm` (DNF) builds.",
+      "On Linux? [Installing, verifying and updating Oxide on Linux](/guides/linux-packages-and-updates) covers the AppImage, `.deb` and `.rpm` builds.",
   },
   {
     page: PAGES.guidesLinux,
     summary:
-      "Install Oxide on Linux with AppImage, .deb or .rpm for x64 and arm64, configure the signed APT and DNF repositories and verify every download.",
+      "AppImage, .deb or .rpm on x64 and arm64, the signed APT and DNF repositories, and checking what you downloaded",
     intro:
       "Oxide ships official Linux builds for x64 and arm64 as AppImage, `.deb` and `.rpm`, with signed APT and DNF repositories for updates.",
     sections: [
       {
         id: "choose-your-package-format",
         heading: "Choose your package format",
-        body: `Pick an AppImage if you want a portable binary with In-app update, or install the \`.deb\` or \`.rpm\` Package install so your system package manager handles upgrades.
+        body: `Pick the AppImage for a single portable file with In-app update, or the \`.deb\` or \`.rpm\` for a Package install that your package manager upgrades.
 
-When you use an AppImage, Oxide checks for updates automatically and replaces the AppImage file in place from the titlebar or Settings → Updates. When you use a \`.deb\` or \`.rpm\`, Oxide leaves upgrades to \`apt\` or \`dnf\` and shows the command to run when a new stable release is out.`,
+The AppImage checks for updates on its own and replaces itself in place, from the Update button in the titlebar or Settings → Updates. A \`.deb\` or \`.rpm\` never updates itself: Oxide shows the \`apt\` or \`dnf\` command to run when a new stable release is out.`,
       },
       {
         id: "signed-apt-repository",
@@ -229,7 +231,7 @@ echo "deb [signed-by=/usr/share/keyrings/oxide.gpg] https://updates.getoxide.dev
 sudo apt update && sudo apt install oxide
 \`\`\`
 
-Installing a stable \`.deb\` from [Download Oxide](/download) also configures this repository for you. The APT repository serves stable releases only; test pre-releases never appear there.`,
+Installing a stable \`.deb\` from [Download Oxide](/download) sets up this repository for you. It only serves stable releases; test pre-releases never appear there.`,
       },
       {
         id: "signed-dnf-repository",
@@ -241,17 +243,16 @@ sudo curl -fsSL -o /etc/yum.repos.d/oxide.repo https://updates.getoxide.dev/rpm/
 sudo dnf install oxide
 \`\`\`
 
-The \`.repo\` file sets \`skip_if_unavailable=1\`, so an unreachable Oxide repository never blocks the rest of \`dnf\`. Future releases arrive with \`sudo dnf upgrade\`.`,
+The \`.repo\` file sets \`skip_if_unavailable=1\`, so an unreachable Oxide repository never blocks the rest of \`dnf\`. New releases arrive with \`sudo dnf upgrade\`.`,
       },
       {
         id: "verifying-downloads-and-requirements",
         heading: "Verifying downloads and requirements",
         body: `Every release lists SHA-256 checksums and build-provenance attestations; Linux builds use native graphics and windowing libraries (Wayland or X11, Vulkan, \`libxkbcommon\` and \`fontconfig\`).
 
-Verify any downloaded file with \`sha256sum\` against the release notes, or run \`gh attestation verify <file> --repo getoxide/oxide\`. To get started inside Oxide, see [Working with projects, terminals and command blocks](/guides/working-with-projects-and-terminals).`,
+Check a file with \`sha256sum\` against the release notes, or run \`gh attestation verify <file> --repo getoxide/oxide\`. Once it's installed, start with [Working with projects, terminals and command blocks](/guides/working-with-projects-and-terminals).`,
       },
     ],
-    closing:
-      "Ready to install? Grab the AppImage, `.deb` or `.rpm` on [Download Oxide](/download).",
+    closing: "All three formats are on [Download Oxide](/download).",
   },
 ];

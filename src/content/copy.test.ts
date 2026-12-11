@@ -23,9 +23,8 @@ describe("Copy deck parity", () => {
 
   it("the hero is verbatim", () => {
     const deck = section("Home").split("### Proof points")[0];
-    const { subheadline, download, getOxide, github, platformSuffix } =
-      COPY.hero;
-    expect(deck).toContain(`**Subheadline**: ${subheadline}`);
+    const { download, getOxide, github, platformSuffix } = COPY.hero;
+    expect(deck).not.toContain("**Subheadline**");
     expect(deck).toContain(`**Primary button** *(locked)*: ${download} → `);
     expect(deck).toContain(`**Secondary button** *(locked)*: ${github} → `);
     expect(deck).toContain(`\`⟨platforms⟩\` · ${platformSuffix}`);
@@ -49,9 +48,6 @@ describe("Copy deck parity", () => {
     const onHome = section("Home").split("### Performance")[1];
     expect(onHome).toContain(`Section heading: **${home.heading}**`);
     expect(onHome).toContain(`Sentence: ${home.sentence}`);
-    expect(onHome).toContain(
-      `Link: **${home.link.label}** → \`${home.link.href}\``,
-    );
     for (const { value, label } of home.figures) {
       expect(onHome).toContain(`| ${value} | ${label} |`);
       expect(features.figures.map((f) => f.value)).toContain(value);

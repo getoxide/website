@@ -59,12 +59,12 @@ test.describe("every registered page", () => {
           ['meta[property="og:image:height"]', "630"],
           [
             'meta[property="og:image:alt"]',
-            "Oxide: The complete desktop app for agentic coding.",
+            "Oxide: Your terminal for agentic coding.",
           ],
           ['meta[name="twitter:image"]', `${PROD}/og.png`],
           [
             'meta[name="twitter:image:alt"]',
-            "Oxide: The complete desktop app for agentic coding.",
+            "Oxide: Your terminal for agentic coding.",
           ],
         ] as const) {
           await expect(meta(selector), selector).toHaveAttribute(
@@ -98,13 +98,11 @@ test.describe("every registered page", () => {
       for (const role of ["banner", "main", "contentinfo"] as const) {
         await expect(tab.getByRole(role)).toHaveCount(1);
       }
-      // The site nav once; docs pages add their named sub-nav.
+      // The site nav, once.
       await expect(
         tab.getByRole("navigation", { name: "Main", exact: true }),
       ).toHaveCount(1);
-      await expect(tab.getByRole("navigation")).toHaveCount(
-        page.path.startsWith("/docs/") ? 2 : 1,
-      );
+      await expect(tab.getByRole("navigation")).toHaveCount(1);
       await expect(tab.locator("html")).toHaveCSS("color-scheme", "dark");
 
       await tab.keyboard.press("Tab");
@@ -121,12 +119,12 @@ test.describe("every registered page", () => {
 });
 
 test.describe("home", () => {
-  test("shows the frozen hero H1 and its subheadline, then the closing CTA", async ({
+  test("shows the frozen hero H1 with no subheadline, then the closing CTA", async ({
     page,
   }) => {
     await page.goto("/");
     await expect(page.locator("h1")).toHaveText(
-      "The complete desktop app for agentic coding.",
+      "Your terminal for agentic coding.",
     );
     const sections = page.locator("main > section");
     // Hero, definition line, proof path, performance, closing CTA.
@@ -136,11 +134,9 @@ test.describe("home", () => {
       "performance",
     );
     await expect(sections.first()).toContainText(
-      "The complete desktop app for agentic coding.",
+      "Your terminal for agentic coding.",
     );
-    await expect(sections.first()).toContainText(
-      "Open a folder, run as many clean shells as you like, and keep code, issues and pull requests at hand.",
-    );
+    await expect(sections.first()).not.toContainText("Plain shells");
     await expect(sections.last()).toHaveAttribute(
       "aria-labelledby",
       "closing-cta",
@@ -167,7 +163,7 @@ test.describe("404", () => {
     const res = await page.goto(UNKNOWN_PATH);
     expect(res?.status()).toBe(404);
     await expect(page.locator("main")).toContainText(
-      "This page doesn't exist. Oxide's published URLs never move without a redirect, so if a link brought you here, it's a bug worth reporting.",
+      "There's nothing at this address. We don't move pages without a redirect, so if a link sent you here, it's a bug and we'd like to hear about it.",
     );
     const main = page.locator("main");
     await expect(main.getByRole("link", { name: "Home" })).toHaveAttribute(

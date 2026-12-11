@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { SNAPSHOT } from "@/lib/snapshot";
 import { featureSections } from "@/lib/features";
 import { GUIDE_INDEX, GUIDES, guideSources } from "./guides";
 import { PAGES } from "./pages";
@@ -38,12 +37,6 @@ function introOf(path: string): string {
     .split("\n")[0]
     .trim();
 }
-
-const termPattern = (term: string) => new RegExp(`(?<!\\w)${term}s?(?!\\w)`);
-const mentioned = (text: string) =>
-  SNAPSHOT.concepts
-    .filter((concept) => termPattern(concept.term).test(text))
-    .map((concept) => concept.term);
 
 describe("the guide pages", () => {
   it("covers exactly the five deck guides, in the deck's order", () => {
@@ -135,24 +128,6 @@ describe("the guides link to each other and to /features", () => {
         for (const [, href] of source.matchAll(/\]\((\/guides\/[^)#]+)\)/g)) {
           expect(paths.has(href), `${guide.page.path} → ${href}`).toBe(true);
         }
-      }
-    }
-  });
-});
-
-describe("Concepts links in the guides", () => {
-  it("never introduces a Concepts term in a heading", () => {
-    for (const guide of GUIDES) {
-      const seen = new Set(mentioned(guide.intro));
-      for (const section of guide.sections) {
-        for (const term of mentioned(section.heading)) {
-          expect(
-            seen.has(term),
-            `${guide.page.path}: "${term}" first appears in the heading "${section.heading}"`,
-          ).toBe(true);
-        }
-        for (const term of mentioned(section.heading)) seen.add(term);
-        for (const term of mentioned(section.body)) seen.add(term);
       }
     }
   });

@@ -17,7 +17,7 @@ const EARLY = `try{var s=document.currentScript.parentElement;s.setAttribute("da
 
 /**
  * The home hero (Copy deck, Home → Hero, frozen; Design system, Animated
- * mark and Capture frame): the centred mark, the H1 and subheadline, the two
+ * mark and Capture frame): the centred mark, the H1, the two
  * buttons and the platform line, over a static radial gradient in `--ox-*`
  * colours so it is complete without WebGL or JavaScript. The H1 is the LCP
  * element: text in the HTML, never waiting for the capture. The hero capture
@@ -60,7 +60,6 @@ export function Hero({
               </Fragment>
             ))}
           </h1>
-          <p className={styles.subheadline}>{copy.subheadline}</p>
           <div className={styles.buttons}>
             <Button href="/download" variant="primary" icon="download">
               {none ? copy.getOxide : copy.download}

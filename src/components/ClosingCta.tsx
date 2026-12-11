@@ -1,5 +1,4 @@
 import { COPY, GITHUB_REPO_URL } from "@/content/copy";
-import { seenBefore } from "@/lib/concept-links";
 import { SNAPSHOT, type Snapshot } from "@/lib/snapshot";
 import { Button } from "./Button";
 import { DeckText } from "./DeckText";
@@ -26,7 +25,6 @@ export function ClosingCta({
 }) {
   const copy = COPY.closingCta;
   const none = snapshot.release.state === "none";
-  const seen = seenBefore([copy.heading, copy.sentence]);
   return (
     <section
       className={`${styles.cta} ${framed ? styles.framed : ""}`}
@@ -34,10 +32,10 @@ export function ClosingCta({
     >
       {framed ? <div className={styles.backdrop} aria-hidden="true" /> : null}
       <h2 id="closing-cta" className={styles.heading}>
-        <DeckText source={copy.heading} conceptLinks={seen[0]} />
+        <DeckText source={copy.heading} />
       </h2>
       <p className={styles.sentence}>
-        <DeckText source={copy.sentence} conceptLinks={seen[1]} />
+        <DeckText source={copy.sentence} />
       </p>
       <div className={styles.buttons}>
         <Button href="/download" variant="primary" icon="download">

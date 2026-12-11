@@ -50,7 +50,9 @@ describe("FeatureSections", () => {
     const html = render(SNAPSHOT, manifest);
     expect(html.match(/<figure/g)).toHaveLength(1);
     expect(html).toContain("feature-many-terminals-640.avif");
-    expect(html).toMatch(/<figcaption[^>]*>Multiple Terminals nested under/);
+    expect(html).toMatch(
+      /<figcaption[^>]*>Three Terminals under the oxide Project/,
+    );
   });
 
   it("keeps all the text in the HTML, hidden by nothing", () => {

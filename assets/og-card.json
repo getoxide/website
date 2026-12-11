@@ -2,8 +2,7 @@
   "output": "public/og.png",
   "width": 1200,
   "height": 630,
-  "headline": "The complete desktop app for agentic coding.",
-  "subline": "Open a folder, run as many clean shells as you like, and keep code, issues and pull requests at hand.",
+  "headline": "Your terminal for agentic coding.",
   "inputs": [
     "src/lib/hero-shader.ts",
     "src/lib/mark.ts",
@@ -12,7 +11,7 @@
     "src/fonts/inter-latin-wght-normal.woff2",
     "scripts/og-card.mjs"
   ],
-  "hash": "4840e42b339572c1363c4fb362dab8421930b4757260d5a6379277162e7ba959",
-  "cardSha256": "90ae7997eec07c9b8a0d25f4ccd0821e1c8641546e1b2fac0deda046979cba28",
+  "hash": "79a1396295023a54eeb8e6162edfd7c679cdc16801963105a27326b18ef04683",
+  "cardSha256": "70e92dce2dbb3ef6db2be2dbcc7fc781f7873d2a0534e83c74aaf3d93303ff1e",
   "generatedBy": "pnpm og:card (scripts/og-card.mjs)"
 }

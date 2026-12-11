@@ -17,7 +17,6 @@ const COLUMNS: [string, [string, string][]][] = [
     "Docs & Guides",
     [
       ["Quick start", "/docs/quick-start"],
-      ["Concepts", "/docs/concepts"],
       ["Guides", "/guides"],
     ],
   ],
@@ -32,7 +31,7 @@ const COLUMNS: [string, [string, string][]][] = [
 ];
 
 const LINES = [
-  "Free and open source (MIT) · Local · No account · No telemetry",
+  "Free and open source (MIT) · No account · No telemetry",
   "Not affiliated with Oxide Computer Company",
 ];
 

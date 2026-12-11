@@ -2,7 +2,6 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import sharp from "sharp";
-import { COPY } from "../src/content/copy.ts";
 import { PAGES } from "../src/content/pages.ts";
 import {
   OG_CARD_HEIGHT,
@@ -25,12 +24,10 @@ describe("share card", () => {
     expect(manifest.hash).toBe(ogCardHash());
   });
 
-  it("names the exact two lines the card renders", () => {
+  it("names the one line the card renders", () => {
     expect(manifest.headline).toBe(PAGES.home.h1);
-    expect(manifest.subline).toBe(COPY.hero.subheadline);
-    expect(manifest.headline).toBe(
-      "The complete desktop app for agentic coding.",
-    );
+    expect(manifest.subline).toBeUndefined();
+    expect(manifest.headline).toBe("Your terminal for agentic coding.");
   });
 
   it("lists every input the hash covers", () => {

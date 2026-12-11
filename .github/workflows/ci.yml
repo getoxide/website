@@ -46,10 +46,9 @@ jobs:
 
       # Static export into out/, then the static-only guard.
       - run: pnpm build
-      # Per-page ceilings, copy-lint and first-mention Concept links.
+      # Per-page ceilings and copy-lint.
       - run: pnpm check:budgets
       - run: pnpm check:copy
-      - run: pnpm check:concept-links
 
       - name: Upload static export
         uses: actions/upload-artifact@v7

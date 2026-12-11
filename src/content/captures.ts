@@ -29,7 +29,7 @@ export const CAPTURE_SLOTS = {
   ...FEATURE_SLOTS,
   hero: {
     kind: "image",
-    alt: "Oxide: Open Projects and Terminals in the sidebar, Command blocks in the centre Terminal and the Pull request Surface on the right",
+    alt: "Oxide with Terminals grouped by Project in the sidebar, Command blocks in the selected Terminal and a pull request open in the right dock",
     quality: 60,
     // The 1160px frame at 2× is 2320px: the 2560px variant serves it.
     ceiling: { width: 2560, bytes: 200_000 },

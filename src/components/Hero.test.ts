@@ -40,19 +40,17 @@ const render = (
 const text = (html: string) =>
   html
     .replace(/<[^>]+>/g, " ")
+    .replace(/&#x27;/g, "'")
     .replace(/\s+/g, " ")
     .trim();
 
 describe("Hero", () => {
-  it("has the frozen H1 and subheadline, the H1 first", async () => {
+  it("has the frozen H1 and no subheadline", async () => {
     const html = await render();
     expect(text(html.match(/<h1[^>]*>(.*?)<\/h1>/)![1])).toBe(
-      "The complete desktop app for agentic coding.",
+      "Your terminal for agentic coding.",
     );
-    expect(text(html)).toContain(
-      "Open a folder, run as many clean shells as you like, and keep code, issues and pull requests at hand.",
-    );
-    expect(html.indexOf("<h1")).toBeLessThan(html.indexOf("Open a folder"));
+    expect(html).not.toContain("subheadline");
   });
 
   it("shows the mark above the H1, decorative", async () => {
@@ -135,7 +133,7 @@ describe("Hero", () => {
 
   it("splits the headline into words for the CSS reveal, text intact", async () => {
     const html = await render();
-    expect(html.match(/<span class="[^"]*word[^"]*"/g)).toHaveLength(7);
+    expect(html.match(/<span class="[^"]*word[^"]*"/g)).toHaveLength(5);
     expect(html).not.toMatch(/opacity:\s*0/);
   });
 

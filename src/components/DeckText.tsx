@@ -3,7 +3,6 @@ import ReactMarkdown, {
   defaultUrlTransform,
   type Components,
 } from "react-markdown";
-import { remarkConceptLinks } from "@/lib/concept-links";
 import { readmeUrl } from "@/lib/oxide";
 
 const README = "README#";
@@ -24,25 +23,10 @@ const COMPONENTS: Components = {
  * without its `<p>`: `[label](target)` links (a `README#…` target points at
  * the README at the pinned ref), `` `code` `` and `**bold**`. The deck string
  * stays verbatim in `COPY`, so it can be compared with the deck.
- * @param conceptLinks in main content, the Concepts terms already mentioned
- *   earlier on the page (`seenBefore`): the first mention of every other term
- *   links to its Concept (Copy deck rule 4: that link is the build's job)
  */
-export function DeckText({
-  source,
-  conceptLinks,
-}: {
-  source: string;
-  conceptLinks?: ReadonlySet<string>;
-}) {
+export function DeckText({ source }: { source: string }) {
   return (
-    <ReactMarkdown
-      components={COMPONENTS}
-      urlTransform={urlTransform}
-      remarkPlugins={
-        conceptLinks ? [[remarkConceptLinks, { seen: conceptLinks }]] : []
-      }
-    >
+    <ReactMarkdown components={COMPONENTS} urlTransform={urlTransform}>
       {source}
     </ReactMarkdown>
   );
