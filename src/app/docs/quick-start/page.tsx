@@ -1,5 +1,4 @@
 import { DeckText } from "@/components/DeckText";
-import { DocsNav } from "@/components/DocsNav";
 import { Icon } from "@/components/Icon";
 import { Markdown } from "@/components/Markdown";
 import { PageHeader } from "@/components/PageHeader";
@@ -8,7 +7,6 @@ import { SiteFrame } from "@/components/SiteFrame";
 import { COPY } from "@/content/copy";
 import { PAGES } from "@/content/pages";
 import { pageMetadata } from "@/lib/metadata";
-import { seenBefore } from "@/lib/concept-links";
 import { SNAPSHOT, token } from "@/lib/snapshot";
 import ui from "@/styles/surfaces.module.css";
 import styles from "./quick-start.module.css";
@@ -23,18 +21,15 @@ export default function QuickStartPage() {
     token("requirements")!,
     SNAPSHOT.readme.quickStart,
   ];
-  const seen = seenBefore([copy.lead, requirements, steps]);
   return (
     <SiteFrame page={page}>
       <div className={ui.wide}>
         <PageHeader
           title={page.h1}
-          lead={<DeckText source={copy.lead} conceptLinks={seen[0]} />}
+          lead={<DeckText source={copy.lead} />}
           path={page.path}
           width="wide"
-        >
-          <DocsNav path={page.path} />
-        </PageHeader>
+        />
         <div className={styles.layout}>
           <section
             className={`${ui.panel} ${styles.requirements}`}
@@ -47,7 +42,7 @@ export default function QuickStartPage() {
               {copy.requirements}
             </h2>
             <Prose derived>
-              <Markdown source={requirements} conceptLinks={seen[1]} />
+              <Markdown source={requirements} />
             </Prose>
           </section>
           <section className={styles.steps} aria-labelledby="steps">
@@ -58,7 +53,7 @@ export default function QuickStartPage() {
               {copy.steps}
             </h2>
             <Prose derived>
-              <Markdown source={steps} conceptLinks={seen[2]} />
+              <Markdown source={steps} />
             </Prose>
           </section>
         </div>

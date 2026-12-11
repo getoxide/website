@@ -30,21 +30,43 @@ h3 {
   font-weight: 500;
   letter-spacing: -0.03em;
   color: var(--ox-text-bright);
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 p {
   margin: 0;
 }
 
+/* Underlines are thin and sit back at rest, and come up to full strength on
+   hover: a link still reads as a link without the line competing with the
+   text. Components that set `text-decoration` restate the colour. */
 a {
   color: var(--ox-text-accent);
+  text-decoration-thickness: from-font;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--site-dur-fast) var(--site-ease-fade);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
 }
 
 code,
 pre {
   font-family: var(--site-font-code);
   font-feature-settings: "calt" 0;
+}
+
+/* Inline code at the mono size everywhere, as in Prose: JetBrains Mono
+   inherited at the body size runs large beside Inter. */
+:not(pre) > code {
+  font: 400 var(--site-text-mono) var(--site-font-code);
 }
 
 /* Focus and states: always visible, never removed without a replacement. */
@@ -58,7 +80,8 @@ pre {
   position: absolute;
   top: var(--site-space-3);
   left: var(--site-space-3);
-  z-index: 10;
+  /* Above the sticky header (z-index 10), which comes later in the DOM. */
+  z-index: 20;
   padding: var(--site-space-2) var(--site-space-4);
   border-radius: var(--site-radius-pill);
   background: var(--ox-element-background);

@@ -52,9 +52,7 @@ test("the groups follow the README, and every capture figure renders an image", 
     "GitHub at hand",
     "Performance",
   ]);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Everything around your terminals and GitHub",
-  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Features");
   const figures = await page.locator("main figure").count();
   const images = await page.locator("main figure img").count();
   expect(figures).toBe(rendered.length);

@@ -133,7 +133,6 @@ test.describe("at 1280px", () => {
       "Changelog",
       "FAQ",
       "Quick start",
-      "Concepts",
       "Guides",
       "GitHub",
       "Releases",

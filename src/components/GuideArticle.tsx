@@ -1,6 +1,5 @@
 import { COPY } from "@/content/copy";
-import { guideSources, type Guide } from "@/content/guides";
-import { seenBefore } from "@/lib/concept-links";
+import { type Guide } from "@/content/guides";
 import { AnchoredHeading } from "./AnchoredHeading";
 import { DeckText } from "./DeckText";
 import styles from "./GuideArticle.module.css";
@@ -15,30 +14,25 @@ import { SiteFrame } from "./SiteFrame";
  * reading width (Design system, Prose: Guides). The sections run down the
  * proof path's rail, a node at each heading. The closing CTA block follows
  * from `SiteFrame`.
- *
- * The Concepts links come from `seenBefore` over every source in render
- * order, so the first mention of a term lands in the intro or a section body,
- * never in a heading (Copy deck rule 4).
  */
 export function GuideArticle({ guide }: { guide: Guide }) {
   const { page, intro, sections, closing } = guide;
-  const seen = seenBefore(guideSources(guide));
   return (
     <SiteFrame page={page}>
       <div className={styles.page}>
         <PageHeader
           title={page.h1}
           path={page.path}
-          lead={<DeckText source={intro} conceptLinks={seen[0]} />}
+          lead={<DeckText source={intro} />}
         />
         <div className={styles.rail}>
-          {sections.map(({ id, heading, body }, i) => (
+          {sections.map(({ id, heading, body }) => (
             <section key={id} className={styles.section} aria-labelledby={id}>
               <AnchoredHeading id={id} label={COPY.anchorLabel(heading)}>
                 {heading}
               </AnchoredHeading>
               <Prose>
-                <Markdown source={body} conceptLinks={seen[2 + 2 * i]} />
+                <Markdown source={body} />
               </Prose>
             </section>
           ))}
@@ -46,7 +40,7 @@ export function GuideArticle({ guide }: { guide: Guide }) {
         {closing ? (
           <div className={styles.closing}>
             <Prose>
-              <Markdown source={closing} conceptLinks={seen.at(-1)} />
+              <Markdown source={closing} />
             </Prose>
           </div>
         ) : null}

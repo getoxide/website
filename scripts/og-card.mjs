@@ -9,7 +9,6 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { COPY } from "../src/content/copy.ts";
 import { PAGES } from "../src/content/pages.ts";
 import {
   SHADER_FRAGMENT,
@@ -36,11 +35,10 @@ export const OG_CARD_INPUTS = [
 
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 
-/** The hash a fresh card must carry: the two lines plus every input file. */
+/** The hash a fresh card must carry: the headline plus every input file. */
 export function ogCardHash() {
   const hash = createHash("sha256");
   hash.update(`headline\0${PAGES.home.h1}\0`);
-  hash.update(`subline\0${COPY.hero.subheadline}\0`);
   for (const input of OG_CARD_INPUTS) {
     hash.update(`input\0${input}\0`);
     hash.update(readFileSync(join(ROOT, input)));
@@ -165,14 +163,12 @@ html,body{margin:0;padding:0;width:${OG_CARD_WIDTH}px;height:${OG_CARD_HEIGHT}px
 .inner{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:36px;text-align:center;}
 .mark{display:block;color:var(--ox-text);}
 h1{margin:0;font-family:var(--ox-font-web-heading);font-weight:500;font-size:78px;line-height:1.04;letter-spacing:-0.03em;color:var(--ox-text-bright);max-width:13em;text-wrap:balance;}
-p{margin:-12px 0 0;font-family:var(--ox-font-web-body);font-weight:400;font-size:28px;line-height:1.35;color:var(--ox-text-muted);max-width:34em;text-wrap:balance;}
 </style></head>
 <body><div class="card">
 <canvas class="shader" id="shader" aria-hidden="true"></canvas>
 <div class="inner">
 ${markSvg()}
 <h1>${escapeHtml(PAGES.home.h1)}</h1>
-<p>${escapeHtml(COPY.hero.subheadline)}</p>
 </div>
 </div>
 <script>${shader}</script>
@@ -212,7 +208,6 @@ async function main() {
     width: OG_CARD_WIDTH,
     height: OG_CARD_HEIGHT,
     headline: PAGES.home.h1,
-    subline: COPY.hero.subheadline,
     inputs: OG_CARD_INPUTS,
     hash: ogCardHash(),
     cardSha256: sha256(png),

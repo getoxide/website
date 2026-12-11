@@ -90,14 +90,6 @@
   }
 }
 
-.subheadline {
-  max-width: 40em;
-  margin-top: var(--site-space-5);
-  font: 400 var(--site-text-lead) var(--site-font-body);
-  color: var(--ox-text);
-  text-wrap: balance;
-}
-
 .buttons {
   display: flex;
   flex-wrap: wrap;

@@ -21,6 +21,12 @@
   border-top: 1px solid var(--ox-element-border);
 }
 
+/* The page header's border already closes the band above the first group. */
+.group:first-of-type .groupHeader {
+  padding-top: 0;
+  border-top: 0;
+}
+
 .groupIndex {
   grid-column: 1 / -1;
   font: 400 var(--site-text-mono-xs) var(--site-font-code);

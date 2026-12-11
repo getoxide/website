@@ -36,9 +36,7 @@ const pages = Object.values(PAGES);
 
 describe("PAGES registry", () => {
   it("reads the Copy deck table", () => {
-    expect(deck.get("/")?.h1).toBe(
-      "The complete desktop app for agentic coding.",
-    );
+    expect(deck.get("/")?.h1).toBe("Your terminal for agentic coding.");
     expect(deck.get("/404")?.description).toBeNull();
   });
 

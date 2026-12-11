@@ -46,34 +46,6 @@ describe("ProofPath", () => {
     expect(text(render())).toContain("Learn more");
   });
 
-  it("links the first mention of each Concepts term, once", () => {
-    const html = render();
-    for (const term of [
-      "Project",
-      "Command block",
-      "Session restore",
-      "Files view",
-      "Code workspace",
-    ]) {
-      const hits = [
-        ...html.matchAll(
-          new RegExp(`href="/docs/concepts#[^"]+"[^>]*>${term}s?</a>`, "g"),
-        ),
-      ];
-      expect(hits, term).toHaveLength(1);
-    }
-  });
-
-  it("skips terms the page already linked", () => {
-    const html = renderToStaticMarkup(
-      createElement(ProofPath, {
-        snapshot: SNAPSHOT,
-        seen: new Set(["Project"]),
-      }),
-    );
-    expect(html).not.toMatch(/>Project<\/a>/);
-  });
-
   it("never ships a hidden start state in the HTML", () => {
     const html = render();
     expect(html).not.toMatch(/opacity\s*:\s*0/);

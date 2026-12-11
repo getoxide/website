@@ -282,7 +282,7 @@ test.describe("closing CTA primary", () => {
     test(`${fixture}: ${label}`, async ({ browser }) => {
       const page = await open(browser, fixture, { ua: UA.mac, path: "/" });
       const cta = page.getByRole("region", {
-        name: "Open a folder and start a clean shell.",
+        name: "Try it on the repo you're working on.",
       });
       await expect(
         cta.locator('a:not([href^="/docs/concepts#"])').first(),

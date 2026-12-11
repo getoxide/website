@@ -105,7 +105,7 @@ test("ends without the closing CTA block", async ({ page }) => {
   await page.goto("/download");
   await expect(
     page.getByRole("heading", {
-      name: "Open a folder and start a clean shell.",
+      name: "Try it on the repo you're working on.",
     }),
   ).toHaveCount(0);
 });

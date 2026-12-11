@@ -10,7 +10,6 @@ import { SiteFrame } from "@/components/SiteFrame";
 import { COPY } from "@/content/copy";
 import { PAGES } from "@/content/pages";
 import { pageMetadata } from "@/lib/metadata";
-import { seenBefore } from "@/lib/concept-links";
 import ui from "@/styles/surfaces.module.css";
 import styles from "./download.module.css";
 
@@ -26,16 +25,6 @@ export default function DownloadPage() {
   const page = PAGES.download;
   const copy = COPY.download;
   const { macos, windows, linux, verify } = copy.signing;
-  const seen = seenBefore([
-    copy.requirements.sentence,
-    copy.repos.lead,
-    macos,
-    windows,
-    linux,
-    verify,
-    copy.unsupported,
-    ...copy.faq.map((q) => q.answer),
-  ]);
   return (
     <SiteFrame page={page}>
       <div className={ui.wide}>
@@ -53,10 +42,7 @@ export default function DownloadPage() {
                 <h2 id="what-oxide-needs">{copy.requirements.heading}</h2>
               </div>
               <p>
-                <DeckText
-                  source={copy.requirements.sentence}
-                  conceptLinks={seen[0]}
-                />
+                <DeckText source={copy.requirements.sentence} />
               </p>
             </section>
             <div className={`${ui.panel} ${styles.get}`}>
@@ -78,7 +64,7 @@ export default function DownloadPage() {
           >
             <h2 id="linux-repositories">{copy.repos.heading}</h2>
             <p className={styles.reposLead}>
-              <DeckText source={copy.repos.lead} conceptLinks={seen[1]} />
+              <DeckText source={copy.repos.lead} />
             </p>
             <div className={styles.repoGrid}>
               <div className={styles.repoBlock}>
@@ -97,19 +83,19 @@ export default function DownloadPage() {
               <Icon name="shield-check" />
             </span>
             <p>
-              <DeckText source={macos} conceptLinks={seen[2]} />
+              <DeckText source={macos} />
             </p>
             <p>
-              <DeckText source={windows} conceptLinks={seen[3]} />
+              <DeckText source={windows} />
             </p>
             <p>
-              <DeckText source={linux} conceptLinks={seen[4]} />
+              <DeckText source={linux} />
             </p>
             <p>
-              <DeckText source={verify} conceptLinks={seen[5]} />
+              <DeckText source={verify} />
             </p>
             <p className={styles.unsupported}>
-              <DeckText source={copy.unsupported} conceptLinks={seen[6]} />
+              <DeckText source={copy.unsupported} />
             </p>
           </div>
         </div>
@@ -118,7 +104,7 @@ export default function DownloadPage() {
             {copy.faqHeading}
           </h2>
           <div className={ui.rows}>
-            {copy.faq.map(({ id, question, answer }, i) => (
+            {copy.faq.map(({ id, question, answer }) => (
               <section key={id} className={ui.row} aria-labelledby={id}>
                 <div>
                   <AnchoredHeading
@@ -131,7 +117,7 @@ export default function DownloadPage() {
                 </div>
                 <Prose>
                   <p>
-                    <DeckText source={answer} conceptLinks={seen[7 + i]} />
+                    <DeckText source={answer} />
                   </p>
                 </Prose>
               </section>

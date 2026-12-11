@@ -108,9 +108,12 @@
   color: var(--ox-text-bright);
 }
 
+/* The mark matches the step node's height and drops its hero margin, so
+   step 2's node sits level with step 1's. */
 .mark svg {
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
+  margin: 0;
 }
 
 .repos {
@@ -122,10 +125,6 @@
   margin: 0;
   font: var(--site-text-small) var(--site-font-body);
   color: var(--ox-text-muted);
-}
-
-.reposLead code {
-  font: var(--site-text-mono-xs) var(--site-font-code);
 }
 
 .repoGrid {
@@ -184,11 +183,6 @@
 .unsupported {
   padding-top: var(--site-space-4);
   border-top: 1px solid var(--ox-border);
-}
-
-.notes code,
-.byoa code {
-  font: var(--site-text-mono-xs) var(--site-font-code);
 }
 
 .faq {
