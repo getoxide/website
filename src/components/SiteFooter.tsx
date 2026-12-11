@@ -5,6 +5,7 @@ import { LICENCE_URL } from "@/lib/oxide";
 import { token } from "@/lib/snapshot";
 import logo from "../../content/oxide/brand/oxide-logo.svg";
 import { InlineMarkdown } from "./InlineMarkdown";
+import { TrustLine } from "./TrustLine";
 import styles from "./SiteFooter.module.css";
 
 function FooterLink({ link, path }: { link: Link; path: string }) {
@@ -57,7 +58,7 @@ export function SiteFooter({ path }: { path: string }) {
             <p className={styles.definition} data-testid="definition">
               <InlineMarkdown source={token("definition")!} />
             </p>
-            <p className={styles.trust}>{footer.trustLine}</p>
+            <TrustLine className={styles.trust} />
           </div>
           <div className={styles.columns}>
             {footer.columns.map((column) => (

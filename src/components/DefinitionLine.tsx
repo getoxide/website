@@ -1,6 +1,6 @@
-import { COPY } from "@/content/copy";
 import { token } from "@/lib/snapshot";
 import { DeckText } from "./DeckText";
+import { TrustLine } from "./TrustLine";
 import styles from "./DefinitionLine.module.css";
 
 /**
@@ -15,7 +15,7 @@ export function DefinitionLine() {
       <p className={styles.sentence} data-testid="definition">
         <DeckText source={token("definition")!} />
       </p>
-      <p className={styles.trust}>{COPY.footer.trustLine}</p>
+      <TrustLine className={styles.trust} />
     </section>
   );
 }

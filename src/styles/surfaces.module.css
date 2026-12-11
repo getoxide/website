@@ -84,6 +84,14 @@
   color: var(--ox-text-disabled);
 }
 
+/* The answer's first line starts level with the question, past the index
+   line (mono-xs, 12px / 1.5) and its gap. */
+@media (width > 860px) {
+  .row > :last-child {
+    padding-top: calc(12px * 1.5 + var(--site-space-3));
+  }
+}
+
 .row h2,
 .row h3 {
   font: 500 var(--site-text-h3) var(--site-font-heading);

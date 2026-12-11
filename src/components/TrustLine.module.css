@@ -1,0 +1,4 @@
+/* Each item of the trust line stays on one line. */
+.item {
+  white-space: nowrap;
+}
