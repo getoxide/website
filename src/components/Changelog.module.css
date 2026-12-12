@@ -126,13 +126,23 @@
   padding-left: var(--site-space-7);
 }
 
-@media (max-width: 860px) {
+@media (width <= 860px) {
   .entry {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .when {
     position: static;
+  }
+}
+
+@media (forced-colors: active) {
+  .timeline::before {
+    border-inline-start: 1px solid CanvasText;
+  }
+
+  .entry .group::before {
+    border: 1px solid CanvasText;
   }
 }
 

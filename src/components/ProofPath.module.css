@@ -30,6 +30,7 @@
   height: 1px;
   background: var(--ox-element-border);
   transform-origin: left;
+  scale: 1;
 }
 
 .steps {
@@ -47,6 +48,29 @@
   padding-top: 40px;
 }
 
+@supports (animation-delay: calc(sibling-index() * 0.1s)) {
+  .step {
+    --site-step: calc(sibling-index() - 1);
+  }
+}
+
+@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+  .step:nth-child(1) {
+    --site-step: 0;
+  }
+  .step:nth-child(2) {
+    --site-step: 1;
+  }
+  .step:nth-child(3) {
+    --site-step: 2;
+  }
+  .step:nth-child(4) {
+    --site-step: 3;
+  }
+}
+
+/* Lit nodes (the ring is the accent at low opacity): the resting state, so
+   the path is complete without JavaScript or motion. */
 .node {
   position: absolute;
   top: 0;
@@ -54,8 +78,10 @@
   width: 15px;
   height: 15px;
   background: var(--ox-background);
-  border: 1px solid var(--ox-element-border);
+  border: 1px solid var(--ox-text-accent);
   border-radius: 50%;
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--ox-text-accent) 16%, transparent);
   transition:
     border-color var(--site-dur-base) var(--site-ease-fade),
     box-shadow var(--site-dur-base) var(--site-ease-fade);
@@ -89,21 +115,13 @@
   font: 500 var(--site-text-small) var(--site-font-body);
 }
 
-/* Lit nodes (the ring is the accent at low opacity): the resting state, so
-   the path is complete without JavaScript or motion. */
-.node {
-  border-color: var(--ox-text-accent);
-  box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--ox-text-accent) 16%, transparent);
-}
-
 .wrap[data-pending] .node {
   border-color: var(--ox-element-border);
   box-shadow: none;
 }
 
 .wrap[data-pending] .line {
-  transform: scaleX(0);
+  scale: 0 1;
 }
 
 .wrap[data-pending] .body {
@@ -113,19 +131,25 @@
 /* The reveal: the line draws, then each node and its text light one stagger
    after the other. */
 .wrap[data-in] .line {
-  transition: transform var(--site-dur-slow) var(--site-ease-in-out);
+  transition: scale var(--site-dur-slow) var(--site-ease-in-out);
 }
 
 .wrap[data-in] .body {
   transition: opacity var(--site-dur-base) var(--site-ease-fade);
-  transition-delay: calc(var(--n, 0) * var(--site-stagger) + 200ms);
+  transition-delay: calc(var(--site-step, 0) * var(--site-stagger) + 200ms);
 }
 
 .wrap[data-in] .node {
-  transition-delay: calc(var(--n, 0) * var(--site-stagger) + 150ms);
+  transition-delay: calc(var(--site-step, 0) * var(--site-stagger) + 150ms);
 }
 
-@media (max-width: 860px) {
+@media (forced-colors: active) {
+  .line {
+    border-block-start: 1px solid CanvasText;
+  }
+}
+
+@media (width <= 860px) {
   .steps {
     grid-auto-flow: row;
     gap: 36px;
@@ -150,6 +174,13 @@
   }
 
   .wrap[data-pending] .line {
-    transform: scaleY(0);
+    scale: 1 0;
+  }
+
+  @media (forced-colors: active) {
+    .line {
+      border-block-start: 0;
+      border-inline-start: 1px solid CanvasText;
+    }
   }
 }

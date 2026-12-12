@@ -54,6 +54,8 @@ export function SiteFooter({ path }: { path: string }) {
               alt=""
               width={68}
               height={23}
+              loading="lazy"
+              decoding="async"
             />
             <p className={styles.definition} data-testid="definition">
               <InlineMarkdown source={token("definition")!} />
@@ -67,6 +69,7 @@ export function SiteFooter({ path }: { path: string }) {
                   {column.heading}
                 </h2>
                 <ul
+                  role="list"
                   className={styles.list}
                   aria-labelledby={headingId(column.heading)}
                 >

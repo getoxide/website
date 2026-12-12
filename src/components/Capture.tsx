@@ -68,6 +68,7 @@ export function Capture({
           width={entry.width}
           height={entry.height}
           label={alt}
+          priority={priority}
         />
       </div>
     );

@@ -75,13 +75,18 @@
 .prose td {
   padding: var(--site-space-2) var(--site-space-3);
   border-bottom: 1px solid var(--ox-border);
-  text-align: left;
+  text-align: start;
   vertical-align: top;
 }
 
 .prose th {
   font-weight: 500;
   color: var(--ox-text-bright);
+  text-wrap: balance;
+}
+
+.tableWrap {
+  overflow-x: auto;
 }
 
 .prose th:first-child,

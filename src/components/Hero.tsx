@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties } from "react";
+import { Fragment } from "react";
 import { COPY, GITHUB_REPO_URL } from "@/content/copy";
 import { PAGES } from "@/content/pages";
 import type { CaptureManifest } from "@/lib/captures";
@@ -50,12 +50,7 @@ export function Hero({
           <h1 className={styles.title}>
             {PAGES.home.h1.split(" ").map((word, i, words) => (
               <Fragment key={i}>
-                <span
-                  className={styles.word}
-                  style={{ "--i": i } as CSSProperties}
-                >
-                  {word}
-                </span>
+                <span className={styles.word}>{word}</span>
                 {i < words.length - 1 ? " " : null}
               </Fragment>
             ))}

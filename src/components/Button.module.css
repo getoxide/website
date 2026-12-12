@@ -5,11 +5,12 @@
   align-items: center;
   justify-content: center;
   gap: var(--site-space-2);
-  height: 46px;
-  padding: 0 22px;
+  min-block-size: 2.875rem;
+  padding-block: 0;
+  padding-inline: 22px;
   border: 1px solid transparent;
   border-radius: var(--site-radius-pill);
-  font: 500 15px / 1 var(--site-font-body);
+  font: 500 0.9375rem / 1 var(--site-font-body);
   text-decoration: none;
   white-space: nowrap;
   transition:
@@ -60,9 +61,18 @@
 }
 
 .nav {
-  height: auto;
-  padding: 8px 18px;
-  font-size: 14px;
+  min-block-size: auto;
+  padding-block: 8px;
+  padding-inline: 18px;
+  font-size: 0.875rem;
+}
+
+@media (forced-colors: active) {
+  .primary,
+  :global(html[data-os="windows"]) .windows,
+  :global(html[data-os="linux"]) .linux {
+    border-color: ButtonText;
+  }
 }
 
 .button[aria-current="page"] {

@@ -17,14 +17,12 @@
   align-items: end;
   gap: var(--site-space-3) var(--site-space-8);
   margin-bottom: var(--site-space-7);
-  padding-top: var(--site-space-6);
-  border-top: 1px solid var(--ox-element-border);
 }
 
 /* The page header's border already closes the band above the first group. */
-.group:first-of-type .groupHeader {
-  padding-top: 0;
-  border-top: 0;
+.group:not(:first-of-type) .groupHeader {
+  padding-top: var(--site-space-6);
+  border-top: 1px solid var(--ox-element-border);
 }
 
 .groupIndex {
@@ -128,20 +126,20 @@
 
 .feature[data-pending] {
   opacity: 0;
-  transform: translateY(24px);
+  translate: 0 24px;
 }
 
 .feature[data-in] {
   transition:
     opacity var(--site-dur-slow) var(--site-ease-out),
-    transform var(--site-dur-slow) var(--site-ease-out),
+    translate var(--site-dur-slow) var(--site-ease-out),
     border-color var(--site-dur-fast) var(--site-ease-fade);
   transition-delay:
     calc(var(--n, 0) * var(--site-stagger)),
     calc(var(--n, 0) * var(--site-stagger)), 0s;
 }
 
-@media (max-width: 860px) {
+@media (width <= 860px) {
   .groupHeader,
   .grid {
     grid-template-columns: minmax(0, 1fr);

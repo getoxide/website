@@ -56,6 +56,14 @@ describe("Cloudflare Workers config", () => {
     expect(headers).toContain("default-src 'self'");
     expect(headers).toContain("connect-src 'self'");
     expect(headers).not.toMatch(/goatcounter|zgo\.at/i);
+    expect(headers).toContain("base-uri 'none'");
+    expect(headers).toContain(
+      "Cross-Origin-Opener-Policy: same-origin-allow-popups",
+    );
+    expect(headers).toContain("Cross-Origin-Resource-Policy: same-origin");
+    expect(headers).toContain(
+      "/og.png\n  Cross-Origin-Resource-Policy: cross-origin",
+    );
     expect(headers).toContain("Referrer-Policy:");
     expect(headers).toContain("Strict-Transport-Security:");
     expect(headers).toContain("X-Content-Type-Options: nosniff");

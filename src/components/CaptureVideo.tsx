@@ -20,12 +20,14 @@ export function CaptureVideo({
   width,
   height,
   label,
+  priority = false,
 }: {
   sources: { src: string; type: string }[];
   poster: string;
   width: number;
   height: number;
   label: string;
+  priority?: boolean;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
@@ -37,8 +39,15 @@ export function CaptureVideo({
     const el = video.current;
     if (!el) return;
     setReady(true);
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    userPaused.current = reduced;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    userPaused.current = reducedMotion.matches;
+    const onReducedMotionChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        userPaused.current = true;
+        el.pause();
+      }
+    };
+    reducedMotion.addEventListener("change", onReducedMotionChange);
     const sync = () => setPlaying(!el.paused);
     el.addEventListener("play", sync);
     el.addEventListener("pause", sync);
@@ -52,6 +61,7 @@ export function CaptureVideo({
     observer.observe(el);
     return () => {
       observer.disconnect();
+      reducedMotion.removeEventListener("change", onReducedMotionChange);
       el.removeEventListener("play", sync);
       el.removeEventListener("pause", sync);
     };
@@ -83,6 +93,7 @@ export function CaptureVideo({
         preload="none"
         controls={!ready}
         aria-label={label}
+        {...(!priority ? ({ loading: "lazy" } as Record<string, string>) : {})}
       >
         {sources.map((s) => (
           <source key={s.src} src={s.src} type={s.type} />

@@ -24,7 +24,7 @@ export function PerformanceFigures() {
         </h2>
         <p className={groupStyles.groupSentence}>{sentence}</p>
       </header>
-      <ul className={`${groupStyles.grid} ${styles.list}`}>
+      <ul role="list" className={`${groupStyles.grid} ${styles.list}`}>
         {figures.map((figure) => (
           <li key={figure.label}>
             <Reveal className={groupStyles.feature}>

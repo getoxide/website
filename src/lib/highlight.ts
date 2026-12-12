@@ -122,5 +122,13 @@ export async function highlight(code: string, lang?: string): Promise<string> {
   return shiki.codeToHtml(code, {
     lang: known ? lang : "text",
     theme: SYNTAX_THEME.name!,
+    transformers: [
+      {
+        pre(node) {
+          node.properties.role = "region";
+          node.properties["aria-label"] = known ? `${lang} code` : "Code";
+        },
+      },
+    ],
   });
 }

@@ -51,7 +51,7 @@
   color: var(--ox-text-muted);
 }
 
-@media (max-width: 860px) {
+@media (width <= 860px) {
   .performance {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--site-space-6);

@@ -12,15 +12,14 @@
 /* Home: transparent over the hero. Not sticky: it scrolls away. */
 .overlay {
   position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
+  inset-block-start: 0;
+  inset-inline: 0;
 }
 
 .inFlow {
   position: relative;
   background: var(--ox-background);
-  border-bottom: 1px solid var(--ox-border);
+  border-block-end: 1px solid var(--ox-border);
 }
 
 .logo {
@@ -38,7 +37,7 @@
   display: flex;
   align-items: center;
   gap: 28px;
-  font: 500 14px / 1.5 var(--site-font-body);
+  font: 500 0.875rem / 1.5 var(--site-font-body);
 }
 
 .links {
@@ -52,8 +51,8 @@
 .link {
   display: inline-flex;
   align-items: center;
-  min-width: 24px;
-  min-height: 24px;
+  min-inline-size: 24px;
+  min-block-size: 24px;
   color: var(--ox-text);
   text-decoration: none;
   transition: color var(--site-dur-fast) var(--site-ease-fade);
@@ -142,9 +141,9 @@
 }
 
 .panel .link {
-  width: 100%;
-  min-height: 44px;
-  font-size: 16px;
+  inline-size: 100%;
+  min-block-size: 44px;
+  font-size: 1rem;
 }
 
 @media (width < 860px) {

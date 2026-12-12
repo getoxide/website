@@ -1,99 +1,17 @@
-/* Dark only (Design system, Theme): no switch, no prefers-color-scheme. */
-html {
-  color-scheme: dark;
-  background: var(--ox-background);
-  color: var(--ox-text);
-  -webkit-text-size-adjust: 100%;
+@layer reset, base;
+
+@property --site-step {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  font: 400 var(--site-text-body) var(--site-font-body);
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-}
-
-h1,
-h2,
-h3 {
-  margin: 0;
-  font-family: var(--site-font-heading);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  color: var(--ox-text-bright);
-  text-wrap: balance;
-}
-
-p,
-li {
-  text-wrap: pretty;
-}
-
-p {
-  margin: 0;
-}
-
-/* Underlines are thin and sit back at rest, and come up to full strength on
-   hover: a link still reads as a link without the line competing with the
-   text. Components that set `text-decoration` restate the colour. */
-a {
-  color: var(--ox-text-accent);
-  text-decoration-thickness: from-font;
-  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
-  text-underline-offset: 0.2em;
-  transition: text-decoration-color var(--site-dur-fast) var(--site-ease-fade);
-}
-
-a:hover {
-  text-decoration-color: currentColor;
-}
-
-code,
-pre {
-  font-family: var(--site-font-code);
-  font-feature-settings: "calt" 0;
-}
-
-/* Inline code at the mono size everywhere, as in Prose: JetBrains Mono
-   inherited at the body size runs large beside Inter. */
-:not(pre) > code {
-  font: 400 var(--site-text-mono) var(--site-font-code);
-}
-
-/* Focus and states: always visible, never removed without a replacement. */
-:focus-visible {
-  outline: 2px solid var(--ox-focus-ring);
-  outline-offset: 2px;
-}
-
-/* The skip link stays out of view until it receives focus. */
-.skip-link {
-  position: absolute;
-  top: var(--site-space-3);
-  left: var(--site-space-3);
-  /* Above the sticky header (z-index 10), which comes later in the DOM. */
-  z-index: 20;
-  padding: var(--site-space-2) var(--site-space-4);
-  border-radius: var(--site-radius-pill);
-  background: var(--ox-element-background);
-  color: var(--ox-text-bright);
-  font: 500 var(--site-text-small) var(--site-font-body);
-  text-decoration: none;
-  transform: translateY(-200%);
-}
-
-.skip-link:focus,
-.skip-link:focus-visible {
-  transform: none;
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 }
 
 /* Page transitions (ADR-0001, Where motion lives): every site link is a full
@@ -105,8 +23,105 @@ pre {
   navigation: auto;
 }
 
-main {
-  view-transition-name: main;
+@layer base {
+  /* Dark only (Design system, Theme): no switch, no prefers-color-scheme. */
+  html {
+    color-scheme: dark;
+    accent-color: var(--ox-accent);
+    background: var(--ox-background);
+    color: var(--ox-text);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    font: 400 var(--site-text-body) var(--site-font-body);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-family: var(--site-font-heading);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--ox-text-bright);
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  /* Underlines are thin and sit back at rest, and come up to full strength on
+     hover: a link still reads as a link without the line competing with the
+     text. Components that set `text-decoration` restate the colour. */
+  a {
+    color: var(--ox-text-accent);
+    text-decoration-thickness: from-font;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--site-dur-fast) var(--site-ease-fade);
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  code,
+  pre {
+    font-family: var(--site-font-code);
+    font-feature-settings: "calt" 0;
+  }
+
+  /* Inline code at the mono size everywhere, as in Prose: JetBrains Mono
+     inherited at the body size runs large beside Inter. */
+  :not(pre) > code {
+    font: 400 var(--site-text-mono) var(--site-font-code);
+  }
+
+  /* Focus and states: always visible, never removed without a replacement. */
+  :focus-visible {
+    outline: 2px solid var(--ox-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* The skip link stays out of view until it receives focus. */
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--site-space-3);
+    inset-inline-start: var(--site-space-3);
+    /* Above the sticky header (z-index 10), which comes later in the DOM. */
+    z-index: 20;
+    padding-block: var(--site-space-2);
+    padding-inline: var(--site-space-4);
+    border-radius: var(--site-radius-pill);
+    background: var(--ox-element-background);
+    color: var(--ox-text-bright);
+    font: 500 var(--site-text-small) var(--site-font-body);
+    text-decoration: none;
+    translate: 0 -200%;
+  }
+
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    translate: none;
+  }
+
+  main {
+    view-transition-name: main;
+  }
 }
 
 ::view-transition-group(root),
@@ -126,7 +141,7 @@ main {
 
 @keyframes page-rise {
   from {
-    transform: translateY(12px);
+    translate: 0 12px;
   }
 }
 

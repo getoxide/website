@@ -20,12 +20,14 @@
 
 /* Quick saccades (~150 ms) with long holds; blinks close in ~70 ms, one
    single and one double per loop. */
-.animated .eyes {
-  animation: glance 11s cubic-bezier(0.3, 0, 0.2, 1) 1.4s infinite;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .animated .eyes {
+    animation: glance 11s cubic-bezier(0.3, 0, 0.2, 1) 1.4s infinite;
+  }
 
-.animated .eye {
-  animation: blink 7s linear 2.2s infinite;
+  .animated .eye {
+    animation: blink 7s linear 2.2s infinite;
+  }
 }
 
 :global([data-paused]) .animated .eyes,
@@ -35,67 +37,60 @@
 
 /* Closed: a wide, solid dash, not the blink's hairline. */
 :global([data-paused]) .animated .eye {
-  transform: scale(1.45, 0.3);
+  scale: 1.45 0.3;
 }
 
 .animated .eye {
-  transition: transform var(--site-dur-fast) var(--site-ease-out);
+  transition: scale var(--site-dur-fast) var(--site-ease-out);
 }
 
 @keyframes glance {
   0%,
   26% {
-    transform: translate(0, 0);
+    translate: 0 0;
   }
   27.5%,
   40% {
-    transform: translate(-26px, 0);
+    translate: -26px 0;
   }
   41.5%,
   47% {
-    transform: translate(0, 0);
+    translate: 0 0;
   }
   48.5%,
   63% {
-    transform: translate(26px, -6px);
+    translate: 26px -6px;
   }
   64.5%,
   100% {
-    transform: translate(0, 0);
+    translate: 0 0;
   }
 }
 
 @keyframes blink {
   0%,
   100% {
-    transform: scaleY(1);
+    scale: 1 1;
   }
   1% {
-    transform: scaleY(0.12);
+    scale: 1 0.12;
   }
   2.2% {
-    transform: scaleY(1);
+    scale: 1 1;
   }
   58% {
-    transform: scaleY(1);
+    scale: 1 1;
   }
   59% {
-    transform: scaleY(0.12);
+    scale: 1 0.12;
   }
   60.2% {
-    transform: scaleY(1);
+    scale: 1 1;
   }
   61.6% {
-    transform: scaleY(0.12);
+    scale: 1 0.12;
   }
   62.8% {
-    transform: scaleY(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animated .eyes,
-  .animated .eye {
-    animation: none;
+    scale: 1 1;
   }
 }

@@ -72,7 +72,7 @@
   text-wrap: pretty;
 }
 
-@media (max-width: 860px) {
+@media (width <= 860px) {
   .header {
     margin-bottom: var(--site-space-7);
     padding: var(--site-space-8) 0 var(--site-space-7);

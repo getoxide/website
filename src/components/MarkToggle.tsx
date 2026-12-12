@@ -24,10 +24,15 @@ export function MarkToggle() {
   const [paused, setPaused] = useState<boolean | null>(null);
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Reads the saved choice after hydration: the server cannot know it.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPaused(heroPaused());
+    const query = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      // Reads the saved choice after hydration: the server cannot know it.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPaused(query.matches ? null : heroPaused());
+    };
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
   }, []);
 
   if (paused === null) return <OxideMark animated />;
@@ -49,7 +54,7 @@ export function MarkToggle() {
     <button
       type="button"
       className={styles.toggle}
-      aria-pressed={paused}
+      data-paused={paused ? "" : undefined}
       aria-label={label}
       onClick={toggle}
     >

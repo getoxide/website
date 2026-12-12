@@ -36,7 +36,7 @@ export function Changelog({ snapshot }: { snapshot: Snapshot }) {
   const copy = COPY.changelog;
   const stable = snapshot.changelog
     .filter((entry) => STABLE.test(entry.version))
-    .sort((a, b) => byVersionDesc(a.version, b.version));
+    .toSorted((a, b) => byVersionDesc(a.version, b.version));
   const entries = stable.slice(0, LATEST);
   if (!entries.length) {
     return (

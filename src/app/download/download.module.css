@@ -48,7 +48,7 @@
   box-shadow: 0 0 0 4px
     color-mix(in srgb, var(--ox-text-accent) 14%, transparent);
   color: var(--ox-text-bright);
-  font: 500 13px / 1 var(--site-font-code);
+  font: 500 0.8125rem / 1 var(--site-font-code);
 }
 
 .byoa {
@@ -72,7 +72,7 @@
 .providers li {
   display: grid;
   gap: var(--site-space-2);
-  font-size: 14px;
+  font-size: 0.875rem;
   padding: var(--site-space-4);
   border: 1px solid var(--ox-border);
   border-radius: var(--site-radius-sm);
@@ -195,7 +195,7 @@
   letter-spacing: -0.03em;
 }
 
-@media (max-width: 860px) {
+@media (width <= 860px) {
   .main,
   .notes {
     grid-template-columns: minmax(0, 1fr);

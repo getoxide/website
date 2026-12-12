@@ -248,14 +248,25 @@ export default function PrivacyPage() {
                 your browser&apos;s <code>localStorage</code> only if you
                 explicitly pause the home page background animation:
               </p>
-              <div className={styles.tableWrap}>
+              <div
+                className={styles.tableWrap}
+                tabIndex={0}
+                role="region"
+                aria-labelledby="storage-table-caption"
+              >
                 <table>
+                  <caption
+                    id="storage-table-caption"
+                    className={styles.visuallyHidden}
+                  >
+                    Browser local storage entries
+                  </caption>
                   <thead>
                     <tr>
-                      <th>Key</th>
-                      <th>Category</th>
-                      <th>Purpose</th>
-                      <th>Retention</th>
+                      <th scope="col">Key</th>
+                      <th scope="col">Category</th>
+                      <th scope="col">Purpose</th>
+                      <th scope="col">Retention</th>
                     </tr>
                   </thead>
                   <tbody>
