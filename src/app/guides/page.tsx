@@ -28,7 +28,7 @@ export default function GuidesPage() {
           path={page.path}
           width="wide"
         />
-        <ul className={styles.list}>
+        <ul role="list" className={styles.list}>
           {GUIDES.map(({ page: guide, summary }, i) => (
             <li
               key={guide.path}

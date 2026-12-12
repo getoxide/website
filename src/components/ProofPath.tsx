@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { COPY } from "@/content/copy";
 import { proofSteps } from "@/lib/proof-path";
 import { SNAPSHOT, type Snapshot } from "@/lib/snapshot";
@@ -25,13 +24,9 @@ export function ProofPath({ snapshot = SNAPSHOT }: { snapshot?: Snapshot }) {
       </h2>
       <Reveal className={styles.wrap}>
         <span className={styles.line} aria-hidden="true" />
-        <ol className={styles.steps}>
-          {steps.map((step, i) => (
-            <li
-              key={step.heading}
-              className={styles.step}
-              style={{ "--n": i } as CSSProperties}
-            >
+        <ol role="list" className={styles.steps}>
+          {steps.map((step) => (
+            <li key={step.heading} className={styles.step}>
               <span className={styles.node} aria-hidden="true" />
               <div className={styles.body}>
                 <Icon name={step.icon} className={styles.icon} />

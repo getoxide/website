@@ -97,7 +97,8 @@ test("the toggle freezes the shader and the eyes, labelled and keyboard-operable
   await expect(canvas(page)).toHaveCSS("opacity", "1", { timeout: 10_000 });
   const btn = toggle(page);
   await expect(btn).toHaveText("Pause animation");
-  await expect(btn).toHaveAttribute("aria-pressed", "false");
+  await expect(btn).not.toHaveAttribute("aria-pressed");
+  await expect(btn).not.toHaveAttribute("data-paused");
   const eyeAnimation = () =>
     page
       .locator("section[data-hero] svg path[d='M448 472V552']")
@@ -107,7 +108,7 @@ test("the toggle freezes the shader and the eyes, labelled and keyboard-operable
   await btn.focus();
   await page.keyboard.press("Enter");
   await expect(btn).toHaveText("Play animation");
-  await expect(btn).toHaveAttribute("aria-pressed", "true");
+  await expect(btn).toHaveAttribute("data-paused", "");
   expect(await eyeAnimation()).toBe("none");
   await page.waitForTimeout(200);
   const frozen = await draws(page);

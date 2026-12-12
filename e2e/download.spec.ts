@@ -32,7 +32,7 @@ test("the blocks come in the Copy deck's order", async ({ page }) => {
     positions.every((p) => p >= 0),
     JSON.stringify(positions),
   ).toBe(true);
-  expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+  expect(positions.toSorted((a, b) => a - b)).toEqual(positions);
 });
 
 test("the Linux APT and DNF repositories are shown on /download", async ({

@@ -25,7 +25,8 @@ export function HeroMotion() {
     const el = canvas.current;
     const section = el?.closest("[data-hero]");
     if (!el || !section) return;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const still = reducedMotion.matches;
 
     let cancelled = false;
     let handle: ShaderHandle | null = null;
@@ -42,7 +43,10 @@ export function HeroMotion() {
       handle?.setPaused(
         (event as CustomEvent<{ paused: boolean }>).detail.paused,
       );
+    const onReducedMotionChange = (event: MediaQueryListEvent) =>
+      handle?.setPaused(event.matches || heroPaused());
     section.addEventListener(HERO_PAUSE_EVENT, onPause);
+    reducedMotion.addEventListener("change", onReducedMotionChange);
     // After first paint: on idle, else after `load`.
     let idle = 0;
     let timer = 0;
@@ -60,6 +64,7 @@ export function HeroMotion() {
       if (idle) cancelIdleCallback(idle);
       clearTimeout(timer);
       section.removeEventListener(HERO_PAUSE_EVENT, onPause);
+      reducedMotion.removeEventListener("change", onReducedMotionChange);
       handle?.destroy();
     };
   }, []);

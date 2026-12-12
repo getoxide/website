@@ -1,6 +1,7 @@
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { CodeBlock } from "./CodeBlock";
+import proseStyles from "./Prose.module.css";
 
 type HastNode = {
   type: string;
@@ -30,7 +31,24 @@ const pre: Components["pre"] = ({ node }) => {
   );
 };
 
-const COMPONENTS: Components = { pre };
+const table: Components["table"] = ({ children, ...props }) => (
+  <div
+    className={proseStyles.tableWrap}
+    tabIndex={0}
+    role="region"
+    aria-label="Table"
+  >
+    <table {...props}>{children}</table>
+  </div>
+);
+
+const th: Components["th"] = ({ children, ...props }) => (
+  <th scope="col" {...props}>
+    {children}
+  </th>
+);
+
+const COMPONENTS: Components = { pre, table, th };
 
 /**
  * Renders derived Markdown from the Snapshot (GitHub-flavoured: tables) to

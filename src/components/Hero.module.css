@@ -4,11 +4,11 @@
 .hero {
   position: relative;
   display: grid;
-  min-height: 92vh;
+  min-block-size: 92dvh;
   margin: 0 calc(-1 * var(--site-gutter));
   padding: 110px var(--site-gutter) 200px;
   place-items: center;
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
 }
 
@@ -58,9 +58,34 @@
   display: inline-block;
 }
 
-.hero[data-reveal]:not([data-paused]) .word {
-  animation: word var(--site-dur-base) var(--site-ease-out) both;
-  animation-delay: calc(var(--i) * 50ms + 100ms);
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-reveal]:not([data-paused]) .word {
+    animation: word var(--site-dur-base) var(--site-ease-out) both;
+  }
+
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .hero[data-reveal]:not([data-paused]) .word {
+      animation-delay: calc((sibling-index() - 1) * 50ms + 100ms);
+    }
+  }
+
+  @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+    .hero[data-reveal]:not([data-paused]) .word:nth-child(1) {
+      animation-delay: 100ms;
+    }
+    .hero[data-reveal]:not([data-paused]) .word:nth-child(2) {
+      animation-delay: 150ms;
+    }
+    .hero[data-reveal]:not([data-paused]) .word:nth-child(3) {
+      animation-delay: 200ms;
+    }
+    .hero[data-reveal]:not([data-paused]) .word:nth-child(4) {
+      animation-delay: 250ms;
+    }
+    .hero[data-reveal]:not([data-paused]) .word:nth-child(5) {
+      animation-delay: 300ms;
+    }
+  }
 }
 
 @keyframes word {
@@ -111,7 +136,7 @@
   margin-top: -150px;
 }
 
-@media (max-width: 860px) {
+@media (width <= 860px) {
   /* On a phone the home shows no capture: the app's window does not read at
      that width, and the Capture's media-scoped sources keep it from being
      downloaded. The H1 is the LCP element (Budgets, Home LCP). */

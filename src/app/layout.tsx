@@ -32,13 +32,32 @@ const code = localFont({
 
 export const viewport: Viewport = { colorScheme: "dark" };
 
+const SPECULATION_RULES = JSON.stringify({
+  prefetch: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: "/licenses/*" } },
+          { not: { href_matches: "/*.txt" } },
+          { not: { href_matches: "/*.xml" } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+});
+
 // Search Console verification (omitted when unconfigured so placeholder tokens
 // are never shipped in exported HTML). Share-card meta lives in `pageMetadata`,
 // because Next replaces rather than merges a page's `openGraph`/`twitter`
 // object over this layout's.
-export const metadata: Metadata = GOOGLE_SITE_VERIFICATION
-  ? { verification: { google: GOOGLE_SITE_VERIFICATION } }
-  : {};
+export const metadata: Metadata = {
+  ...(GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: GOOGLE_SITE_VERIFICATION } }
+    : {}),
+  other: { "text-scale": "scale" },
+};
 
 export default function RootLayout({
   children,
@@ -54,6 +73,10 @@ export default function RootLayout({
         </a>
         {/* Each page wraps itself in SiteFrame: header, main, footer. */}
         {children}
+        <script
+          type="speculationrules"
+          dangerouslySetInnerHTML={{ __html: SPECULATION_RULES }}
+        />
       </body>
     </html>
   );

@@ -17,7 +17,12 @@ export async function CodeBlock({
 }) {
   const html = await highlight(code, lang);
   return (
-    <div className={styles.block} data-copy="" data-copy-class={styles.copy}>
+    <div
+      className={styles.block}
+      data-copy=""
+      data-copy-class={styles.copy}
+      data-copy-status-class={styles.status}
+    >
       <div
         className={styles.code}
         // Shiki's output for build-time content from the Snapshot or the repo.

@@ -60,9 +60,15 @@
 }
 
 /* Below the breakpoint there is no room beside the column: no rail. */
-@media (max-width: 860px) {
+@media (width <= 860px) {
   .rail::before,
   .section::before {
     display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .rail::before {
+    border-inline-start: 1px solid CanvasText;
   }
 }

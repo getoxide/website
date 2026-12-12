@@ -14,13 +14,20 @@
 }
 
 /* No ring around the mark: keyboard focus shows as the caption appearing
-   and the mark lifting and glowing (the focus indicator, Budgets, Focus). */
+   and the mark lifting and glowing (the focus indicator, Budgets, Focus).
+   Under Forced Colors Mode, fall back to a visible outline. */
 .toggle:focus-visible {
   outline: none;
 }
 
+@media (forced-colors: active) {
+  .toggle:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
 .toggle:focus-visible > svg {
-  transform: scale(1.04);
   filter: drop-shadow(
     0 0 14px color-mix(in srgb, var(--ox-text-accent) 55%, transparent)
   );
@@ -29,13 +36,17 @@
 /* The mark's own bottom margin moves to the button. */
 .toggle > svg {
   margin-bottom: 0;
+  scale: 1;
   transition:
-    transform var(--site-dur-fast) var(--site-ease-out),
+    scale var(--site-dur-fast) var(--site-ease-out),
     filter var(--site-dur-fast) var(--site-ease-fade);
 }
 
-.toggle:hover > svg {
-  transform: scale(1.04);
+@media (prefers-reduced-motion: no-preference) {
+  .toggle:hover > svg,
+  .toggle:focus-visible > svg {
+    scale: 1.04;
+  }
 }
 
 .caption {
@@ -48,15 +59,15 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transform: translate(-50%, -2px);
+  translate: -50% -2px;
   transition:
     opacity var(--site-dur-fast) var(--site-ease-fade),
-    transform var(--site-dur-fast) var(--site-ease-out);
+    translate var(--site-dur-fast) var(--site-ease-out);
 }
 
 .toggle:hover .caption,
 .toggle:focus-visible .caption,
-.toggle[aria-pressed="true"] .caption {
+.toggle[data-paused] .caption {
   opacity: 1;
-  transform: translate(-50%, 0);
+  translate: -50% 0;
 }

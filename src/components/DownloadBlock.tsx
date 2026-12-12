@@ -105,7 +105,11 @@ export function DownloadBlock({
         </div>
       </div>
       {extras.length > 0 ? (
-        <ul className={styles.extras} aria-label="Additional installers">
+        <ul
+          role="list"
+          className={styles.extras}
+          aria-label="Additional installers"
+        >
           {extras.map(({ key, label }) => {
             const size = token(`asset-size:${key}`);
             return (

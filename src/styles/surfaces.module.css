@@ -19,9 +19,10 @@
 /* A panel that is one link: it lifts and its border lights on hover and on
    keyboard focus within. */
 .interactive {
+  translate: 0;
   transition:
     border-color var(--site-dur-fast) var(--site-ease-fade),
-    transform var(--site-dur-base) var(--site-ease-out),
+    translate var(--site-dur-base) var(--site-ease-out),
     box-shadow var(--site-dur-base) var(--site-ease-out);
 }
 
@@ -29,14 +30,19 @@
 .interactive:focus-within {
   border-color: var(--ox-element-border);
   box-shadow: 0 30px 80px -40px color-mix(in srgb, black 80%, transparent);
-  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .interactive:hover,
+  .interactive:focus-within {
+    translate: 0 -2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .interactive,
   .interactive:hover,
   .interactive:focus-within {
-    transform: none;
     transition-duration: var(--site-dur-reduced);
   }
 }
@@ -80,15 +86,16 @@
   display: block;
   margin-bottom: var(--site-space-3);
   content: counter(row, decimal-leading-zero);
+  content: counter(row, decimal-leading-zero) / "";
   font: 400 var(--site-text-mono-xs) var(--site-font-code);
   color: var(--ox-text-disabled);
 }
 
 /* The answer's first line starts level with the question, past the index
-   line (mono-xs, 12px / 1.5) and its gap. */
+   line (mono-xs, 0.75rem / 1.5) and its gap. */
 @media (width > 860px) {
   .row > :last-child {
-    padding-top: calc(12px * 1.5 + var(--site-space-3));
+    padding-top: calc(0.75rem * 1.5 + var(--site-space-3));
   }
 }
 
@@ -100,7 +107,7 @@
   scroll-margin-top: var(--site-space-6);
 }
 
-@media (max-width: 860px) {
+@media (width <= 860px) {
   .row {
     grid-template-columns: minmax(0, 1fr);
     padding: var(--site-space-6) 0;
@@ -121,6 +128,12 @@
   width: 1px;
   content: "";
   background: linear-gradient(var(--ox-element-border) 80%, transparent);
+}
+
+@media (forced-colors: active) {
+  .rail::before {
+    border-inline-start: 1px solid CanvasText;
+  }
 }
 
 .node {
