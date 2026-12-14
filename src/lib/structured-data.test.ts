@@ -174,6 +174,8 @@ describe("per-page structured data", () => {
         "@type": "TechArticle",
         "@id": `${SITE_URL}${path}#webpage`,
         headline: page(path).h1,
+        author: { "@id": ids().organization },
+        publisher: { "@id": ids().organization },
         isPartOf: { "@id": ids().website },
         about: { "@id": ids().software },
       });
