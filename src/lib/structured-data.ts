@@ -101,7 +101,13 @@ export function webPageNode(page: Page, siteUrl = SITE_URL): JsonLd {
     "@id": `${siteUrl}${page.path === "/" ? "" : page.path}#webpage`,
     url: siteUrl + (page.path === "/" ? "" : page.path),
     name: titleOf(page),
-    ...(article ? { headline: page.h1 } : {}),
+    ...(article
+      ? {
+          headline: page.h1,
+          author: { "@id": ids(siteUrl).organization },
+          publisher: { "@id": ids(siteUrl).organization },
+        }
+      : {}),
     description: page.description,
     inLanguage: "en",
     isPartOf: { "@id": ids(siteUrl).website },

@@ -1,7 +1,14 @@
 /docs /docs/quick-start 308
+/docs/ /docs/quick-start 308
 /docs/concepts /docs/quick-start 308
+/docs/concepts/ /docs/quick-start 308
 /claude-code-gui /guides/running-agents-in-oxide 308
+/claude-code-gui/ /guides/running-agents-in-oxide 308
 /codex-gui /guides/running-agents-in-oxide 308
+/codex-gui/ /guides/running-agents-in-oxide 308
 /antigravity-gui /guides/running-agents-in-oxide 308
+/antigravity-gui/ /guides/running-agents-in-oxide 308
 /guides/review-ai-generated-code /guides 308
+/guides/review-ai-generated-code/ /guides 308
 /guides/claude-code-and-codex-together /guides/running-agents-in-oxide 308
+/guides/claude-code-and-codex-together/ /guides/running-agents-in-oxide 308

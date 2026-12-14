@@ -108,4 +108,17 @@ describe("Cloudflare Workers config", () => {
       expect(paths.has(r.source), r.source).toBe(false);
     }
   });
+
+  it("redirects trailing-slash variants of every redirected path so they do not 404", () => {
+    const bySource = new Map(redirects.map((r) => [r.source, r]));
+    for (const r of redirects) {
+      if (r.source.endsWith("/")) continue;
+      const slash = bySource.get(`${r.source}/`);
+      expect(slash, `${r.source}/`).toEqual({
+        source: `${r.source}/`,
+        destination: r.destination,
+        status: r.status,
+      });
+    }
+  });
 });
