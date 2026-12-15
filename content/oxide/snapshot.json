@@ -1,8 +1,8 @@
 {
   "source": {
     "repo": "getoxide/oxide",
-    "ref": "v1.0.5",
-    "commit": "80a6e433be3476b694cdc61870b5d3b74269a074"
+    "ref": "v1.0.6",
+    "commit": "b20f1c164b1c2da111053dc80073726acc431c1d"
   },
   "readme": {
     "definition": "Oxide is a free, open-source desktop terminal app that knows your GitHub Projects: open as many clean terminals as you like and run whatever you want in them; a terminal in a Project's folder joins that Project, with its GitHub Issues, pull requests and files at hand.",
@@ -27,7 +27,7 @@
     "install": "| Platform | File | Notes |\n| --- | --- | --- |\n| macOS (Apple Silicon) | [`Oxide.dmg`](https://github.com/getoxide/oxide/releases/latest/download/Oxide.dmg) | Drag Oxide onto Applications. |\n| Windows 10/11 (x64) | [`Oxide-x64.exe`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-x64.exe) | NSIS installer. |\n| Windows 11 (arm64) | [`Oxide-arm64.exe`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-arm64.exe) | NSIS installer. |\n| Linux (x64) | [`Oxide-x64.AppImage`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-x64.AppImage), [`.deb`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-x64.deb) or [`.rpm`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-x64.rpm) | |\n| Linux (arm64) | [`Oxide-arm64.AppImage`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-arm64.AppImage), [`.deb`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-arm64.deb) or [`.rpm`](https://github.com/getoxide/oxide/releases/latest/download/Oxide-arm64.rpm) | |",
     "requirements": "`git` is required. The [GitHub CLI](https://cli.github.com) (`gh`, logged in) is optional and enables the pull request and Issues features. Anything else you run in a terminal, an agent CLI included, is installed and logged in the way it is outside Oxide.",
     "quickStart": "1. Launch Oxide: a terminal opens in your home folder. For another, click **New terminal** (or press ⌘N): pick Home or a Project, or add a Project from a folder, create one with `git init`, or clone a repository (from a URL, or one of your GitHub repositories through `gh`).\n2. You get a shell in that folder. Run whatever you want, `claude` or `codex` included.\n3. Open as many terminals as you like and switch between them in the sidebar. It lists your terminals, each under the Project its folder is in, and follows them as you `cd` from one folder to another.\n4. The selected terminal's Project gives the rest of the window: **Files** below the terminals in the sidebar, and the right dock for **Issues** and **Pull request**.",
-    "faq": "**What is Oxide?**\nOxide is a free, open-source desktop terminal app that knows your GitHub Projects: open as many clean terminals as you like and run whatever you want in them; a terminal in a Project's folder joins that Project, with its Issues, pull requests and files at hand.\n\nOxide is not a coding agent and does not drive one: a terminal is a plain shell. Oxide is not affiliated with Oxide Computer Company.\n\n**Do I need an API key?**\nNo. Oxide has no account and no key. Whatever you run in a terminal uses its own login, exactly as it does anywhere else.\n\n**Does Oxide send my code anywhere?**\nOxide has no telemetry and no server. It talks to GitHub only through your own `gh` login, when you open Issues or Pull request.\n\n**Can I run Claude Code or Codex in it?**\nYes: type `claude` or `codex` in a terminal like any other command. Oxide adds nothing around it.\n\n**Which platforms are supported?**\nOfficial builds target macOS on Apple Silicon, Windows (x64 and arm64) and Linux (x64 and arm64, as an AppImage, `.deb` and `.rpm`). Linux is new, so expect more rough edges there than on macOS and Windows.\n\n**Is it free?**\nYes. Oxide is open source under the [MIT License](https://github.com/getoxide/oxide/blob/v1.0.5/LICENSE)."
+    "faq": "**What is Oxide?**\nOxide is a free, open-source desktop terminal app that knows your GitHub Projects: open as many clean terminals as you like and run whatever you want in them; a terminal in a Project's folder joins that Project, with its Issues, pull requests and files at hand.\n\nOxide is not a coding agent and does not drive one: a terminal is a plain shell. Oxide is not affiliated with Oxide Computer Company.\n\n**Do I need an API key?**\nNo. Oxide has no account and no key. Whatever you run in a terminal uses its own login, exactly as it does anywhere else.\n\n**Does Oxide send my code anywhere?**\nOxide has no telemetry and no server. It talks to GitHub only through your own `gh` login, when you open Issues or Pull request.\n\n**Can I run Claude Code or Codex in it?**\nYes: type `claude` or `codex` in a terminal like any other command. Oxide adds nothing around it.\n\n**Which platforms are supported?**\nOfficial builds target macOS on Apple Silicon, Windows (x64 and arm64) and Linux (x64 and arm64, as an AppImage, `.deb` and `.rpm`). Linux is new, so expect more rough edges there than on macOS and Windows.\n\n**Is it free?**\nYes. Oxide is open source under the [MIT License](https://github.com/getoxide/oxide/blob/v1.0.6/LICENSE)."
   },
   "concepts": [
     {
@@ -48,7 +48,7 @@
     {
       "term": "Surface",
       "id": "surface",
-      "definition": "One of the two tools in the right dock: Issues or Pull request. They are plain GitHub tools: they list, show and create issues, and list, show, create, review and merge pull requests, through `gh`, with no action that sends anything to an agent. Files is not a Surface: it is the **Files view** of the sidebar."
+      "definition": "One of the two tools in the right dock: Issues or Pull request. They are plain GitHub tools: they list, show and create issues, and list, show, create, review and merge pull requests, through `gh`, with no action of their own that sends anything to an agent. An issue or pull request row can be dragged onto a Terminal, which, as for a dropped file, only types its URL, without Enter, into whatever is there (the running program, or the command line at the prompt). Files is not a Surface: it is the **Files view** of the sidebar."
     },
     {
       "term": "Files view",
@@ -80,56 +80,56 @@
     "state": "stable",
     "releasesUrl": "https://github.com/getoxide/oxide/releases",
     "latest": {
-      "version": "1.0.5",
-      "tag": "v1.0.5",
-      "date": "2026-12-11",
-      "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.5",
+      "version": "1.0.6",
+      "tag": "v1.0.6",
+      "date": "2026-12-15",
+      "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.6",
       "prerelease": false,
       "assets": {
         "macos": {
-          "name": "Oxide_1.0.5_aarch64.dmg",
-          "url": "https://dl.getoxide.dev/releases/v1.0.5/Oxide_1.0.5_aarch64.dmg",
-          "size": 24087040
+          "name": "Oxide_1.0.6_aarch64.dmg",
+          "url": "https://dl.getoxide.dev/releases/v1.0.6/Oxide_1.0.6_aarch64.dmg",
+          "size": 24527360
         },
         "windows": {
-          "name": "Oxide_1.0.5_x64-setup.exe",
-          "url": "https://dl.getoxide.dev/releases/v1.0.5/Oxide_1.0.5_x64-setup.exe",
-          "size": 16032760
+          "name": "Oxide_1.0.6_x64-setup.exe",
+          "url": "https://dl.getoxide.dev/releases/v1.0.6/Oxide_1.0.6_x64-setup.exe",
+          "size": 16361770
         },
         "windowsArm64": {
-          "name": "Oxide_1.0.5_arm64-setup.exe",
-          "url": "https://dl.getoxide.dev/releases/v1.0.5/Oxide_1.0.5_arm64-setup.exe",
-          "size": 14342195
+          "name": "Oxide_1.0.6_arm64-setup.exe",
+          "url": "https://dl.getoxide.dev/releases/v1.0.6/Oxide_1.0.6_arm64-setup.exe",
+          "size": 14614167
         },
         "linux": {
-          "name": "Oxide_1.0.5_amd64.AppImage",
-          "url": "https://dl.getoxide.dev/releases/v1.0.5/Oxide_1.0.5_amd64.AppImage",
-          "size": 31578616
+          "name": "Oxide_1.0.6_amd64.AppImage",
+          "url": "https://dl.getoxide.dev/releases/v1.0.6/Oxide_1.0.6_amd64.AppImage",
+          "size": 32008696
         },
         "linuxDeb": {
-          "name": "Oxide_1.0.5_amd64.deb",
-          "url": "https://dl.getoxide.dev/releases/v1.0.5/Oxide_1.0.5_amd64.deb",
-          "size": 34780692
+          "name": "Oxide_1.0.6_amd64.deb",
+          "url": "https://dl.getoxide.dev/releases/v1.0.6/Oxide_1.0.6_amd64.deb",
+          "size": 35276854
         },
         "linuxRpm": {
-          "name": "Oxide-1.0.5-1.x86_64.rpm",
-          "url": "https://dl.getoxide.dev/releases/v1.0.5/Oxide-1.0.5-1.x86_64.rpm",
-          "size": 35730690
+          "name": "Oxide-1.0.6-1.x86_64.rpm",
+          "url": "https://dl.getoxide.dev/releases/v1.0.6/Oxide-1.0.6-1.x86_64.rpm",
+          "size": 36258392
         },
         "linuxArm64": {
-          "name": "Oxide_1.0.5_aarch64.AppImage",
-          "url": "https://dl.getoxide.dev/releases/v1.0.5/Oxide_1.0.5_aarch64.AppImage",
-          "size": 31980040
+          "name": "Oxide_1.0.6_aarch64.AppImage",
+          "url": "https://dl.getoxide.dev/releases/v1.0.6/Oxide_1.0.6_aarch64.AppImage",
+          "size": 32471560
         },
         "linuxArm64Deb": {
-          "name": "Oxide_1.0.5_arm64.deb",
-          "url": "https://dl.getoxide.dev/releases/v1.0.5/Oxide_1.0.5_arm64.deb",
-          "size": 35684278
+          "name": "Oxide_1.0.6_arm64.deb",
+          "url": "https://dl.getoxide.dev/releases/v1.0.6/Oxide_1.0.6_arm64.deb",
+          "size": 36288694
         },
         "linuxArm64Rpm": {
-          "name": "Oxide-1.0.5-1.aarch64.rpm",
-          "url": "https://dl.getoxide.dev/releases/v1.0.5/Oxide-1.0.5-1.aarch64.rpm",
-          "size": 36514913
+          "name": "Oxide-1.0.6-1.aarch64.rpm",
+          "url": "https://dl.getoxide.dev/releases/v1.0.6/Oxide-1.0.6-1.aarch64.rpm",
+          "size": 37142479
         }
       }
     },
@@ -141,6 +141,15 @@
     "platformsFrom": "release"
   },
   "changelog": [
+    {
+      "version": "1.0.6",
+      "tag": "v1.0.6",
+      "date": "2026-12-15",
+      "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.6",
+      "breaking": null,
+      "features": "- **issues:** align the Issues tab with the Pull Requests tab ([#858](https://github.com/getoxide/oxide/pull/858))\n- **ui:** complete keyboard navigation across Oxide ([#853](https://github.com/getoxide/oxide/pull/853))\n- **pull_requests:** add icons to the pull request detail tabs ([#856](https://github.com/getoxide/oxide/pull/856))\n- **pull_requests:** move the list card number next to the state ([#855](https://github.com/getoxide/oxide/pull/855))\n- **terminal:** drag issues and pull requests into a terminal ([#852](https://github.com/getoxide/oxide/pull/852))\n- **pull_requests:** lay out list cards like the detail header ([#851](https://github.com/getoxide/oxide/pull/851))\n- **pull_requests:** fixed header and tabs in the pull request detail ([#834](https://github.com/getoxide/oxide/pull/834))",
+      "fixes": "- **github:** match PR and issue search against titles and numbers ([#857](https://github.com/getoxide/oxide/pull/857))\n- **terminal:** ignore stale OSC 8 spans after screen redraw or clear ([#854](https://github.com/getoxide/oxide/pull/854))\n- **terminal:** prefill rename with the title the row shows ([#850](https://github.com/getoxide/oxide/pull/850))\n- **workspace:** keep the dock tabs flush and restore their hover ([#837](https://github.com/getoxide/oxide/pull/837))\n- **terminal:** autoscroll when dragging selection at viewport edges ([#836](https://github.com/getoxide/oxide/pull/836))\n- **terminal:** keep scp and ssh transport callers inline ([#832](https://github.com/getoxide/oxide/pull/832))\n- **terminal:** no working mark for full-screen programs ([#835](https://github.com/getoxide/oxide/pull/835))\n- **terminal:** handle multi-line URLs across tmux panes and TUI wraps ([#828](https://github.com/getoxide/oxide/pull/828))\n- **sidebar:** preserve open PR/issue per project and align merge box verdict ([#827](https://github.com/getoxide/oxide/pull/827))\n- **ui:** remove comment image letterboxing and support trackpad pinch/pan ([#825](https://github.com/getoxide/oxide/pull/825))\n- **projects:** scan user home without hardcoded roots, normalize Windows paths, and add Settings scan roots ([#822](https://github.com/getoxide/oxide/pull/822))\n- **terminal:** detect Antigravity CLI over SSH instead of Gemini CLI ([#824](https://github.com/getoxide/oxide/pull/824))"
+    },
     {
       "version": "1.0.5",
       "tag": "v1.0.5",
