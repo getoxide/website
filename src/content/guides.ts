@@ -100,7 +100,7 @@ The restored output sits above a "Restored session" line, with a new shell below
         heading: "Why plain shells",
         body: `A Terminal runs your own zsh, bash or PowerShell with your startup files, aliases and \`PATH\`. Oxide adds no launch flags, prompts or wrappers.
 
-Oxide doesn't parse or rewrite what a program prints, so TUIs, colours and spinners look the way they do in your usual terminal. Each tool keeps its own login and its own billing, and Oxide itself [needs no account or API key](/faq#do-i-need-an-api-key). Switching to another Terminal or Project leaves every process running.`,
+Oxide doesn't parse or rewrite what a program prints, so TUIs, colours and spinners look the way they do in your usual terminal. Each tool keeps its own login and its own billing, and Oxide itself [needs no account or API key](/faq#do-i-need-an-account-or-an-api-key). Switching to another Terminal or Project leaves every process running.`,
       },
       {
         id: "running-claude-code-and-codex-side-by-side",
