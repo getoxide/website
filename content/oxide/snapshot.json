@@ -80,56 +80,56 @@
     "state": "stable",
     "releasesUrl": "https://github.com/getoxide/oxide/releases",
     "latest": {
-      "version": "1.0.7",
-      "tag": "v1.0.7",
-      "date": "2026-12-18",
-      "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.7",
+      "version": "1.0.8",
+      "tag": "v1.0.8",
+      "date": "2026-12-24",
+      "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.8",
       "prerelease": false,
       "assets": {
         "macos": {
-          "name": "Oxide_1.0.7_aarch64.dmg",
-          "url": "https://dl.getoxide.dev/releases/v1.0.7/Oxide_1.0.7_aarch64.dmg",
-          "size": 26781126
+          "name": "Oxide_1.0.8_aarch64.dmg",
+          "url": "https://dl.getoxide.dev/releases/v1.0.8/Oxide_1.0.8_aarch64.dmg",
+          "size": 32733638
         },
         "windows": {
-          "name": "Oxide_1.0.7_x64-setup.exe",
-          "url": "https://dl.getoxide.dev/releases/v1.0.7/Oxide_1.0.7_x64-setup.exe",
-          "size": 17234133
+          "name": "Oxide_1.0.8_x64-setup.exe",
+          "url": "https://dl.getoxide.dev/releases/v1.0.8/Oxide_1.0.8_x64-setup.exe",
+          "size": 21351902
         },
         "windowsArm64": {
-          "name": "Oxide_1.0.7_arm64-setup.exe",
-          "url": "https://dl.getoxide.dev/releases/v1.0.7/Oxide_1.0.7_arm64-setup.exe",
-          "size": 15307032
+          "name": "Oxide_1.0.8_arm64-setup.exe",
+          "url": "https://dl.getoxide.dev/releases/v1.0.8/Oxide_1.0.8_arm64-setup.exe",
+          "size": 18936849
         },
         "linux": {
-          "name": "Oxide_1.0.7_amd64.AppImage",
-          "url": "https://dl.getoxide.dev/releases/v1.0.7/Oxide_1.0.7_amd64.AppImage",
-          "size": 34224632
+          "name": "Oxide_1.0.8_amd64.AppImage",
+          "url": "https://dl.getoxide.dev/releases/v1.0.8/Oxide_1.0.8_amd64.AppImage",
+          "size": 40610296
         },
         "linuxDeb": {
-          "name": "Oxide_1.0.7_amd64.deb",
-          "url": "https://dl.getoxide.dev/releases/v1.0.7/Oxide_1.0.7_amd64.deb",
-          "size": 37789934
+          "name": "Oxide_1.0.8_amd64.deb",
+          "url": "https://dl.getoxide.dev/releases/v1.0.8/Oxide_1.0.8_amd64.deb",
+          "size": 45057454
         },
         "linuxRpm": {
-          "name": "Oxide-1.0.7-1.x86_64.rpm",
-          "url": "https://dl.getoxide.dev/releases/v1.0.7/Oxide-1.0.7-1.x86_64.rpm",
-          "size": 38848160
+          "name": "Oxide-1.0.8-1.x86_64.rpm",
+          "url": "https://dl.getoxide.dev/releases/v1.0.8/Oxide-1.0.8-1.x86_64.rpm",
+          "size": 46311062
         },
         "linuxArm64": {
-          "name": "Oxide_1.0.7_aarch64.AppImage",
-          "url": "https://dl.getoxide.dev/releases/v1.0.7/Oxide_1.0.7_aarch64.AppImage",
-          "size": 34777608
+          "name": "Oxide_1.0.8_aarch64.AppImage",
+          "url": "https://dl.getoxide.dev/releases/v1.0.8/Oxide_1.0.8_aarch64.AppImage",
+          "size": 41200136
         },
         "linuxArm64Deb": {
-          "name": "Oxide_1.0.7_arm64.deb",
-          "url": "https://dl.getoxide.dev/releases/v1.0.7/Oxide_1.0.7_arm64.deb",
-          "size": 39002094
+          "name": "Oxide_1.0.8_arm64.deb",
+          "url": "https://dl.getoxide.dev/releases/v1.0.8/Oxide_1.0.8_arm64.deb",
+          "size": 46364390
         },
         "linuxArm64Rpm": {
-          "name": "Oxide-1.0.7-1.aarch64.rpm",
-          "url": "https://dl.getoxide.dev/releases/v1.0.7/Oxide-1.0.7-1.aarch64.rpm",
-          "size": 39904246
+          "name": "Oxide-1.0.8-1.aarch64.rpm",
+          "url": "https://dl.getoxide.dev/releases/v1.0.8/Oxide-1.0.8-1.aarch64.rpm",
+          "size": 47461673
         }
       }
     },
@@ -141,6 +141,15 @@
     "platformsFrom": "release"
   },
   "changelog": [
+    {
+      "version": "1.0.8",
+      "tag": "v1.0.8",
+      "date": "2026-12-24",
+      "url": "https://github.com/getoxide/oxide/releases/tag/v1.0.8",
+      "breaking": null,
+      "features": "- **packaging:** redesign the disk image window ([#983](https://github.com/getoxide/oxide/pull/983))\n- **platform:** add privacy-safe rolling file logger and panic hook ([#976](https://github.com/getoxide/oxide/pull/976))\n- **code:** redesign the view mode switch and maximize button ([#969](https://github.com/getoxide/oxide/pull/969))\n- **files:** copy files dropped from the OS into the Files view ([#973](https://github.com/getoxide/oxide/pull/973))\n- **github-ui:** filter pull requests from a funnel menu ([#972](https://github.com/getoxide/oxide/pull/972))\n- **files:** show an alarmed mascot when the folder is gone ([#966](https://github.com/getoxide/oxide/pull/966))\n- **github-ui:** rebuild the new issue and pull request forms ([#959](https://github.com/getoxide/oxide/pull/959))\n- **github:** rerun failed jobs when a timeout blocks a PR ([#960](https://github.com/getoxide/oxide/pull/960))\n- **github:** show a sleeping mascot on empty lists ([#957](https://github.com/getoxide/oxide/pull/957))\n- **code:** elevate the Code workspace to a first-class developer editor ([#949](https://github.com/getoxide/oxide/pull/949))\n- **files:** make <picture> follow the theme in Markdown preview ([#956](https://github.com/getoxide/oxide/pull/956))\n- **ui:** upgrade to GPUI Kit 1.1 with GPUI Fast 0.1.24 and update dependencies ([#913](https://github.com/getoxide/oxide/pull/913))\n- **ssh:** native multiplexed SSH/SFTP, persistent sessions, and 3-OS parity ([#928](https://github.com/getoxide/oxide/pull/928))\n- **ssh:** native multiplexed SSH/SFTP, persistent sessions, and 3-OS parity ([#928](https://github.com/getoxide/oxide/pull/928))",
+      "fixes": "- **github-ui:** finish back-swipe gestures without TouchPhase::Ended ([#985](https://github.com/getoxide/oxide/pull/985))\n- **terminal,core:** fix grid rendering, link hover, and memory attribution ([#980](https://github.com/getoxide/oxide/pull/980))\n- **github:** keep the mascot asleep on every empty list ([#979](https://github.com/getoxide/oxide/pull/979))\n- **settings,app:** update New Terminal picker after project rescan and clone ([#978](https://github.com/getoxide/oxide/pull/978))\n- **ssh,terminal:** stop auto-connecting on launch and drop writes after exit ([#964](https://github.com/getoxide/oxide/pull/964))\n- **terminal:** show no error when a waiting command is stopped ([#975](https://github.com/getoxide/oxide/pull/975))\n- **platform:** centre the macOS window buttons in the titlebar ([#971](https://github.com/getoxide/oxide/pull/971))\n- **code:** fit the Markdown image frame to the image ([#967](https://github.com/getoxide/oxide/pull/967))\n- **ui:** keep the row marked while its context menu is open ([#974](https://github.com/getoxide/oxide/pull/974))\n- **code-ui:** centre status bar content above the macOS edge ([#968](https://github.com/getoxide/oxide/pull/968))\n- **ssh:** fix reconnect prompt injection, session reattach, tab completion, image paste, and perf ([#962](https://github.com/getoxide/oxide/pull/962))\n- **projects:** find repositories inside another repository ([#963](https://github.com/getoxide/oxide/pull/963))\n- resolve PR/UI polish, link freeze, Ctrl+C copy, LSP memory, SSH history, and double-open bugs ([#961](https://github.com/getoxide/oxide/pull/961))\n- **code:** match GitHub's badges and anchors in Markdown preview ([#958](https://github.com/getoxide/oxide/pull/958))\n- gh repo view flag, frozen spinner, SSH close warning, and Ctrl+C copy ([#950](https://github.com/getoxide/oxide/pull/950))\n- **files:** keep expanded folders per Terminal in the Files view ([#933](https://github.com/getoxide/oxide/pull/933))"
+    },
     {
       "version": "1.0.7",
       "tag": "v1.0.7",
